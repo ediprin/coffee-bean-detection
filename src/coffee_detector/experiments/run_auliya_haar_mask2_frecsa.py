@@ -249,6 +249,12 @@ def train(development, data, weights, output, device, refs, prior_sha, runtime):
                     _publish_file(trainer.csv,folder/'results.csv')
                     _write_json(progress,{'epoch':trainer.epoch+1,'maximum_epochs':SCHEDULE['epochs'],
                         'training_complete':bool(trainer.stop),'last_sha256':_sha256(trainer.last),'best_sha256':best_sha})
+                    if __import__('os').environ.get('COFFEE_RCLONE_CONFIG'):
+                        from coffee_detector.kaggle_drive_backup import backup_epoch
+                        try:
+                            backup_epoch(output, FRECSA_ARM)
+                        except Exception as exc:
+                            print(f'DRIVE BACKUP FAILED (local checkpoint retained): {type(exc).__name__}', flush=True)
                 model.add_callback('on_model_save',publish)
                 model.train(trainer=FrecsaTrainer,data=str(data),save_dir=str(local),
                             resume=str(local_last) if state else False,device=device,plots=False,**SCHEDULE_FRECSA)
