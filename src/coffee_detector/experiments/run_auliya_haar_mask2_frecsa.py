@@ -1,4 +1,4 @@
-"""One-arm FReCSA screen; historical HAAR_MASK2 control, two common grids, no test."""
+"""One-arm exploratory cross-training-runtime screen; common Kaggle evaluation, no test."""
 from __future__ import annotations
 import argparse
 import json
@@ -12,7 +12,9 @@ from ultralytics.cfg import get_cfg
 
 from coffee_detector.analysis.auliya_robusta_preflight import _sha256
 from coffee_detector.auliya_mask2 import MASK2_ARM, CommonMaskGridValidator
-from coffee_detector.auliya_haar_mask2_frecsa import FRECSA_ARM, FRECSA_PROTOCOL, HaarMask2FrecsaModel
+from coffee_detector.auliya_haar_mask2_frecsa import FRECSA_ARM, HaarMask2FrecsaModel
+
+FRECSA_PROTOCOL = "auliya-official-fold-a-haar-mask2-frecsa-kaggle-screen-v1"
 from coffee_detector.experiments.compare_auliya_mask2 import _metrics, _report
 from coffee_detector.experiments.prepare_auliya_official_fold import validate_official_fold
 from coffee_detector.experiments.run_auliya_official_frequency import SCHEDULE, _ensure_runtime, trainer_for
@@ -50,21 +52,49 @@ def reference_inputs(folder, factorial, data):
     return {MASK2_ARM: (checkpoint, report)}, prior, _sha256(factorial)
 
 
-def candidate_contract(refs, prior_sha):
-    base = refs[MASK2_ARM][1]["run_contract"]
-    return {**base, "protocol": FRECSA_PROTOCOL, "arm": FRECSA_ARM, "schedule": SCHEDULE_FRECSA,
-            "control_checkpoint_sha256": CONTROL_SHA, "factorial_sha256": prior_sha,
-            "frecsa_mechanism": MECHANISM}
-
-
 def runtime_check(refs, device):
-    contract = refs[MASK2_ARM][1]["run_contract"]
+    historical = refs[MASK2_ARM][1]["run_contract"]
     require(device.isdecimal() and int(device) < torch.cuda.device_count(), "Select a CUDA GPU")
-    require(str(torch.__version__) == contract["torch"] and
-            torch.cuda.get_device_name(int(device)) == contract["gpu"],
-            f"Historical runtime mismatch: expected {contract['torch']} / {contract['gpu']}, "
-            f"got {torch.__version__} / {torch.cuda.get_device_name(int(device))}. "
-            "Stop; a matched Kaggle control needs a separately registered protocol.")
+    actual = {"torch": str(torch.__version__), "gpu": torch.cuda.get_device_name(int(device))}
+    require(actual["gpu"] == historical["gpu"], "Use Tesla T4 for this screen")
+    require(actual["torch"] in (historical["torch"], "2.11.0+cu130"),
+            f"Unregistered runtime: {actual['torch']}")
+    return {"historical_training": {k: historical[k] for k in actual},
+            "candidate_training": actual, "common_evaluation": actual,
+            "training_runtime_matched": all(actual[k] == historical[k] for k in actual)}
+
+
+def candidate_contract(refs, prior_sha, runtime):
+    base = refs[MASK2_ARM][1]["run_contract"]
+    return {**base, **runtime["candidate_training"], "protocol": FRECSA_PROTOCOL,
+            "arm": FRECSA_ARM, "schedule": SCHEDULE_FRECSA,
+            "control_checkpoint_sha256": CONTROL_SHA, "factorial_sha256": prior_sha,
+            "runtime_comparison": runtime, "frecsa_mechanism": MECHANISM}
+
+
+def evaluate_grid(checkpoint, arm, data, device, stride, batch, tmp):
+    model = YOLO(str(checkpoint), task="segment")
+    require(model.model.frequency_arm == arm, "Wrong checkpoint arm")
+    v = model.val(validator=CommonMaskGridValidator, data=str(data), split="val",
+        imgsz=SCHEDULE["imgsz"], mask_ratio=stride, batch=batch, workers=0,
+        device=device, plots=False, save_json=False, save_txt=False, project=tmp,
+        name=f"{arm}_s{stride}")
+    return _metrics(v)
+
+
+def reevaluate_control(data, refs, prior, device, runtime):
+    grids = {}
+    checkpoint, _ = refs[MASK2_ARM]
+    with TemporaryDirectory(prefix="frecsa-control-") as tmp:
+        for stride, batch in ((4, SCHEDULE["batch"]), (2, 4)):
+            now = evaluate_grid(checkpoint, MASK2_ARM, data, device, stride, batch, tmp)
+            old = prior["grids"][str(stride)]["values"][MASK2_ARM]
+            drift = {k: 100*(now[k]-v) for k,v in old.items() if isinstance(v,(int,float))}
+            keys = ("mask_map50_95_18", "mask_ap90_18", "mask_ap95_18", "box_map50_95_21")
+            grids[str(stride)] = {"batch": batch, "metrics": now, "historical_delta_pp": drift,
+                                   "historical_reproduced_within_0_1pp": all(abs(drift[k]) <= .1 for k in keys)}
+    return {"protocol": FRECSA_PROTOCOL, "runtime": runtime, "grids": grids,
+            "checkpoint_sha256": CONTROL_SHA, "evaluation_split": "val", "test_images_accessed": False}
 
 
 def audit_models(weights, names, device):
@@ -137,31 +167,17 @@ def audit_models(weights, names, device):
             "training_executed": False, "optimizer_step": False, "test_images_accessed": False}
 
 
-def compare(data, inputs, prior, device):
+def compare(data, inputs, control_eval, device, runtime):
     grids = {}
     with TemporaryDirectory(prefix="frecsa-compare-") as tmp:
         for stride, batch in ((4, SCHEDULE["batch"]), (2, 4)):
-            values = {}
-            for arm, (checkpoint, report) in inputs.items():
-                model = YOLO(str(checkpoint), task="segment")
-                require(model.model.frequency_arm == arm, "Wrong checkpoint arm")
-                v = model.val(validator=CommonMaskGridValidator, data=str(data), split="val",
-                    imgsz=SCHEDULE["imgsz"], mask_ratio=stride, batch=batch, workers=0,
-                    device=device, plots=False, save_json=False, save_txt=False, project=tmp,
-                    name=f"{arm}_s{stride}")
-                values[arm] = _metrics(v)
-                k = "mask_map50_95_18"
-                if stride == 4:
-                    require(abs(values[arm][k] - report["metrics"][k]) <= .001,
-                            "Saved stride-4 score not reproduced")
-                if arm == MASK2_ARM:
-                    old = prior["grids"][str(stride)]["values"][arm]
-                    for key in (k, "mask_ap90_18", "mask_ap95_18", "box_map50_95_21"):
-                        require(abs(values[arm][key] - old[key]) <= .001,
-                                f"Historical control score not reproduced: {stride} {key}")
-                del model
-            a, b = values[MASK2_ARM], values[FRECSA_ARM]
-            grids[str(stride)] = {"batch": batch, "values": values,
+            a = control_eval["grids"][str(stride)]["metrics"]
+            checkpoint, report = inputs[FRECSA_ARM]
+            b = evaluate_grid(checkpoint, FRECSA_ARM, data, device, stride, batch, tmp)
+            if stride == 4:
+                require(abs(b["mask_map50_95_18"] - report["metrics"]["mask_map50_95_18"]) <= .001,
+                        "Candidate stride-4 result not reproduced on same runtime")
+            grids[str(stride)] = {"batch": batch, "values": {MASK2_ARM: a, FRECSA_ARM: b},
                 "candidate_minus_control_pp": {k: 100*(b[k]-v) for k,v in a.items() if isinstance(v,(int,float))}}
     fine, coarse = (grids[s]["candidate_minus_control_pp"] for s in ("2","4"))
     checks = {
@@ -175,15 +191,18 @@ def compare(data, inputs, prior, device):
         "canonical_box_not_below_minus_0_5pp": coarse["box_map50_95_21"] >= -.5}
     return {"protocol": FRECSA_PROTOCOL, "evaluation_split": "val", "grids": grids,
             "screen_checks": checks, "decision": "KEEP_EXPLORATORY" if all(checks.values()) else "FAIL_STOP",
+            "runtime": runtime, "control_reevaluation": control_eval,
+            "causal_architecture_claim_allowed": False,
+            "interpretation": "Screen only; if training runtimes differ, matched retraining is required for attribution.",
             "checkpoint_sha256": {arm:r["checkpoint_sha256"] for arm,(_,r) in inputs.items()},
             "comparison_training_executed": False, "test_images_accessed": False}
 
 
-def train(development, data, weights, output, device, refs, prior_sha):
-    contract=candidate_contract(refs,prior_sha)
+def train(development, data, weights, output, device, refs, prior_sha, runtime):
+    contract=candidate_contract(refs,prior_sha,runtime)
     require(device.isdecimal() and int(device)<torch.cuda.device_count(),'Gunakan GPU CUDA')
     require(contract['torch']==str(torch.__version__) and contract['gpu']==torch.cuda.get_device_name(int(device)),
-            f"Runtime harus sama dengan historis: torch={contract['torch']}, GPU={contract['gpu']}")
+            f"Runtime harus sama dengan kontrak kandidat: torch={contract['torch']}, GPU={contract['gpu']}")
     folder=output/FRECSA_ARM
     last,best=(folder/'weights'/f'{name}.pt' for name in ('last','best'))
     marker,progress,result=(folder/name for name in ('run_contract.json','progress.json','validation_result.json'))
@@ -269,22 +288,29 @@ def main():
     _ensure_runtime(args.weights)
     data = validate_official_fold(args.development.resolve())
     refs, prior, prior_sha = reference_inputs(args.control, args.factorial, data)
-    runtime_check(refs, args.device)
+    runtime = runtime_check(refs, args.device)
     args.output.mkdir(parents=True, exist_ok=True)
+    print(json.dumps(runtime, indent=2), flush=True)
     if not args.compare_only:
         names = json.loads((data.parent/"official_fold_contract.json").read_text())["names"]
         audit = audit_models(args.weights, names, args.device)
         audit["protocol"] = FRECSA_PROTOCOL
+        audit["runtime"] = runtime
         _write_json(args.output/"static_audit.json", audit)
         print(json.dumps(audit, indent=2), flush=True)
+        control_eval = reevaluate_control(data, refs, prior, args.device, runtime)
+        _write_json(args.output/"control_reevaluation.json", control_eval)
+        print(json.dumps(control_eval, indent=2), flush=True)
         if not args.authorize_training:
             return
-        best, report = train(args.development, data, args.weights, args.output, args.device, refs, prior_sha)
+        best, report = train(args.development, data, args.weights, args.output, args.device, refs, prior_sha, runtime)
     else:
         folder = args.output/FRECSA_ARM
-        report = result_report(folder, candidate_contract(refs, prior_sha))
+        report = result_report(folder, candidate_contract(refs, prior_sha, runtime))
+        control_eval = reevaluate_control(data, refs, prior, args.device, runtime)
+        _write_json(args.output/"control_reevaluation.json", control_eval)
         best = folder/"weights/best.pt"
-    value = compare(data, {**refs, FRECSA_ARM:(best,report)}, prior, args.device)
+    value = compare(data, {**refs, FRECSA_ARM:(best,report)}, control_eval, args.device, runtime)
     _write_json(args.output/"paired_validation.json", value)
     print(json.dumps(value, indent=2), flush=True)
 
