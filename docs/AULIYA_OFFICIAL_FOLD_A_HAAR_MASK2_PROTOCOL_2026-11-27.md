@@ -51,3 +51,35 @@ Audit is the default. Explicit training authorization runs only `HAAR_MASK2`.
 The runtime checks the existing HAAR report and SHA-256 before training and
 binds the new arm to that exact checkpoint. The checkpoint and paired report
 have a separate output directory; the existing HAAR artifacts are read-only.
+
+## Follow-up: matched RGB + MASK2 control
+
+Protocol `auliya-official-fold-a-rgb-mask2-factorial-v1`. Train only
+`RGB_MASK2`, a fresh official YOLO26s-seg initialization with the same 1,152
+zero-initialized detail weights, stride-2 training raster, and stride-4
+checkpoint selection as `HAAR_MASK2`, but with an identity RGB frontend.
+Reuse the existing RGB, HAAR and HAAR_MASK2 checkpoints; do not initialize
+from any of them. The original ordered 676/119 development lists, schedule,
+seed 0, GPU, Torch and Ultralytics 8.4.210 must match. This is the official
+**fold A development list**, not access to held-out **acquisition group A**.
+
+Before training, require each historical checkpoint/report SHA to match its
+contract, the HAAR_MASK2 reference binding to match HAAR, and the prior
+two-grid report to match both. Require exact native RGB initialization,
+exact matched HAAR_MASK2 parameter state, an active Haar-versus-identity
+difference, and finite synthetic mask gradients without any optimizer step.
+Switching the RGB_MASK2 arm on for training requires explicit authorization.
+
+Evaluate all four arms at each shared grid and report signed contrasts:
+`RGB_MASK2 − RGB`, `HAAR_MASK2 − HAAR`, `HAAR − RGB`, and
+`HAAR_MASK2 − RGB_MASK2`. The interaction is the last contrast minus
+`HAAR − RGB`. Compare only within the same scoring grid. The fine-grid
+mask AP50–95/AP90/AP95 are diagnostic; canonical stride-4 macro, Bottom-3,
+Worst and box AP are guardrails. A Haar benefit must be supported against
+RGB_MASK2 on the same grid, not just against a stride-4 arm. No attribution
+to fine-grained classification, no tuning on validation and no group A.
+
+Use `notebooks/Auliya_Official_Fold_A_RGB_MASK2_Colab.ipynb`. It extends the
+same verified source ZIP with two embedded modules; no new Drive upload is
+needed. The pipeline writes `factorial_validation.json` and the new arm's
+checkpoint separately. Training, if authorized, concerns RGB_MASK2 only.
