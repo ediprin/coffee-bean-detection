@@ -18,6 +18,8 @@ from coffee_detector.analysis.auliya_robusta_preflight import REUSED_OBJECT_CLAS
 CONF=(.10,.25,.50)
 BOX=(.50,.75)
 MASK=(.50,.75,.90,.95)
+FRECSA='HAAR_MASK2_FRECSA'
+GATE_OFF='FRECSA_GATE_OFF'
 
 def match(ious, scores, conf=.25, threshold=.5):
     # Maximize valid pair cardinality first, then sum IoU. No class in matching.
@@ -49,11 +51,15 @@ def run(cfg):
     assert len(paths)==119
     for arm in cfg['arms']: assert _sha256(Path(cfg['weights'][arm]))==cfg['sha'][arm]
     out=Path(cfg['output']); rows=[]; fps=[]; metrics={}; truth={}
+    assert FRECSA in cfg['arms'] and GATE_OFF not in cfg['arms']
+    eval_arms=[*cfg['arms'],GATE_OFF]
+    gate_diagnostics={}
     runtime={'torch':str(torch.__version__),'ultralytics':ultralytics.__version__,'gpu':torch.cuda.get_device_name(0)}
     for grid in cfg['grids']:
-        metrics[str(grid)]={}; truth_grid={}
-        for arm in cfg['arms']:
-            seen=set(); local=[]; local_fp=[]
+        metrics[str(grid)]={}; truth_grid={}; detection_signatures={}
+        gate_diagnostics[str(grid)]={}
+        for arm in eval_arms:
+            seen=set(); local=[]; local_fp=[]; detection_signature={}
             class Capture(CommonMaskGridValidator):
                 def update_metrics(self,preds,batch):
                     for si,p in enumerate(preds):
@@ -71,6 +77,8 @@ def run(cfg):
                         pred=p['cls'].detach().cpu().numpy().reshape(-1).astype(int)
                         scores=p['conf'].detach().cpu().numpy().reshape(-1)
                         pb=p['bboxes'].detach().cpu().numpy()
+                        if arm in (FRECSA,GATE_OFF):
+                            detection_signature[image]=hashlib.sha256(pred.tobytes()+scores.tobytes()+pb.tobytes()).hexdigest()
                         overlaps=box_iou(g['bboxes'],p['bboxes']).detach().cpu().numpy()
                         # Only copy masks for selected pairs, not entire validation tensor collection.
                         cache={}
@@ -91,12 +99,22 @@ def run(cfg):
                                 local.append(row)
                     return super().update_metrics(preds,batch)
             print('INFERENCE ONLY',grid,arm,flush=True)
-            model=YOLO(cfg['weights'][arm],task='segment')
-            assert getattr(model.model,'frequency_arm','RGB')==arm
+            physical_arm=FRECSA if arm==GATE_OFF else arm
+            model=YOLO(cfg['weights'][physical_arm],task='segment')
+            assert getattr(model.model,'frequency_arm','RGB')==physical_arm
+            if physical_arm==FRECSA:
+                gate=model.model.model[-1].proto.mix
+                assert gate.numel()==1 and torch.isfinite(gate).all()
+                alpha=float(gate.detach().float().cpu().item())
+                gate_diagnostics[str(grid)][arm]={'trained_alpha':alpha,'trained_tanh_alpha':math.tanh(alpha),'effective_alpha':0. if arm==GATE_OFF else alpha}
+                if arm==GATE_OFF:
+                    with torch.no_grad(): gate.zero_()
+                    assert float(gate.detach().cpu())==0.
             with TemporaryDirectory(prefix='auliya-complementarity-') as tmp:
                 v=model.val(validator=Capture,data=str(data),split='val',imgsz=640,batch=16 if grid==4 else 4,workers=0,device='0',mask_ratio=grid,conf=.001,iou=.7,max_det=300,plots=False,save_json=False,save_txt=False,project=tmp,name=arm)
                 metric=_metrics(v)
             assert seen==paths
+            if arm in (FRECSA,GATE_OFF): detection_signatures[arm]=detection_signature
             expected=cfg['historical'].get(str(grid),{}).get(arm,{})
             drift={k:100*(metric[k]-val) for k,val in expected.items()}
             metrics[str(grid)][arm]={'metrics':metric,'historical_drift_pp':drift,'reproduced_within_0_1pp':all(abs(x)<=.1 for x in drift.values()) if drift else None}
@@ -104,15 +122,21 @@ def run(cfg):
             pd.DataFrame(rows).to_csv(out/'instance_predictions_partial.csv',index=False)
             (out/'endpoints_partial.json').write_text(json.dumps(metrics,indent=2))
             del model,v;gc.collect();torch.cuda.empty_cache()
+        gd=gate_diagnostics[str(grid)]
+        gd['postprocessed_box_class_conf_exact_images']=sum(detection_signatures[FRECSA][p]==detection_signatures[GATE_OFF][p] for p in detection_signatures[FRECSA])
+        gd['images']=len(paths)
+        active=metrics[str(grid)][FRECSA]['metrics']; off=metrics[str(grid)][GATE_OFF]['metrics']
+        gd['active_minus_off_pp']={k:100*(v-off[k]) for k,v in active.items() if isinstance(v,(float,int))}
+        gd['active_minus_off_mask_ap_per_class_pp']={k:100*(v-off['mask_ap_per_class'][k]) for k,v in active['mask_ap_per_class'].items()}
     df=pd.DataFrame(rows)
     df.to_csv(out/'instance_predictions.csv',index=False)
     pd.DataFrame(fps).to_csv(out/'unmatched_predictions.csv',index=False)
     # All 302 eligible GTs, unmatched are failures; matched-only results are separate.
-    summaries=[]; pairs=[]; subsets=[]; per_class=[]; routes=[]
+    summaries=[]; pairs=[]; subsets=[]; per_class=[]; routes=[]; gate_instances=[]
     for (grid,conf,box),d in df[df.primary18].groupby(['grid','conf_threshold','box_threshold']):
         keys=['image','gt_index','class_id','class_name']
         assert not d.duplicated(keys+['arm']).any()
-        y=d.pivot(index=keys,columns='arm',values='correct_class').reindex(columns=cfg['arms'])
+        y=d.pivot(index=keys,columns='arm',values='correct_class').reindex(columns=eval_arms)
         assert len(y)==302 and not y.isna().any().any()
         y=y.astype(bool)
         matched=d.pivot(index=keys,columns='arm',values='matched').reindex(columns=y.columns).astype(bool)
@@ -125,6 +149,10 @@ def run(cfg):
             for scope,k in [('all_gt',np.ones(len(y),bool)),('common_matched',common)]:
                 A=y.loc[k,a]; B=y.loc[k,b]
                 pairs.append({'grid':int(grid),'conf':conf,'box':box,'scope':scope,'a':a,'b':b,'n':len(A),'both_correct':int((A&B).sum()),'rescue_b':int((~A&B).sum()),'damage_b':int((A&~B).sum()),'both_wrong':int((~A&~B).sum()),'semantic_oracle_correct':int((A|B).sum())})
+        for idx in y.index:
+            gate_instances.append({'grid':int(grid),'conf':conf,'box':box,'image':idx[0],'gt_index':idx[1],'class_name':idx[3],'active_correct':bool(y.loc[idx,FRECSA]),'off_correct':bool(y.loc[idx,GATE_OFF]),'active_matched':bool(matched.loc[idx,FRECSA]),'off_matched':bool(matched.loc[idx,GATE_OFF]),'active_mask_iou':float(mi.loc[idx,FRECSA]),'off_mask_iou':float(mi.loc[idx,GATE_OFF]),'active_minus_off_mask_iou':float(mi.loc[idx,FRECSA]-mi.loc[idx,GATE_OFF]),'active_minus_off_boundary_band_iou':float(boundary.loc[idx,FRECSA]-boundary.loc[idx,GATE_OFF])})
+        # Gate-off is a within-checkpoint diagnostic, never an eighth oracle donor.
+        y=y[cfg['arms']]; matched=matched[cfg['arms']]; mi=mi[cfg['arms']]; boundary=boundary[cfg['arms']]
         for k in range(1,len(y.columns)+1):
             for ss in itertools.combinations(y.columns,k):
                 sem=y[list(ss)].any(axis=1); geom=mi[list(ss)].max(axis=1)
@@ -138,9 +166,10 @@ def run(cfg):
                         per_class.append({'grid':int(grid),'models':'+'.join(ss),'class':c,'n':len(s),'semantic_oracle_correct':int(s.sum()),'rgb_correct':int(y.loc[s.index,'RGB'].sum()),'mean_geometric_oracle_iou':float(geom.loc[s.index].mean())})
         for idx in y.index:
             routes.append({'grid':int(grid),'conf':conf,'box':box,'image':idx[0],'gt_index':idx[1],'class_name':idx[3],'semantic_correct_arms':'+'.join(y.columns[y.loc[idx]].tolist()),'matched_arms':'+'.join(matched.columns[matched.loc[idx]].tolist()),'best_mask_arm':mi.loc[idx].idxmax() if matched.loc[idx].any() else '', 'best_mask_iou':float(mi.loc[idx].max())})
-    for name,records in [('arm_summary',summaries),('pairwise_rescue_damage',pairs),('subset_oracles',subsets),('per_class_oracles',per_class),('instance_oracle_routes',routes)]:
+    for name,records in [('arm_summary',summaries),('pairwise_rescue_damage',pairs),('subset_oracles',subsets),('per_class_oracles',per_class),('instance_oracle_routes',routes),('frecsa_gate_instances',gate_instances)]:
         pd.DataFrame(records).to_csv(out/(name+'.csv'),index=False)
-    report={'protocol':'auliya-fold-a-complementarity-inference-v1','runtime':runtime,'training_executed':False,'test_images_accessed':False,'evaluation_split':'val','images':len(paths),'checkpoint_sha256':{a:cfg['sha'][a] for a in cfg['arms']},'endpoints':metrics,'note':'GT-dependent oracles are diagnostic, not deployable AP. Boundary band IoU is exploratory. Historical drift recorded, not silently ignored.'}
+    report={'protocol':'auliya-fold-a-complementarity-inference-v2','runtime':runtime,'training_executed':False,'test_images_accessed':False,'evaluation_split':'val','images':len(paths),'checkpoint_sha256':{a:cfg['sha'][a] for a in cfg['arms']},'endpoints':metrics,'gate_diagnostics':gate_diagnostics,'oracle_model_count':len(cfg['arms']),'oracle_subsets_per_grid_threshold':2**len(cfg['arms'])-1,'note':'GT-dependent oracles are diagnostic, not deployable AP. Boundary band IoU is exploratory. Historical drift recorded, not silently ignored.'}
+    (out/'frecsa_gate_diagnostics.json').write_text(json.dumps(gate_diagnostics,indent=2))
     (out/'audit_report.json').write_text(json.dumps(report,indent=2))
     print(pd.DataFrame(summaries).query('conf == .25 and box == .50').to_string(index=False))
     print('COMPLETE:',out)
