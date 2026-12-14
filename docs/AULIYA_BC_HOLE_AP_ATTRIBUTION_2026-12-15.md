@@ -93,3 +93,58 @@ whole streams (without score resampling) agrees: for Haar, TP/FP effects are
   stronger ability to count holes; it is descriptive of this validation run.
 
 Summary JSON: `outputs/auliya-bc-paired-holes-v1/full_c_false_positive_audit.json`.
+
+## Which classes became high-score hole false positives?
+
+`tools/auliya_bc_hole_fp_sources.py` scans all 420-image caches for any hole
+prediction at score ≥.25. It replays just those images, keeping the original
+rectangular canvas. The target labels, the high-score prediction classes and
+scores, and their IoU-.50 TP/FP assignments must reproduce the cache. Each
+hole FP is linked to the annotation with highest box IoU ≥.50. A first-to-second
+IoU gap below .05 is reported as ambiguous rather than treated as conclusive
+evidence of the source class.
+
+To screen a correction without training, keep only the highest scoring
+output at each exactly identical decoded box and redo class-aware mask
+matching. Also count FPs with a higher-scoring correct alternative at a
+near-identical box (IoU ≥.90). The correction screen can only remove boxes,
+so the skipped images cannot contribute any new hole predictions above .25.
+These are thresholded counts, not an AP promotion or a rule tuned on C.
+
+The sparse replay reproduced all high-score hole decisions (55 RGB, 54 AF2,
+68 Haar images). All **178** FPs could be attributed to a different
+annotated object with no ambiguity under the .05 IoU-gap rule. The most
+frequent annotated source classes were:
+
+| Predicted as | Method | Top annotated sources | Total FP |
+| --- | --- | --- | ---: |
+| Multiple-hole | RGB | Spotted 13, Single-hole 7, Normal 4 | 36 |
+| Multiple-hole | AF2 | Parchment-covered bean 24, Spotted 20, Large parchment 5 | 66 |
+| Multiple-hole | Haar | Spotted 16, Parchment-covered bean 10, Single-hole 7 | 44 |
+| Single-hole | RGB | Normal 6, Spotted 3, Brown 2 and Multiple-hole 2 | 15 |
+| Single-hole | AF2 | Normal 3, Immature 1, Parchment-covered bean 1 and Brown 1 | 6 |
+| Single-hole | Haar | Normal 5, Immature 2, Spotted 2 | 11 |
+
+For Haar Multiple-hole, Spotted and Parchment-covered bean account for
+26/44 errors, whereas Single-hole accounts for 7/44. Only 7/44 had a stronger
+correct alternative already emitted at an identical or near-identical box.
+Within the two targeted rivals, only 6/26 had that stronger correct label
+at the exact box (RGB 3/16, AF2 2/44). Removing extra outputs can therefore
+reduce FP without necessarily exposing the correct label; class confusion
+remains after deduplication.
+
+| Method | Multiple-hole TP / FP: native → exact-box top-1 | Single-hole TP / FP: native → exact-box top-1 |
+| --- | ---: | ---: |
+| RGB | 13 / 36 → 12 / 16 | 5 / 15 → 0 / 8 |
+| AF2 | 0 / 66 → 0 / 21 | 2 / 6 → 0 / 1 |
+| Haar | 17 / 44 → 16 / 23 | 5 / 11 → 0 / 4 |
+
+Do not apply an all-class highest-score-only rule. A post-hoc lead—not a
+validated change—is to test targeted suppression of secondary **Multiple-hole**
+outputs when an identical box already has a stronger Spotted or
+Parchment-covered prediction. Evaluate classwise AP and TP loss before any
+adoption; Single-hole should stay unchanged in this comparison. The remaining
+errors motivate comparing visible holes against those two confusing classes,
+not a one-vs-many counter. No test data or retraining.
+
+Per-image traces: `outputs/auliya-bc-paired-holes-v1/high_score_fp_sources.json`.
