@@ -148,3 +148,44 @@ errors motivate comparing visible holes against those two confusing classes,
 not a one-vs-many counter. No test data or retraining.
 
 Per-image traces: `outputs/auliya-bc-paired-holes-v1/high_score_fp_sources.json`.
+
+## Targeted exact-box rival filter
+
+`tools/auliya_bc_hole_rival_filter.py` applies one rule to the frozen native
+outputs: remove only **Multiple-hole** if a **Spotted** or **Parchment-covered
+bean** prediction at identical coordinates has a **strictly higher** score.
+Ties are retained. No threshold or box tolerance is fitted. The rule was
+motivated by the previous descriptive C audit, so this remains post-hoc
+development evidence, not a held-out confirmation.
+
+AP uses all 420 images and every native prediction down to the validator's
+minimum score. Scenes for which neither rival's score could exceed a target
+score are reused unchanged from the verified C cache. All other scenes replay
+in their original batch and canvas; cached prediction order, scores and labels
+are checked. For modified images the original TP mask/box flags must replay
+exactly; the surviving Multiple-hole predictions are then matched again.
+Non-target outputs are unchanged. No training, threshold search or group A.
+
+| Method | Mask AP50–95: native → filter (Δ pp) | Mask AP50: native → filter | Box AP50–95: native → filter | Mask TP / FP at score ≥ .25: native → filter | Mask TP / FP at score ≥ .001: native → filter |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RGB | 11.68% → 11.02% (−0.66) | 13.04% → 12.23% | 12.98% → 11.96% | 13 / 36 → 13 / 31 | 57 / 2,635 → 42 / 1,458 |
+| AF2 | 7.59% → 7.67% (+0.08) | 8.67% → 8.76% | 8.29% → 8.32% | 0 / 66 → 0 / 60 | 58 / 2,985 → 56 / 2,199 |
+| Haar | 15.03% → 16.58% (+1.55) | 16.88% → 18.58% | 16.45% → 17.92% | 17 / 44 → 17 / 32 | 58 / 2,888 → 52 / 1,725 |
+
+All counts use IoU ≥ .50. Box TP/FP at score ≥ .25 were identical to the
+mask counts shown. For Single-hole, mask AP50–95 and TP/FP at both reported
+cutoffs were unchanged in all three arms. The filter removed 1,192 RGB,
+788 AF2, and 1,169 Haar predictions across all scores. In Haar, 752 were
+suppressed by Spotted and 417 by Parchment-covered bean (the highest-scoring
+eligible rival for each removed prediction, not a ground-truth attribution).
+
+**Interpretation:** This filter helps Haar on C by suppressing competing
+Multiple-hole outputs, not by improving masks or learning to count holes.
+At score ≥ .25 it eliminates 12/44 of Haar's false positives with 17/17 TPs
+retained; at score ≥ .001 its TP count falls from 58 to 52. Reducing FPs is
+not enough by itself: RGB loses AP and AF2 has no TP at .25 either way.
+Keep the rule as a Haar-specific diagnostic finding; do not promote it as a
+general filter or claim held-out gains from this C-only analysis.
+
+Raw counts and per-image removals:
+`outputs/auliya-bc-paired-holes-v1/hole_rival_filter_result.json` (local output).
