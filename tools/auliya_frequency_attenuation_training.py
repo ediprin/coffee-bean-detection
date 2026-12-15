@@ -213,14 +213,14 @@ def evaluate(checkpoint,policy,data,val,gt,device,folder,grid,capture):
     del model;gc.collect();torch.cuda.empty_cache()
     return value
 
-def bridge(old,data,val,gt,device,output):
+def bridge(old,data,val,gt,device,output,source_sha):
     assert _sha256(old)==OLD_HAAR_SHA
     results={}
     for policy,(expected_n,expected_ap) in EXPECTED.items():
         m=evaluate(old,policy,data,val,gt,device,output/policy,2,True)
         assert m['correct_local']==expected_n and abs(m['mask_map50_95_18']-expected_ap)<=.001, (policy,m['correct_local'],m['mask_map50_95_18'])
         results[policy]=m
-    _write_json(output/'bridge_report.json',dict(protocol=PROTOCOL,training_executed=False,test_images_accessed=False,metrics=results))
+    _write_json(output/'bridge_report.json',dict(protocol=PROTOCOL,training_executed=False,test_images_accessed=False,source_sha=source_sha,development_sha256=CONTRACT_SHA,checkpoint_sha256=_sha256(old),torch=str(torch.__version__),gpu=torch.cuda.get_device_name(int(device)),ultralytics=ultralytics.__version__,metrics=results))
     print('PASS: three shortlisted conditions reproduced on frozen HAAR_MASK2',flush=True)
 
 def train_arm(arm,seed,data,train,val,gt,weights,device,output,work,source_sha):
@@ -297,17 +297,24 @@ def main():
     p.add_argument('--device',default='0');p.add_argument('--source-sha',required=True)
     p.add_argument('--authorize-training',action='store_true');p.add_argument('--bridge',action='store_true')
     a=p.parse_args();_ensure_runtime(a.weights)
+    root=Path(__file__).resolve().parent
+    code_files=['complementarity_audit.py','controlled_cue_v1.py','directional_selectivity_v2.py','frequency_angular_response_surface.py',Path(__file__).name]
+    actual_sha=hashlib.sha256(b''.join((root/k).read_bytes() for k in code_files)).hexdigest()
+    assert actual_sha==a.source_sha,'Source digest mismatch'
     assert torch.cuda.is_available() and a.device.isdecimal() and int(a.device)<torch.cuda.device_count()
     data,train,val=check_dataset(a.development);gt=json.loads(a.gt.read_text());assert set(gt)==set(val.values())
     short=json.loads(a.shortlist.read_text())
     for name,policy in [('isotropic','ISO'),('angular','ANG'),('matched_isotropic_for_angular','MATCHED_ISO')]:
         q=short[name];assert (q['sigma'],q['mix'],q['dose'])==POLICIES[policy] and q['eligible'] is True
     synthetic(a.weights,data,a.seed,'cuda:'+a.device)
-    if a.bridge:bridge(a.old_haar,data,val,gt,a.device,a.output/'bridge'/f'seed_{a.seed}')
+    if a.bridge:bridge(a.old_haar,data,val,gt,a.device,a.output/'bridge'/f'seed_{a.seed}',a.source_sha)
     if a.authorize_training:
         # Force bridge before first training on this pinned runtime in notebook.
         br=a.output/'bridge'/f'seed_{a.seed}'/'bridge_report.json'
         assert br.is_file(),'Run --bridge preflight first'
+        b=json.loads(br.read_text())
+        assert b['protocol']==PROTOCOL and b['source_sha']==a.source_sha and b['development_sha256']==CONTRACT_SHA and b['checkpoint_sha256']==OLD_HAAR_SHA and b['torch']==str(torch.__version__) and b['gpu']==torch.cuda.get_device_name(int(a.device)) and b['ultralytics']==ultralytics.__version__ and b['test_images_accessed'] is False and set(b['metrics'])==set(EXPECTED),'Bridge contract mismatch'
+        assert all(b['metrics'][k]['correct_local']==n and abs(b['metrics'][k]['mask_map50_95_18']-ap)<=.001 for k,(n,ap) in EXPECTED.items())
         train_arm(a.arm,a.seed,data,train,val,gt,a.weights,a.device,a.output,a.work,a.source_sha)
     else:print('PREFLIGHT ONLY: no training; no test access',flush=True)
 
