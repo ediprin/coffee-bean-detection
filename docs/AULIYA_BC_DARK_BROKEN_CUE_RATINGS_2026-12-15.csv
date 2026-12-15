@@ -1,0 +1,48 @@
+id,broken,broken_zone,dark,dark_zone,notes
+D01,yes,MC+MR+BC+BR,no,-,Pale exposed faces and snapped right-lower edge; dark only in the gap.
+D02,uncertain,-,uncertain,-,Dark recessed center of a wrinkled body; no confident outer break or black tissue outside the depression.
+D03,yes,BL+BC,no,-,Abrupt lower contour with two irregular pale lobes; dark line follows the central seam.
+D04,uncertain,-,uncertain,-,Dark elongated depression and otherwise rounded wrinkled body; contour break and independent black region are unclear.
+D05,uncertain,-,uncertain,-,Deep triangular shadow near the upper face; difficult to distinguish a cavity from a broken edge or dark tissue.
+D06,yes,ML+BL+BC,no,-,Jagged missing section on the lower-left outline with pale torn material; contrast stays around the cavity.
+D07,yes,MC+MR+BC+BR,no,-,Angular pale fragments meet an abrupt lower-right edge; darkness concentrated in the gap.
+D08,yes,ML+BL+BC,no,-,Open jagged lower-left edge and pale fracture face; no coherent black area.
+D09,no,-,yes,whole,Broad charcoal body with a rounded continuous outline.
+D10,no,-,yes,whole,Dark charcoal surface beyond the small highlights; no clear interrupted edge.
+D11,no,-,yes,whole,Dark body extends throughout the visible face; silhouette remains intact.
+D12,no,-,uncertain,-,Intact outline and diffuse deep-brown wrinkles; no clearly bounded black region.
+D13,yes,BL+BC,no,-,Lower notch between pale angular faces interrupts the outline; dark line is a seam.
+D14,no,-,uncertain,-,Rounded outline around a continuous horizontal cleft; brown body and darker cleft are not a clear black patch.
+D15,no,-,uncertain,-,Continuous outer oval around a shaded horizontal groove with diffuse brown surface.
+D16,no,-,yes,whole,Dark wrinkled body outside small reflected highlights; no clear clipped edge.
+D17,no,-,uncertain,-,Rounded outline and diffuse olive-brown mottling; black tissue is not clearly separable.
+D18,yes,MR+BR,no,-,Pronounced notch and exposed tan face along the lower-right side; small dark specks are not a coherent region.
+D19,no,-,uncertain,-,Dark horizontal cleft on a mostly continuous outline; diffuse green-brown shading off the groove.
+D20,yes,ML+BL+BC+BR,uncertain,-,Curved fragment with a cut lower edge; brown mottling not clearly distinguishable from black tissue.
+D21,yes,TC+MC+BC,no,-,Broad pale exposed face and chipped rim; dark pixels trace bordering fissures.
+D22,yes,TC,no,-,Upper edge truncation with a broad step; dark reddish-brown texture lacks a distinct black area.
+D23,yes,TC+MC,no,-,Stepped exposed pale top and missing angular piece; dark area only in the cavity.
+D24,uncertain,-,uncertain,-,Triangular recessed dark feature within a wrinkled face; fracture or dark tissue cannot be separated confidently.
+D25,no,-,no,-,Continuous outline and tan-brown textured body without a coherent black patch.
+D26,no,-,uncertain,-,Diffuse deep brown across intact wrinkled surface; no clear boundary for black tissue.
+D27,yes,TC,no,-,Stepped upper contour suggests missing material; reddish brown surface without a separate black patch.
+D28,uncertain,-,uncertain,-,Soft-focused uneven outline and a diffuse brown-grey body; both cues are indistinct.
+D29,yes,TL+TC,no,-,Jagged pale top rim and a missing angular section; dark areas occupy the gaps.
+D30,uncertain,-,uncertain,-,Deep central opening in a coarse brown face; not enough evidence of an external broken edge or dark tissue.
+D31,uncertain,-,uncertain,-,Diagonal ragged split is visible but largely internal; dark-vs-brown surface remains ambiguous.
+D32,yes,MR,no,-,Large gap opens through right contour with visible inner face; dark cavity alone does not count.
+D33,uncertain,-,yes,MC+MR+BC+BR,Dark area extends over face away from pits; upper-left irregularity is too hard to establish as a fracture.
+D34,yes,TL+ML+BL,yes,MC+BC,Narrow crescent fragment has an exposed irregular left edge and contiguous dark tissue over the middle-lower face.
+D35,yes,MC+BC,no,-,Bright angular fracture surface and open lower split; dark material confined to the gap.
+D36,no,-,yes,MC+MR+BC,Outer contour is continuous; dark mottling forms a localized body patch away from the edge.
+D37,no,-,uncertain,-,Complete outer outline around dark cleft; coarse brown texture outside the cleft is not clearly black.
+D38,yes,BC+BL,yes,TC+MC+MR,Irregular lower cut and dark body surface above it beyond the crevice.
+D39,uncertain,-,uncertain,-,Adjacent material fills the crop edge and obscures the outline; no confidently isolated dark area.
+D40,yes,MR+BR,no,-,Pronounced right-side notch and exposed tan lower face; darker marks follow the seam.
+D41,uncertain,-,uncertain,-,Ragged diagonal interior seam on an otherwise rounded face; dark and brown areas blend.
+D42,no,-,no,-,Intact soft outline and tan-brown tissue without a clear black region.
+D43,yes,ML+BL+BC+BR,uncertain,-,Cut lower edge of curved fragment clear; body coloration diffusely brown and grey.
+D44,yes,MC+BC,no,-,Pale angular exposed face and disrupted lower border; darkness in the split rather than surface tissue.
+D45,yes,TC+MC+BC,no,-,Broad exposed pale inner face and chipped rim; darker contour shadows only.
+D46,yes,TL+ML+BL,yes,MC+BC,Crescent fragment with abrupt left cut and dark continuous tissue away from the bright sidewall.
+D47,yes,TL+BL+BC,yes,TC+MC,Cropped triangular fragment with visibly ragged outline and dark wrinkled body.
