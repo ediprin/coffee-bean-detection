@@ -282,3 +282,41 @@ these two classes explain 21/34 residual FP. This is a C-only diagnostic.
 
 Per-candidate geometry and scores:
 `outputs/auliya-bc-paired-holes-v1/haar_remaining_fp_result.json` (local output).
+
+### Haar: can exact-box score margins separate the 21 rival FP from the 17 TP?
+
+Use the unchanged Berkulit Tanduk-only output at score ≥ .25 and mask
+IoU .50. The `--margin-reference` mode checks the entire prior residual-FP
+report for exact replay before comparing the 17 TP with the 14 FP on
+Bertutul and seven FP on Single-hole. For each rival the margin is the
+Multiple-hole score minus the highest emitted rival score at numerically
+identical box coordinates. Missing rivals are not imputed. The two-rival
+margin subtracts the stronger rival and is observed only when both appear.
+Concordance is the fraction of observed TP–FP pairs ranked TP first, with
+half credit for ties; the raw target score is compared on the same subset.
+This is a score audit, not a threshold sweep or a trained classifier. No A.
+
+Both rivals are emitted at the exact box in all 38 audited detections. The
+target score alone has near-identical medians for TP and pooled FP (0.341
+vs 0.342) and 51.0% concordance. The margin comparisons below use the same
+17 TP in each row. Scores and margins are on the 0–1 score scale (margins
+can be negative).
+
+| Margin against | FP cohort | TP median [min, max] | FP median [min, max] | Margin concordance | Target score alone, same cohort |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bertutul | 14 Bertutul FP | 0.318 [0.237, 0.423] | 0.218 [0.004, 0.378] | 79.4% | 54.2% |
+| Single-hole | 7 Single-hole FP | 0.326 [0.249, 0.435] | 0.250 [−0.049, 0.525] | 64.7% | 44.5% |
+| Bertutul | All 21 FP | 0.318 [0.237, 0.423] | 0.201 [−0.186, 0.494] | 74.2% | 51.0% |
+| Single-hole | All 21 FP | 0.326 [0.249, 0.435] | 0.309 [−0.049, 0.525] | 62.7% | 51.0% |
+| Stronger of both | All 21 FP | 0.318 [0.237, 0.423] | 0.201 [−0.186, 0.494] | 74.8% | 51.0% |
+
+**Interpretation:** The Bertutul margin is more informative than raw target
+confidence on these selected C cases, but none of the ranges is cleanly
+separated. In 87 of 357 TP–FP comparisons an FP has at least as large a
+margin as a TP against *both* rivals. No decision score that only rewards
+larger margins against both rivals can perfectly separate even this subset.
+The concordances are descriptive over 17 TP images and 19 FP images, not
+out-of-sample estimates. Do not turn the observed ranges into a new cutoff.
+
+Per-detection scores and margins:
+`outputs/auliya-bc-paired-holes-v1/haar_hole_margin_result.json` (local output).

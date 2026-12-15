@@ -23,6 +23,7 @@ from auliya_bc_hole_rival_filter import HAAR_RULES, TARGET, select
 
 RULE = 'berkulit_tanduk_only'
 MASK_IOU = .50
+MARGIN_RIVALS = {'bertutul': 2, 'berlubang_satu': 1}
 
 
 def assigned_predictions(overlap, targets, classes):
@@ -73,7 +74,17 @@ def describe_fp(j, boxes, scores, classes, targets, biou, miou, assigned, predic
     return row
 
 
-def capture_for(ref, selected, historical_traces, rows, counts):
+def exact_rival_margins(j, boxes, scores, classes):
+    exact = np.all(boxes == boxes[j], axis=1)
+    target_score = float(scores[j])
+    result = {}
+    for name, rival in MARGIN_RIVALS.items():
+        score = score_relation(scores, exact & (classes == rival), target_score)['best_score']
+        result[name] = {'score': score, 'margin': target_score-score if score is not None else None}
+    return result
+
+
+def capture_for(ref, selected, historical_traces, rows, counts, margin_rows=None):
     class Capture(SegmentationValidator):
         def get_dataloader(self, path, batch):
             require(self.args.overlap_mask, 'The historical overlap-mask policy changed')
@@ -107,10 +118,14 @@ def capture_for(ref, selected, historical_traces, rows, counts):
                 counts[name] = {'before': mask_counts(np.asarray(old['pred_cls']), np.asarray(old['conf']), base['tp_m']),
                                 'after': {kind: mask_counts(classes, scores, post[k])
                                           for kind, k in (('mask', 'tp_m'), ('box', 'tp'))}}
+                boxes = filtered['bboxes'].numpy()
+                if margin_rows is not None:
+                    margin_rows[name] = [dict(index=int(j), score=float(scores[j]), tp=bool(post['tp_m'][j, 0]),
+                                              rival_margins=exact_rival_margins(j, boxes, scores, classes))
+                                         for j in np.flatnonzero(high)]
                 fp = np.flatnonzero(high & ~post['tp_m'][:, 0])
                 if not len(fp):
                     continue
-                boxes = filtered['bboxes'].numpy()
                 biou = box_iou(gt['bboxes'], filtered['bboxes']).numpy()
                 miou = (mask_iou(gt['masks'].flatten(1), filtered['masks'].flatten(1).float()).numpy()
                         if len(targets) else np.zeros_like(biou))
@@ -154,17 +169,90 @@ def overview(rows, names):
             'wrong_class_clear_score_relations': score_cases(clear)}
 
 
+def margin_comparison(tp, fp, feature):
+    def group(rows):
+        values = [(feature(r), r['score']) for r in rows]
+        observed = [(v,s) for v,s in values if v is not None]
+        return np.asarray(observed, dtype=float).reshape(-1,2), len(rows)-len(observed)
+
+    def stats(x, missing):
+        return dict(n=len(x), missing=missing, minimum=float(x.min()) if len(x) else None,
+                    median=float(np.median(x)) if len(x) else None, maximum=float(x.max()) if len(x) else None,
+                    negative=int((x<0).sum()), zero=int((x==0).sum()))
+
+    def concordance(t, f):
+        pairs = t[:,None]-f
+        return float(((pairs>0).sum()+.5*(pairs==0).sum())/pairs.size) if pairs.size else None
+
+    t, t_missing = group(tp)
+    f, f_missing = group(fp)
+    return dict(tp=stats(t[:,0],t_missing), fp=stats(f[:,0],f_missing),
+                observed_ranges_overlap=bool(t[:,0].min()<=f[:,0].max() and f[:,0].min()<=t[:,0].max()) if len(t) and len(f) else None,
+                all_observed_tp_above_all_fp=bool(t[:,0].min()>f[:,0].max()) if len(t) and len(f) else None,
+                concordance_tp_higher=concordance(t[:,0],f[:,0]),
+                same_subset_target_score_concordance=concordance(t[:,1],f[:,1]))
+
+
+def margin_breakdown(captures, fp_rows):
+    tp, by_class, fp = [], {k:[] for k in MARGIN_RIVALS}, []
+    id_to_name = {v:k for k,v in MARGIN_RIVALS.items()}
+    for image, detections in captures.items():
+        gt_rows = {r['candidate_index_after_filter']:r for r in fp_rows.get(image, [])}
+        require(set(gt_rows) == {r['index'] for r in detections if not r['tp']}, f'FP identities changed: {image}')
+        for r in detections:
+            if r['tp']:
+                tp.append(dict(r, image=image, source='berlubang_lebih_dari_satu'))
+                continue
+            label = gt_rows[r['index']]
+            source = id_to_name.get(label['source_class'])
+            if source is None:
+                continue
+            require(label['cause']=='wrong_class' and not label['association_ambiguous'] and label['score']==r['score'],
+                    f'FP rival calibration changed: {image}')
+            require(label['correct_exact']['best_score']==r['rival_margins'][source]['score'],
+                    f'FP same-box score changed: {image}')
+            item = dict(r, image=image, source=source)
+            by_class[source].append(item)
+            fp.append(item)
+    require(len(tp)==17 and [len(by_class[k]) for k in MARGIN_RIVALS]==[14,7], 'Wrong margin cohort counts')
+
+    def margin(r, k):
+        return r['rival_margins'][k]['margin']
+
+    def two(r):
+        return tuple(margin(r,k) for k in MARGIN_RIVALS)
+
+    def strictest(r):
+        values = two(r)
+        return min(values) if None not in values else None
+
+    t_both, f_both = ([two(r) for r in rows if None not in two(r)] for rows in (tp,fp))
+    # Any such pair cannot be cleanly separated by a score monotone in both margins.
+    dominating_pairs = sum(all(f>=t for f,t in zip(b,a,strict=True)) for a in t_both for b in f_both)
+    return dict(cohorts=[*tp,*fp], rival_specific={k:margin_comparison(tp,by_class[k],lambda r:margin(r,k)) for k in MARGIN_RIVALS},
+                pooled_fp={k:margin_comparison(tp,fp,lambda r:margin(r,k)) for k in MARGIN_RIVALS},
+                strongest_rival_complete_cases=margin_comparison(tp,fp,strictest),
+                target_score_control=margin_comparison(tp,fp,lambda r:r['score']),
+                two_margin_dominance={'fp_at_least_as_large_in_both':dominating_pairs,'comparable_pairs':len(t_both)*len(f_both)},
+                distinct_images={'tp':len({r['image'] for r in tp}), 'fp':len({r['image'] for r in fp})})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('metadata', 'bundle', 'checkpoint', 'cache', 'breakdown', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--margin-reference', type=Path,
+                        help='Audit exact-box margins against a prior residual-FP report; no threshold sweep')
     a = parser.parse_args()
-    require(a.output.resolve() not in {a.cache.resolve(), a.breakdown.resolve()}, 'Do not overwrite an audit input')
+    paths = (a.cache,a.breakdown,a.margin_reference)
+    require(a.output.resolve() not in {p.resolve() for p in paths if p is not None}, 'Do not overwrite an audit input')
     require(ultralytics.__version__ == '8.4.96', 'Require pinned Ultralytics 8.4.96')
     for p, sha in ((a.metadata, METADATA_SHA256), (a.bundle, PILOT_SHA256), (a.checkpoint, ARM_HASHES['HAAR'])):
         require(_sha256(p) == sha, f'Bad hash: {p.name}')
     ref_report = json.loads(a.breakdown.read_text(encoding='utf-8'))
     cache = json.loads(a.cache.read_text(encoding='utf-8'))
+    margin_ref = json.loads(a.margin_reference.read_text(encoding='utf-8')) if a.margin_reference is not None else None
+    captures = {} if margin_ref is not None else None
     require(ref_report['protocol'] == 'auliya-bc-haar-hole-rival-breakdown-v1' and
             ref_report['checkpoint_sha256'] == cache['checkpoint_sha256'] == ARM_HASHES['HAAR'] and cache['arm'] == 'HAAR' and
             ref_report['rules'][RULE] == list(HAAR_RULES[RULE]) and ref_report['target_class'] == TARGET and
@@ -184,10 +272,13 @@ def main():
         data, names, inventory = stage_c(a.metadata, a.bundle, root/'c_only')
         require(set(ref) == inventory and names[TARGET] == 'biji_berlubang_lebih_satu' and
                 names[HAAR_RULES[RULE][0]] == 'biji_kulit_tanduk', 'Wrong C inventory or class mapping')
+        if margin_ref is not None:
+            require([names[k] for k in MARGIN_RIVALS.values()]==['biji_bertutul_tutul','biji_berlubang_satu'],
+                    'Wrong rival class mapping')
         model = YOLO(str(a.checkpoint), task='segment')
         require(model.model.frequency_arm == 'HAAR' and model.model.model[-1].end2end, 'Wrong checkpoint output mode')
         print(f'Haar: replaying {len(selected)} C scenes with a target score >= {CONF}', flush=True)
-        model.val(validator=capture_for(ref, selected, trace, rows, counts), data=str(data), split='val', imgsz=640,
+        model.val(validator=capture_for(ref, selected, trace, rows, counts, captures), data=str(data), split='val', imgsz=640,
                   batch=8, device='cpu', workers=0, plots=False, save_json=False, save_txt=False, verbose=False,
                   project=str(root/'runs'), name='haar_c')
     require(set(counts) == selected, 'A C scene was not analyzed')
@@ -205,6 +296,13 @@ def main():
                   checkpoint_sha256=ARM_HASHES['HAAR'], breakdown_sha256=_sha256(a.breakdown), class_names=names,
                   audited_prediction_score=CONF, mask_iou=MASK_IOU, bbox_iou=BOX_IOU, near_box_iou=NEAR_SAME_BOX,
                   association_ambiguity_margin=GT_AMBIGUITY, counts_before=before, counts_after=after, summary=summary, rows=rows)
+    if margin_ref is not None:
+        require(margin_ref==result, 'Prior residual C report did not reproduce exactly')
+        breakdown = margin_breakdown(captures, rows)
+        result.pop('rows')
+        result.update(protocol='auliya-bc-haar-hole-margin-v1', margin_reference_sha256=_sha256(a.margin_reference),
+                      residual_reference_exact=True, margin_rivals=MARGIN_RIVALS, threshold_search_executed=False,
+                      margin_summary={k:v for k,v in breakdown.items() if k!='cohorts'}, rows=breakdown['cohorts'])
     a.output.parent.mkdir(parents=True, exist_ok=True)
     _write_json(a.output, result)
     print(json.dumps({k: v for k, v in result.items() if k != 'rows'}, indent=2))

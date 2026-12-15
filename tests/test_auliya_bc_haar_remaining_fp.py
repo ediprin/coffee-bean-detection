@@ -57,3 +57,24 @@ def test_wrong_class_score_accounting_excludes_ambiguous_objects(monkeypatch):
     assert result['wrong_class_by_gt']['rival']['clear_gt'] == 1
     assert result['wrong_class_clear_score_relations']['correct_exact']['not_emitted'] == 1
     assert result['wrong_class_clear_score_relations']['correct_near']['tie'] == 1
+
+
+def test_margins_use_max_exact_box_score_and_do_not_impute_absent_rival(monkeypatch):
+    m = _module(monkeypatch)
+    boxes = np.array([[0, 0, 100, 100]] * 3 + [[0, 0, 100, 99]])
+    scores = np.array([.75, .25, .50, .99])
+    classes = np.array([0, 2, 2, 1])
+    assert m.exact_rival_margins(0, boxes, scores, classes) == {
+        'bertutul': {'score': .50, 'margin': .25}, 'berlubang_satu': {'score': None, 'margin': None}}
+
+
+def test_margin_concordance_reports_ties_overlap_and_same_subset_control(monkeypatch):
+    m = _module(monkeypatch)
+    tp = [{'score': .75, 'margin': .25}, {'score': .99, 'margin': None}, {'score': .5, 'margin': .5}]
+    fp = [{'score': .625, 'margin': .25}, {'score': .625, 'margin': .75}]
+    report = m.margin_comparison(tp, fp, lambda r: r['margin'])
+    assert report['tp']['n'] == 2 and report['tp']['missing'] == 1
+    assert report['observed_ranges_overlap'] is True
+    assert report['all_observed_tp_above_all_fp'] is False
+    assert report['concordance_tp_higher'] == .375
+    assert report['same_subset_target_score_concordance'] == .5
