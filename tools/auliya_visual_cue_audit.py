@@ -291,4 +291,29 @@ def main():
        'interpretation':'Exploratory associations; no independent confirmation or causal claims; native features exported for subsequent sensitivity only; no learned router. GT masks are oracle diagnostic support.'}
     (out/'visual_cue_report.json').write_text(json.dumps(r,indent=2))
     print(json.dumps(r,indent=2))
-if __name__=='__main__':main()
+def self_test():
+    # No images from the experiment: geometry, masking, and a known paired effect.
+    mask=np.zeros((96,96),bool); mask[12:84,16:80]=True
+    rgb=np.full((96,96,3),128,np.uint8)
+    f=features(rgb,mask)
+    assert abs(f['area_px']-72*64)<1e-9
+    assert f['gradient_mean']<1e-6 and f['dwt1_detail_total']<1e-8
+    rng=np.random.default_rng(42)
+    textured=rgb.copy(); textured[mask]=rng.integers(0,256,(int(mask.sum()),3),dtype=np.uint8)
+    t=features(textured,mask)
+    assert t['dwt1_detail_total']>f['dwt1_detail_total']
+    # Test independence from pixels outside the GT region.
+    exterior=rgb.copy();exterior[~mask]=rng.integers(0,256,(int((~mask).sum()),3),dtype=np.uint8)
+    e=features(exterior,mask)
+    for k in f: assert np.isclose(f[k],e[k],equal_nan=True),k
+    # Known within-class positive association, clustered at image level.
+    z=pd.DataFrame({'class_id':np.repeat([0,1,2],20),'image':[f'i{i//2}' for i in range(60)],
+                    'cue':np.tile(np.arange(20),3),'area_px':np.exp(rng.normal(7,.2,60)),
+                    'rescue':np.tile([0]*10+[1]*10,3)})
+    result=model_effect(z,'cue','rescue',True)
+    assert result is not None and result['beta']>0
+    print('Synthetic cue checks passed.',flush=True)
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--self-test']: self_test()
+    else: main()
