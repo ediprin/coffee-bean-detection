@@ -84,7 +84,7 @@ def exact_rival_margins(j, boxes, scores, classes):
     return result
 
 
-def capture_for(ref, selected, historical_traces, rows, counts, margin_rows=None):
+def capture_for(ref, selected, historical_traces, rows, counts, margin_rows=None, visual_capture=None):
     class Capture(SegmentationValidator):
         def get_dataloader(self, path, batch):
             require(self.args.overlap_mask, 'The historical overlap-mask policy changed')
@@ -119,6 +119,8 @@ def capture_for(ref, selected, historical_traces, rows, counts, margin_rows=None
                                 'after': {kind: mask_counts(classes, scores, post[k])
                                           for kind, k in (('mask', 'tp_m'), ('box', 'tp'))}}
                 boxes = filtered['bboxes'].numpy()
+                if visual_capture is not None:
+                    visual_capture(name,batch['img'][i],gt,boxes,high)
                 if margin_rows is not None:
                     margin_rows[name] = [dict(index=int(j), score=float(scores[j]), tp=bool(post['tp_m'][j, 0]),
                                               rival_margins=exact_rival_margins(j, boxes, scores, classes))
@@ -243,8 +245,13 @@ def main():
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--margin-reference', type=Path,
                         help='Audit exact-box margins against a prior residual-FP report; no threshold sweep')
+    parser.add_argument('--visual-cohort',type=Path,help='Frozen C margin result to reproduce before rendering crops')
+    parser.add_argument('--visual-dir',type=Path,help='New directory for anonymized source/Haar contact sheets')
     a = parser.parse_args()
-    paths = (a.cache,a.breakdown,a.margin_reference)
+    require((a.visual_cohort is None and a.visual_dir is None) or
+            (a.visual_cohort is not None and a.visual_dir is not None and a.margin_reference is not None),
+            'Visual capture requires a frozen margin cohort, residual report and new output directory')
+    paths = (a.cache,a.breakdown,a.margin_reference,a.visual_cohort)
     require(a.output.resolve() not in {p.resolve() for p in paths if p is not None}, 'Do not overwrite an audit input')
     require(ultralytics.__version__ == '8.4.96', 'Require pinned Ultralytics 8.4.96')
     for p, sha in ((a.metadata, METADATA_SHA256), (a.bundle, PILOT_SHA256), (a.checkpoint, ARM_HASHES['HAAR'])):
@@ -253,6 +260,13 @@ def main():
     cache = json.loads(a.cache.read_text(encoding='utf-8'))
     margin_ref = json.loads(a.margin_reference.read_text(encoding='utf-8')) if a.margin_reference is not None else None
     captures = {} if margin_ref is not None else None
+    visual_ref = None
+    if a.visual_cohort is not None:
+        visual_ref = json.loads(a.visual_cohort.read_text(encoding='utf-8'))
+        require(not a.visual_dir.exists() and visual_ref['protocol']=='auliya-bc-haar-hole-margin-v1' and
+                visual_ref['scope']=='C only' and len(visual_ref['rows'])==38 and
+                visual_ref['test_images_accessed'] is False and visual_ref['training_executed'] is False,
+                'Wrong visual cohort or existing output directory')
     require(ref_report['protocol'] == 'auliya-bc-haar-hole-rival-breakdown-v1' and
             ref_report['checkpoint_sha256'] == cache['checkpoint_sha256'] == ARM_HASHES['HAAR'] and cache['arm'] == 'HAAR' and
             ref_report['rules'][RULE] == list(HAAR_RULES[RULE]) and ref_report['target_class'] == TARGET and
@@ -277,8 +291,12 @@ def main():
                     'Wrong rival class mapping')
         model = YOLO(str(a.checkpoint), task='segment')
         require(model.model.frequency_arm == 'HAAR' and model.model.model[-1].end2end, 'Wrong checkpoint output mode')
+        visual_capture = None
+        if visual_ref is not None:
+            from auliya_bc_haar_hole_visual import collector
+            visual_capture, crops = collector(visual_ref['rows'],model.model.input_enhancer)
         print(f'Haar: replaying {len(selected)} C scenes with a target score >= {CONF}', flush=True)
-        model.val(validator=capture_for(ref, selected, trace, rows, counts, captures), data=str(data), split='val', imgsz=640,
+        model.val(validator=capture_for(ref, selected, trace, rows, counts, captures, visual_capture), data=str(data), split='val', imgsz=640,
                   batch=8, device='cpu', workers=0, plots=False, save_json=False, save_txt=False, verbose=False,
                   project=str(root/'runs'), name='haar_c')
     require(set(counts) == selected, 'A C scene was not analyzed')
@@ -303,6 +321,10 @@ def main():
         result.update(protocol='auliya-bc-haar-hole-margin-v1', margin_reference_sha256=_sha256(a.margin_reference),
                       residual_reference_exact=True, margin_rivals=MARGIN_RIVALS, threshold_search_executed=False,
                       margin_summary={k:v for k,v in breakdown.items() if k!='cohorts'}, rows=breakdown['cohorts'])
+    if visual_ref is not None:
+        from auliya_bc_haar_hole_visual import write_panels
+        require(visual_ref==result,'Frozen C margin cohort did not reproduce exactly')
+        write_panels(result['rows'],crops,a.visual_dir,_sha256(a.visual_cohort))
     a.output.parent.mkdir(parents=True, exist_ok=True)
     _write_json(a.output, result)
     print(json.dumps({k: v for k, v in result.items() if k != 'rows'}, indent=2))

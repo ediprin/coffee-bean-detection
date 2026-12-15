@@ -320,3 +320,60 @@ out-of-sample estimates. Do not turn the observed ranges into a new cutoff.
 
 Per-detection scores and margins:
 `outputs/auliya-bc-paired-holes-v1/haar_hole_margin_result.json` (local output).
+
+### Haar: label-blind visual review of the same 38 detections
+
+The visual replay must reproduce the full frozen margin report exactly. It
+crops the same decoded box from the original C photograph and from the
+640-scale letterboxed tensor after the checkpoint's fixed Haar enhancer.
+The source crop inverts both resize ratios and padding; panels only enlarge
+pixels for display. They show shuffled IDs, not labels, prediction scores
+or cohort. A single reviewer rates the visible morphology before joining
+the labels: surface marks, one pit-like feature, multiple pit-like features,
+one pit-like feature plus surface marks, or ambiguous. A pit-like feature
+means an apparent localized depression/opening with a discernible edge, not
+every dark pixel or ring. This is visual description, not physical defect
+verification or attribution of the model's internal decision. The follow-up
+focus is the top three FP per true rival by its own margin, and the top five
+overall by margin against the stronger of the two rivals. No operating
+cutoff change, training, or group A access.
+
+| Annotation and outcome | Surface marks | One pit-like feature | One pit-like feature + marks | Multiple distinct pits | Ambiguous |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bertutul, predicted Multiple-hole (14 FP) | 11 | 0 | 0 | 0 | 3 |
+| Single-hole, predicted Multiple-hole (7 FP) | 0 | 5 | 1 | 0 | 1 |
+| Multiple-hole, correctly predicted (17 TP) | 0 | 16 | 1 | 0 | 0 |
+
+The highest own-rival margins show two recurring confusions:
+
+| True class | Blind ID | Score Multiple-hole / true class | Margin | Visible cue |
+| --- | --- | ---: | ---: | --- |
+| Bertutul | V14 | .422 / .044 | +.378 | Blotchy surface and edge notch; no discrete holes resolved |
+| Bertutul | V08 | .512 / .144 | +.369 | Same-looking motif of brown marks and a side indentation |
+| Bertutul | V22 | .328 / .022 | +.306 | Brown surface patch cluster and darker notch on the rim |
+| Single-hole | V17 | .588 / .063 | +.525 | One dark pit-like endpoint of a diagonal cleft |
+| Single-hole | V16 | .570 / .053 | +.517 | One dark feature at the cleft tip; rough edges, no clearly independent second pit |
+| Single-hole | V24 | .363 / .051 | +.312 | Creased greenish surface; no separate pit can be resolved confidently |
+
+The top five after taking the stronger rival on each box are V17, V16,
+V14, V08 and V24. The spots/clefts are visible in the original crops as well
+as the Haar input; these panels cannot isolate the causal effect of the
+Haar transform or establish what the model attended to.
+
+**Important limit:** 16/17 TP share a strikingly similar motif: one dark
+feature at the top of a long vertical cleft. Nine Bertutul FP share the
+mottled side-notch motif, and five Single-hole FP share a diagonal cleft
+with a dark tip. These are manually noted visual recurrences, not verified
+physical bean identities, and the 38 detections should not be read as
+38 independent appearances. No reviewed crop resolves multiple distinct
+punctures under the conservative rubric, even among the annotated TP.
+That does not prove annotation error: the photo may not resolve additional
+holes, the decisive cue may be outside the visible face, or the class may
+reflect the original source label. It does mean this result cannot support
+a claim that Haar is counting holes. The next diagnostic should check
+source-object/template recurrence and the label/visibility contract within
+B/C before designing another score rule.
+
+Blind [ratings](AULIYA_BC_HAAR_HOLE_VISUAL_RATINGS_2026-12-15.csv) were
+recorded before joining scores/outcomes. Pixels, the key, and the review
+report are local in `outputs/auliya-bc-paired-holes-v1/haar_blind_visual/`.

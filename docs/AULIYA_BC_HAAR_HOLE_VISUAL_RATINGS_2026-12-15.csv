@@ -1,0 +1,39 @@
+id,appearance,motif,notes
+V01,surface_marks,reticulate_mottle,Reticulated brown flecks on the face; no discrete edged opening visible.
+V02,single_pit_like,vertical_top_pit,One dark cavity-like feature at the head of a long vertical cleft; lower dark segments follow the cleft.
+V03,surface_marks,mottled_side_notch,Cluster of shallow-looking brown marks on the face and a small side notch; no clear second aperture.
+V04,single_pit_like,vertical_top_pit,One dark pit-like head and an elongated vertical fissure with intermittent shade.
+V05,single_pit_like,vertical_top_pit,One conspicuous dark opening at the upper cleft; other dark pixels track the cleft.
+V06,surface_marks,mottled_side_notch,Central brown marks and lateral notch; no separately bounded pits resolved.
+V07,single_pit_like,vertical_top_pit,Single dark pit-like head above a vertical seam; no distinct extra aperture visible.
+V08,surface_marks,mottled_side_notch,Irregular brown marks in a central band and one side indentation.
+V09,single_pit_and_marks,ruffled_diagonal_pit,One dark rounded opening along a diagonal fissure amid broad wrinkled mottling.
+V10,single_pit_like,vertical_top_pit,One deep-looking dark feature at the cleft tip; cleft is continuous in source.
+V11,single_pit_like,diagonal_tip_pit,Small dark pit-like mark at the upper-left end of a diagonal cleft; rest follows crease.
+V12,single_pit_like,vertical_top_pit,One obvious pit-like head at the top; small dark segments are aligned within one cleft.
+V13,single_pit_like,vertical_top_pit,One prominent dark upper feature with a long nearly vertical cleft below it.
+V14,surface_marks,mottled_side_notch,Several irregular face marks plus edge notch; no round dark holes clearly separated.
+V15,single_pit_and_marks,wrinkled_center_pit,One black cavity-like center feature and mottled raised surface with ragged folds.
+V16,single_pit_like,diagonal_tip_pit,Small black feature at diagonal cleft tip; rough edges and no independent second pit evident.
+V17,single_pit_like,diagonal_tip_pit,One dark feature at start of long diagonal groove; shade along groove is not discrete.
+V18,surface_marks,mottled_side_notch,Mottled brown patch cluster and outer notch; indistinct shallow relief on face.
+V19,single_pit_like,vertical_top_pit,Single dark pit-like region at top of vertical cleft and intermittent line shadow.
+V20,single_pit_like,vertical_top_pit,One upper dark depression-like feature and an elongated crease with multiple shaded segments.
+V21,single_pit_like,vertical_top_pit,One cavity-like head readily visible; lower contrast follows one crease.
+V22,surface_marks,mottled_side_notch,Blotchy face with pale background and a darker side nick; no discrete second opening.
+V23,single_pit_like,vertical_top_pit,One dark oval region at top of vertical groove; other dark marks join the groove.
+V24,ambiguous,green_creased,Irregular folded central seam and greenish texture; no separate aperture can be confirmed.
+V25,surface_marks,two_broad_discolorations,Separated broad purple-brown marks look more like discoloration than edged openings.
+V26,ambiguous,horizontal_wide_cleft,Dark elongated cavity follows the horizontal central cleft; individual pits not resolved.
+V27,single_pit_like,vertical_top_pit,One dark pit-like feature at top of seam; lower dark pixels stay along the seam.
+V28,surface_marks,mottled_side_notch,Clustered brown discoloration across the face and notch on the rim; no clear apertures.
+V29,ambiguous,split_rough_cleft,Large folded dark cleft and ragged patches; cannot distinguish a separate small opening.
+V30,surface_marks,mottled_side_notch,Uneven groups of brown marks on face; darker cut on rim not a second face pit.
+V31,single_pit_like,vertical_top_pit,One dark cavity-like feature at upper cleft endpoint and dotted shading down the same cleft.
+V32,surface_marks,mottled_side_notch,Central irregular brown spots and an edge nick; no obvious discrete pits within spots.
+V33,single_pit_like,diagonal_tip_pit,One dark pit-like endpoint with pale wrinkled texture alongside a diagonal seam.
+V34,single_pit_like,vertical_top_pit,Single prominent dark upper feature; the thin dark markings below trace the same vertical cleft.
+V35,single_pit_like,vertical_top_pit,One dark top depression-like region; rest of dark marks largely belong to the vertical seam.
+V36,single_pit_like,diagonal_tip_pit,Small dark feature at one diagonal cleft tip; no distinct extra cavity resolved.
+V37,ambiguous,edge_fissure_small_mark,Dark rim fissure plus a very small peripheral mark; the latter is too unclear to call a pit.
+V38,single_pit_like,vertical_top_pit,One dark pit-like head above the cleft; a few dark blocks in Haar remain aligned to it.
