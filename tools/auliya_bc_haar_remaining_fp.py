@@ -120,7 +120,7 @@ def capture_for(ref, selected, historical_traces, rows, counts, margin_rows=None
                                           for kind, k in (('mask', 'tp_m'), ('box', 'tp'))}}
                 boxes = filtered['bboxes'].numpy()
                 if visual_capture is not None:
-                    visual_capture(name,batch['img'][i],gt,boxes,high)
+                    visual_capture(name,batch['img'][i],gt,boxes,high,filtered,post['tp_m'][:,0])
                 if margin_rows is not None:
                     margin_rows[name] = [dict(index=int(j), score=float(scores[j]), tp=bool(post['tp_m'][j, 0]),
                                               rival_margins=exact_rival_margins(j, boxes, scores, classes))

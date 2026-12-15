@@ -377,3 +377,57 @@ B/C before designing another score rule.
 Blind [ratings](AULIYA_BC_HAAR_HOLE_VISUAL_RATINGS_2026-12-15.csv) were
 recorded before joining scores/outcomes. Pixels, the key, and the review
 report are local in `outputs/auliya-bc-paired-holes-v1/haar_blind_visual/`.
+
+### Haar: crop recurrence and whether Multiple-hole is photo-verifiable
+
+The Zenodo v2 `README.txt` describes C as V5 and says physical beans were
+photographed repeatedly within an acquisition variation. The accompanying
+manifest identifies image, series, number, class and variation, but does not
+map each polygon to a physical specimen ID, the opposite side, or a counted
+defect record. This audit checks the same 38 detections in C only. It does
+not compare specimens across B/C or test the stated between-group separation.
+
+The frozen margin replay recovered each matched annotation. The native JPEG
+and YOLO polygon were then read only for the selected manifest-C cases.
+All 38 polygons matched uniquely by class and geometry (minimum box IoU
+0.999997). The 38 object crops come from 35 distinct JPEGs. For each of the
+703 object pairs, `tools/auliya_bc_haar_crop_provenance.py` compares SIFT
+features inside the bean contour, estimates a similarity transform from
+mutual matches, then measures local texture correlation over the aligned
+interior. This is image registration, not a change to any detector cutoff.
+
+| Recurring motif | Occurrences / distinct JPEGs | Registered pairs | Median inliers | Detail correlation, median [range] |
+| --- | ---: | ---: | ---: | ---: |
+| Vertical cleft with one dark tip (TP) | 16 / 16 | 120 / 120 | 158.5 | .970 [.706, .984] |
+| Mottled surface and side notch (Bertutul FP) | 9 / 9 | 36 / 36 | 285 | .910 [.876, .948] |
+| Diagonal cleft with one dark tip (Single-hole FP) | 5 / 5 | 10 / 10 | 244 | .947 [.937, .977] |
+| Same annotated class, different motif (control) | — | 0 / 82 | 0 | — |
+| Different annotated class (control) | — | 0 / 455 | 0 | — |
+
+The weakest pair in every recurring motif still has at least 72 geometrically
+consistent feature matches; controls have at most three. No pair of extracted
+native crops is pixel-identical. Thus 30/38 detections fall into three strongly
+repeated surface/crop families, not just three similar colors or shapes.
+Different JPEGs and nonidentical crops rule out literal equality of the
+exported crops, but do not distinguish repeated photographs of the same bean
+from differently transformed copies of a common source crop. The dataset
+README is consistent with repeated physical specimens; individual identities
+remain unverified. These counts describe detections, not independent beans.
+
+**Label check:** All 17 TP have a class-0 (`biji_berlubang_lebih_satu`)
+polygon in the supplied annotation files. They are from 17 native
+3,000 × 4,000 JPEGs, but each bean occupies only about 178–198 by 218–277
+pixels. In the native crops as in the blind panels, the repeated 16 show one
+clear pit-like end and a continuous cleft; the other (V15) shows one prominent
+dark feature and irregular folds with no confidently separate second hole.
+Thus class membership is reproducible **from the annotation**, but more
+than one separate opening is not confidently verified **from the visible
+photo** in these 17 cases. The polygons outline instances and do not store
+hole count or locations. This is not a finding that the labels are wrong:
+additional holes could be on another face or not resolved in these captures.
+Independent verification would require linked specimen images or defect
+counts from the source, not another score filter on these appearances.
+
+Native bean crops and the complete pairwise report are local in
+`outputs/auliya-bc-paired-holes-v1/haar_crop_provenance/`. No model weights,
+thresholds, data splits, or group A inputs were changed or opened.

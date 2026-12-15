@@ -12,6 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from ultralytics.utils.metrics import box_iou, mask_iou
 
 from auliya_bc_hole_fp_audit import _sha256, _write_json, require
 
@@ -30,13 +31,15 @@ def crop(frame, box):
 
 
 def collector(cohort, enhancer):
+    from auliya_bc_haar_remaining_fp import assigned_predictions
+
     wanted = {}
     for r in cohort:
         wanted.setdefault(r['image'],set()).add(r['index'])
     crops = {}
 
     @torch.inference_mode()
-    def capture(name, tensor, gt, boxes, high):
+    def capture(name, tensor, gt, boxes, high, filtered, mask_tp):
         indices = wanted.get(name,())
         if not indices:
             return
@@ -45,10 +48,20 @@ def collector(cohort, enhancer):
         require(frame is not None and frame.shape[:2]==tuple(gt['ori_shape']),f'Bad C source image: {name}')
         haar = enhancer(tensor[None])[0].mul(255).round().clamp(0,255).to(torch.uint8)
         haar = haar.permute(1,2,0).cpu().numpy()[:,:,::-1]
+        biou = box_iou(gt['bboxes'],filtered['bboxes']).numpy()
+        miou = mask_iou(gt['masks'].flatten(1),filtered['masks'].flatten(1).float()).numpy()
+        labels = gt['cls'].numpy().astype(int)
+        assignments = {p:g for g,p in assigned_predictions(miou,labels,filtered['cls'].numpy().astype(int)).items()}
+        require(set(assignments)==set(np.flatnonzero(mask_tp)),f'Visual crop assignment changed: {name}')
         for j in indices:
             key = (name,j)
             require(key not in crops,f'Repeated visual detection: {name} {j}')
-            crops[key] = (crop(frame, original_box(boxes[j],gt['ratio_pad'])),crop(haar,boxes[j]))
+            matched = assignments[j] if mask_tp[j] else int(np.argmax(biou[:,j]))
+            require(biou[matched,j]>=.50 and miou[matched,j]>=.50,f'Expected matched C object: {name} {j}')
+            truth_box = original_box(gt['bboxes'][matched].numpy(),gt['ratio_pad'])
+            crops[key] = (crop(frame,original_box(boxes[j],gt['ratio_pad'])),crop(haar,boxes[j]),
+                          dict(original_shape=list(frame.shape[:2]),gt_box=truth_box.tolist(),gt_class=int(labels[matched]),
+                               mask_tp=bool(mask_tp[j]),gt_box_iou=float(biou[matched,j]),gt_mask_iou=float(miou[matched,j])))
     return capture,crops
 
 
@@ -68,7 +81,7 @@ def write_panels(cohort, crops, output, frozen_margin_sha256):
         sheet = np.full((272*((len(group)+1)//2),1024,3),247,np.uint8)
         for i,r in enumerate(group):
             x0,y0 = 512*(i%2),272*(i//2)
-            images = crops[r['image'],r['index']]
+            images = crops[r['image'],r['index']][:2]
             for j,(name,img) in enumerate(zip(('source','Haar input'),images,strict=True)):
                 tag = f"{r['id']} {name}"
                 x,y = x0+j*250+8,y0+32
@@ -82,6 +95,9 @@ def write_panels(cohort, crops, output, frozen_margin_sha256):
         require(cv2.imwrite(str(output/f'blind_{page:02d}.png'),sheet),'Panel write failed')
     _write_json(output/'unblind_key.json',dict(protocol='auliya-bc-haar-blind-visual-key-v1', scope='C only',
                 margin_report_sha256=frozen_margin_sha256, training_executed=False,test_images_accessed=False, rows=rows))
+    geometry = {r['id']:crops[r['image'],r['index']][2] for r in rows}
+    _write_json(output/'source_geometry.json',dict(protocol='auliya-bc-haar-c-source-geometry-v1',scope='C only',
+                margin_report_sha256=frozen_margin_sha256,training_executed=False,test_images_accessed=False,rows=geometry))
     print(f'Wrote {len(rows)} blinded paired contacts from C: {output}',flush=True)
 
 
