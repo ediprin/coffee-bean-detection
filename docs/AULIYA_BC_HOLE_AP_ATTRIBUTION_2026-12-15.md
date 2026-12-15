@@ -4,6 +4,9 @@ Frozen seed-42 YOLO26n-seg checkpoints from the 50-epoch RGB/AF2/Haar pilot.
 Only validation group C is used. The audit does not train, select a new
 threshold, open held-out group A, or alter the original result files.
 
+**Final status (2026-12-15): audit complete; stop filter experiments.** See
+the [final decision and thesis claim boundary](#final-decision-and-thesis-claim-boundary).
+
 ## Matched-instance diagnostic
 
 `tools/auliya_bc_paired_holes.py` checks all 129 annotated hole objects in the
@@ -431,3 +434,49 @@ counts from the source, not another score filter on these appearances.
 Native bean crops and the complete pairwise report are local in
 `outputs/auliya-bc-paired-holes-v1/haar_crop_provenance/`. No model weights,
 thresholds, data splits, or group A inputs were changed or opened.
+
+## Final decision and thesis claim boundary
+
+**Decision: close the Haar B→C filter audit.** Keep the unfiltered Haar
+checkpoint as the reported experimental endpoint. Record the Berkulit
+Tanduk-only filter as a post-hoc C diagnostic, not as a promoted model or a
+recommended operating rule. Do not add rivals, sweep margins or thresholds,
+or run further filter experiments for this audit. Held-out group A stays
+closed. This closing decision does not authorize any new run.
+
+- **What improved in C.** With the same seed-42 B→C protocol, native
+  Multiple-hole mask AP50–95 was 15.03% for Haar, versus 11.68% for RGB and
+  7.59% for AF2. The matched decomposition associated Haar's gain over RGB
+  mostly with higher-ranked true positives, not fewer false positives.
+  In matched boxes, mean mask IoU on Multiple-hole was 82.98% vs RGB's
+  82.94%. The forced Single-hole vs Multiple-hole decision did not improve
+  (55/128 correct for Haar, 59/128 RGB, 67/128 AF2).
+- **What the filter did.** Berkulit Tanduk-only suppression raised Haar
+  Multiple-hole mask AP50–95 from 15.03% to 16.66% on C. At score ≥ .25 and
+  mask IoU .50 it left 17 TP unchanged and removed 10 FP (44 → 34); at
+  score ≥ .001, the net TP count fell from 58 to 56 after rematching. All
+  34 residual high-score FP overlapped objects of a different annotated
+  class; for 30 the correct class was emitted at the identical box but
+  scored lower. Margins were informative but overlapped, so they did not
+  establish a clean separation of TP and FP.
+- **What limits the thesis claim.** The audit is a single-seed analysis of
+  validation C, not held-out confirmation or a statement about all defect
+  classes. The 38 visual detections are not 38 independent appearances:
+  30 share three recurring crop families, including 16/17 TP in one family.
+  Exact specimen identity and between-group leakage were not established.
+  All 17 TP match supplied Multiple-hole annotations, but no reviewed
+  photo confidently shows two separate holes. This does not invalidate the
+  labels; it limits what can be verified visually. Do not claim that Haar
+  learned to count holes, improved fine-grained hole-count discrimination,
+  or that the diagnostic filter generalizes beyond C.
+
+Suggested thesis wording:
+
+> Pada validasi C dengan satu seed, Haar meningkatkan AP mask kelas Biji
+> Berlubang Lebih dari Satu dari 11,68% (RGB) menjadi 15,03%. Audit
+> mengaitkan kenaikan ini terutama dengan peringkat skor deteksi yang
+> benar, tanpa bukti peningkatan diskriminasi antara satu dan beberapa
+> lubang. Penyaringan Berkulit Tanduk mengurangi false positive pada split
+> yang sama, tetapi merupakan analisis eksploratif, bukan hasil konfirmasi
+> pada data uji. Pola objek yang berulang dan keterbatasan visibilitas
+> lubang membatasi kesimpulan tentang mekanisme dan generalisasi.
