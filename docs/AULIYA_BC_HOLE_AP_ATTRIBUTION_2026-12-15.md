@@ -232,3 +232,53 @@ weights were modified.
 
 Raw counts and per-image removals:
 `outputs/auliya-bc-paired-holes-v1/haar_hole_rival_breakdown_result.json` (local output).
+
+### Haar: audit the 34 false positives left by Berkulit Tanduk-only
+
+`tools/auliya_bc_haar_remaining_fp.py` audits the exact surviving detections
+at score ≥ .25 and mask IoU .50. It uses the immutable 420-image C inventory
+and replays the original batches containing the 55 scenes with a target
+score ≥ .25 before suppression. Archived scores, native TP flags and the
+per-image removal traces must agree. The audit reproduces 17 TP / 44 FP
+before filtering and 17 TP / 34 FP after, for both mask and box counts.
+No filter or confidence/IoU cutoff was changed. Group membership comes
+from the frozen manifest, not the legacy filenames. No training or group A.
+
+All **34 FP across 30 images** correspond to an unambiguous annotation of
+another class. Every FP has both box and mask IoU ≥ .50 to its source object.
+There are zero same-class duplicate matches, zero box misses/background
+cases, zero same-class mask misses, and zero unresolved matching conflicts.
+
+| Annotated class | Residual FP | Correct class lower at identical box | Correct class higher at identical box | No correct class at identical box |
+| --- | ---: | ---: | ---: | ---: |
+| Biji Bertutul-tutul | 14 | 14 | 0 | 0 |
+| Biji Berlubang Satu | 7 | 6 | 1 | 0 |
+| Biji Berkulit Tanduk | 4 | 4 | 0 | 0 |
+| Biji Normal | 3 | 3 | 0 | 0 |
+| Biji Hitam | 2 | 0 | 0 | 2 |
+| Biji Hitam Sebagian | 2 | 2 | 0 | 0 |
+| Kulit Tanduk Ukuran Kecil | 1 | 1 | 0 | 0 |
+| Kulit Tanduk Ukuran Besar | 1 | 0 | 0 | 1 |
+| **Total** | **34** | **30** | **1** | **3** |
+
+No scores tie. The correct class is present at the identical box for
+31/34 FP, but ranked below Multiple-hole in 30/34. Of those 30 lower
+correct scores, only four reach .25; the median gap behind the FP is
+about .235 on the 0–1 score scale. The sole higher-scored exact-box case
+is Single-hole (.317 correct vs .268 Multiple-hole). As a descriptive
+cross-check using the previous near-box convention (box IoU ≥ .90 between
+predictions and ≥ .50 to the GT), two Biji Hitam cases gain a lower-scored
+alternative. That leaves 32 lower, one higher, and one absent. The absent
+Kulit Tanduk Ukuran Besar case also has no correctly labeled candidate
+with box IoU ≥ .50 to the same GT. “Absent” refers only to the emitted
+native prediction stream, not to raw logits.
+
+**Interpretation:** The main failure is wrong class ranking, not missing
+geometry. This does not justify adding another higher-score same-box
+filter: all 14 Bertutul cases and six of seven Single-hole cases would
+still remain on the observed scores. Prioritize why Bertutul and
+Single-hole lose against Multiple-hole on already well-localized objects;
+these two classes explain 21/34 residual FP. This is a C-only diagnostic.
+
+Per-candidate geometry and scores:
+`outputs/auliya-bc-paired-holes-v1/haar_remaining_fp_result.json` (local output).
