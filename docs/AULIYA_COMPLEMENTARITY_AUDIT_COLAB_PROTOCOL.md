@@ -1,0 +1,7 @@
+# Colab six-model audit (2026-12-15)
+
+User decision: omit FReCSA; use the existing Colab Drive project rather than GitHub Actions/Kaggle credentials. This is the original six-arm audit frozen at c38f2cb127ed69ee6f6c32d920ff5c4760fb1039, with a new Colab input/output wrapper, not a new training experiment. Both raster grids and all thresholds are retained. Six arms, 63 subsets per grid/threshold, 12 inference passes; official fold-A validation 119 images and 302 primary18 objects, all 21 classes matched before filtering. No FReCSA gate analysis. Physical Group A remains untouched. Oracles are diagnostic, not achievable ensemble AP.
+
+Open notebooks/Auliya_Complementarity_Audit_Colab.ipynb, select GPU, mount the existing Drive account and Run All. The wrapper searches the existing project (canonical MyDrive/Coffee_Bean_Detection or its shared shortcut), verifies exact two bundle hashes and resolves six best.pt by SHA-256 in experiments. No checkpoint downloads or sharing changes; no substituting last.pt. Public metadata download and pip installation remain. Fresh output directory under experiments/auliya-complementarity-colab-six-v1; nine-file ZIP plus intermediate reports. Missing checkpoint fails before inference. Synthetic helper checks included. Historical runtime drift is reported. Full Colab GPU execution not verified. No visual-cue second-stage audit in this notebook; it requires these complete per-instance reports.
+
+Original Kaggle v2 notebook and runner remain untouched.
