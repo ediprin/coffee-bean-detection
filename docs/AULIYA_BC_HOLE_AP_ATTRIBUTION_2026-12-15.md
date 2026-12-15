@@ -189,3 +189,46 @@ general filter or claim held-out gains from this C-only analysis.
 
 Raw counts and per-image removals:
 `outputs/auliya-bc-paired-holes-v1/hole_rival_filter_result.json` (local output).
+
+### Haar: separate the two rivals
+
+The `--haar-breakdown-reference` mode replays the same Haar checkpoint once
+and evaluates Bertutul-only, Berkulit Tanduk-only, and their union against the
+unfiltered stream. It checks that the union equals the combined filter per
+image and that the combined AP, counts and removed candidates reproduce the
+original Haar report exactly. Each filtered stream recomputes the target's
+class-aware matches. Counts of removed native TP/FP predictions and net
+TP/FP changes after rematching are reported separately: a survivor can take
+over a ground-truth match after a TP is removed. Only the 420 C images are
+used; no training, tuning, or group A access.
+
+| Haar filter | Multiple-hole mask AP50–95 (Δ vs native) | Mask AP50 | Box AP50–95 | Mask TP / FP at score ≥ .25 | Native FP / TP removed at score ≥ .25 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None | 15.03% | 16.88% | 16.45% | 17 / 44 | 0 / 0 |
+| Bertutul only | 14.83% (−0.20 pp) | 16.63% | 16.05% | 17 / 42 | 2 / 0 |
+| Berkulit Tanduk only | 16.66% (+1.63 pp) | 18.68% | 18.26% | 17 / 34 | 10 / 0 |
+| Combined | 16.58% (+1.55 pp) | 18.58% | 17.92% | 17 / 32 | 12 / 0 |
+
+| Haar filter | Native FP / TP removed at score ≥ .001 | Net FP / TP reduction after rematching | Remaining mask TP / FP |
+| --- | ---: | ---: | ---: |
+| None | 0 / 0 | 0 / 0 | 58 / 2,888 |
+| Bertutul only | 805 / 11 | 812 / 4 | 54 / 2,076 |
+| Berkulit Tanduk only | 476 / 4 | 478 / 2 | 56 / 2,410 |
+| Combined | 1,155 / 14 | 1,163 / 6 | 52 / 1,725 |
+
+Counts use IoU ≥ .50; AP uses the full native score range. At the .25 cutoff
+the box counts agree with the mask counts. The single-rival removal sets
+overlap by 127 predictions at score ≥ .001 and by zero at score ≥ .25.
+Single-hole mask AP50–95 was unchanged in all conditions.
+
+**Interpretation:** Berkulit Tanduk alone accounts for 10 of the 12
+high-score false positives removed by the combined rule and has the best
+observed AP on C (+0.08 pp over the combined rule). Adding Bertutul removes
+two more high-score false positives, but at .001 the net TP loss grows from
+two to six. Bertutul alone lowers AP. Prefer Berkulit Tanduk alone as the
+simpler candidate if choosing on these C diagnostics; the small AP gap is
+descriptive, not evidence of a held-out improvement. No masks or model
+weights were modified.
+
+Raw counts and per-image removals:
+`outputs/auliya-bc-paired-holes-v1/haar_hole_rival_breakdown_result.json` (local output).
