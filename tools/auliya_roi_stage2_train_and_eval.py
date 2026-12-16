@@ -295,7 +295,10 @@ def evaluate_two_stage(
                     return results
 
                 det_native = preds[0][0]
-                branch = preds[1]["one2one"]
+                raw_dict = preds[1]
+                branch = raw_dict["one2one"] if "one2one" in raw_dict else raw_dict
+                if "scores" not in branch:
+                    raise KeyError(f"Expected 'scores' in branch dict; got keys={list(raw_dict.keys())}")
                 s21_all = branch["scores"].sigmoid().transpose(1, 2).float()
                 _, _, topk_anchor_idx = head.get_topk_index(s21_all, head.max_det)
 
