@@ -9,10 +9,13 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from coffee_detector.auliya_roi_classifier import (
+    ClassBalancedFocalLoss,
     ROIFineGrainedClassifier,
     compute_geom_features,
+    crop_mask_guided_roi_rgb,
     crop_roi_rgb,
     extract_gt_boxes_from_label,
+    extract_gt_instances_from_label,
     fuse_stage1_and_stage2_scores,
     match_stage1_21_probs,
     normalize_roi_batch,
@@ -150,3 +153,39 @@ def test_match_stage1_21_probs_handles_dense_non_end2end_tensor():
     out = match_stage1_21_probs(dense, s21_all, pred, conf_thres=0.001, max_det=300)
     assert torch.allclose(out[0], s21_all[9])
     assert torch.allclose(out[1], s21_all[5])
+
+
+def test_mask_guided_crop_attenuates_background_and_focal_loss_is_finite(tmp_path):
+    lbl = tmp_path / "poly.txt"
+    lbl.write_text("1 0.3 0.3 0.7 0.3 0.7 0.7 0.3 0.7\n", encoding="utf-8")
+    instances = extract_gt_instances_from_label(lbl, img_w=200, img_h=200)
+    assert len(instances) == 1 and instances[0][2] is not None
+
+    img = np.full((200, 200, 3), 240, dtype=np.uint8)
+    raw = crop_roi_rgb(img, instances[0][1])
+    masked_poly = crop_mask_guided_roi_rgb(img, instances[0][1], polygon_xy=instances[0][2], bg_alpha=0.25)
+    assert masked_poly.shape == (224, 224, 3)
+    # Center stays bright (240), outer corner of context pad is softly attenuated toward neutral 114
+    assert int(masked_poly[112, 112, 0]) == 240
+    assert int(masked_poly[8, 8, 0]) < int(raw[8, 8, 0])
+
+    # Predicted Stage-1 mask path matches polygon behavior
+    lb_mask = np.zeros((100, 100), dtype=np.float32)
+    lb_mask[30:70, 30:70] = 1.0
+    masked_lb = crop_mask_guided_roi_rgb(
+        img,
+        instances[0][1],
+        letterbox_mask=lb_mask,
+        letterbox_box_xyxy=(30.0, 30.0, 70.0, 70.0),
+        bg_alpha=0.25,
+    )
+    assert int(masked_lb[112, 112, 0]) == 240
+    assert int(masked_lb[8, 8, 0]) < int(raw[8, 8, 0])
+
+    loss_fn = ClassBalancedFocalLoss(weight=torch.ones(21), gamma=1.5, label_smoothing=0.03)
+    logits = torch.randn(4, 21, requires_grad=True)
+    y = torch.tensor([0, 6, 8, 15])
+    loss = loss_fn(logits, y)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert torch.isfinite(logits.grad).all()

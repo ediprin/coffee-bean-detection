@@ -24,15 +24,25 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 
 def extract_gt_boxes_from_label(label_path: Path, img_w: int, img_h: int) -> list[tuple[int, tuple[float, float, float, float]]]:
     """Parse YOLO polygon or box label lines into (class_id, (x1, y1, x2, y2)) pixels."""
+    return [(cls_id, box) for cls_id, box, _ in extract_gt_instances_from_label(label_path, img_w, img_h)]
+
+
+def extract_gt_instances_from_label(
+    label_path: Path,
+    img_w: int,
+    img_h: int,
+) -> list[tuple[int, tuple[float, float, float, float], np.ndarray | None]]:
+    """Parse YOLO polygon or box label lines into (class_id, xyxy_box, polygon_xy_or_None)."""
     if not label_path.is_file():
         return []
-    boxes: list[tuple[int, tuple[float, float, float, float]]] = []
+    instances: list[tuple[int, tuple[float, float, float, float], np.ndarray | None]] = []
     for raw_line in label_path.read_text(encoding="utf-8").splitlines():
         parts = raw_line.strip().split()
         if len(parts) < 5:
             continue
         cls_id = int(float(parts[0]))
         coords = [float(v) for v in parts[1:]]
+        poly: np.ndarray | None = None
         if len(coords) == 4:
             xc, yc, bw, bh = coords
             x1 = max(0.0, (xc - 0.5 * bw) * img_w)
@@ -40,17 +50,22 @@ def extract_gt_boxes_from_label(label_path: Path, img_w: int, img_h: int) -> lis
             x2 = min(float(img_w), (xc + 0.5 * bw) * img_w)
             y2 = min(float(img_h), (yc + 0.5 * bh) * img_h)
         elif len(coords) >= 6 and len(coords) % 2 == 0:
-            xs = [coords[i] * img_w for i in range(0, len(coords), 2)]
-            ys = [coords[i + 1] * img_h for i in range(0, len(coords), 2)]
-            x1 = max(0.0, min(xs))
-            y1 = max(0.0, min(ys))
-            x2 = min(float(img_w), max(xs))
-            y2 = min(float(img_h), max(ys))
+            pts = np.column_stack(
+                (
+                    np.array([coords[i] * img_w for i in range(0, len(coords), 2)], dtype=np.float32),
+                    np.array([coords[i + 1] * img_h for i in range(0, len(coords), 2)], dtype=np.float32),
+                )
+            )
+            x1 = max(0.0, float(pts[:, 0].min()))
+            y1 = max(0.0, float(pts[:, 1].min()))
+            x2 = min(float(img_w), float(pts[:, 0].max()))
+            y2 = min(float(img_h), float(pts[:, 1].max()))
+            poly = pts
         else:
             continue
         if x2 > x1 + 1.0 and y2 > y1 + 1.0:
-            boxes.append((cls_id, (x1, y1, x2, y2)))
-    return boxes
+            instances.append((cls_id, (x1, y1, x2, y2), poly))
+    return instances
 
 
 def compute_geom_features(box_xyxy: tuple[float, float, float, float], img_w: int, img_h: int) -> np.ndarray:
@@ -112,6 +127,110 @@ def crop_roi_rgb(
     left = (out_size - new_w) // 2
     canvas[top : top + new_h, left : left + new_w] = resized
     return canvas
+
+
+def _padded_crop_rect(
+    box_xyxy: tuple[float, float, float, float],
+    img_w: int,
+    img_h: int,
+    context_pad: float,
+) -> tuple[int, int, int, int]:
+    x1, y1, x2, y2 = box_xyxy
+    bw = max(2.0, x2 - x1)
+    bh = max(2.0, y2 - y1)
+    cx = 0.5 * (x1 + x2)
+    cy = 0.5 * (y1 + y2)
+    half_w = 0.5 * bw * (1.0 + 2.0 * context_pad)
+    half_h = 0.5 * bh * (1.0 + 2.0 * context_pad)
+    return (
+        max(0, int(math.floor(cx - half_w))),
+        max(0, int(math.floor(cy - half_h))),
+        min(img_w, int(math.ceil(cx + half_w))),
+        min(img_h, int(math.ceil(cy + half_h))),
+    )
+
+
+def crop_mask_guided_roi_rgb(
+    image_rgb: np.ndarray,
+    box_xyxy: tuple[float, float, float, float],
+    *,
+    polygon_xy: np.ndarray | None = None,
+    letterbox_mask: np.ndarray | None = None,
+    letterbox_box_xyxy: tuple[float, float, float, float] | None = None,
+    context_pad: float = CONTEXT_PAD,
+    out_size: int = ROI_SIZE,
+    bg_alpha: float = 0.35,
+    dilate_frac: float = 0.05,
+) -> np.ndarray:
+    """Crop full-res RGB ROI and softly attenuate pixels outside the dilated object mask."""
+    img_h, img_w = image_rgb.shape[:2]
+    cx1, cy1, cx2, cy2 = _padded_crop_rect(box_xyxy, img_w, img_h, context_pad)
+    crop = image_rgb[cy1:cy2, cx1:cx2]
+    if crop.size == 0:
+        return np.full((out_size, out_size, 3), 114, dtype=np.uint8)
+
+    ch, cw = crop.shape[:2]
+    fg_mask: np.ndarray | None = None
+    if polygon_xy is not None and len(polygon_xy) >= 3:
+        local_poly = np.round(polygon_xy - np.array([[cx1, cy1]], dtype=np.float32)).astype(np.int32)
+        fg_mask = np.zeros((ch, cw), dtype=np.uint8)
+        cv2.fillPoly(fg_mask, [local_poly], 1)
+    elif letterbox_mask is not None and letterbox_box_xyxy is not None:
+        mh, mw = letterbox_mask.shape[:2]
+        mx1, my1, mx2, my2 = _padded_crop_rect(letterbox_box_xyxy, mw, mh, context_pad)
+        m_crop = letterbox_mask[my1:my2, mx1:mx2]
+        if m_crop.size > 0:
+            fg_mask = cv2.resize((m_crop > 0.5).astype(np.uint8), (cw, ch), interpolation=cv2.INTER_NEAREST)
+
+    if fg_mask is not None and np.any(fg_mask):
+        k = max(3, int(round(max(ch, cw) * dilate_frac)) | 1)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        dilated = cv2.dilate(fg_mask, kernel)
+        weight = np.where(dilated > 0, 1.0, float(bg_alpha)).astype(np.float32)[..., None]
+        neutral = 114.0
+        crop = np.clip(crop.astype(np.float32) * weight + neutral * (1.0 - weight), 0.0, 255.0).astype(np.uint8)
+
+    scale = out_size / max(ch, cw)
+    new_w = max(1, int(round(cw * scale)))
+    new_h = max(1, int(round(ch * scale)))
+    interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
+    resized = cv2.resize(crop, (new_w, new_h), interpolation=interp)
+
+    canvas = np.full((out_size, out_size, 3), 114, dtype=np.uint8)
+    top = (out_size - new_h) // 2
+    left = (out_size - new_w) // 2
+    canvas[top : top + new_h, left : left + new_w] = resized
+    return canvas
+
+
+class ClassBalancedFocalLoss(nn.Module):
+    """Multi-class Focal Cross-Entropy with optional per-class weighting and label smoothing."""
+
+    def __init__(
+        self,
+        weight: torch.Tensor | None = None,
+        gamma: float = 1.5,
+        label_smoothing: float = 0.03,
+    ) -> None:
+        super().__init__()
+        self.register_buffer("weight", weight.clone().float() if weight is not None else None)
+        self.gamma = float(gamma)
+        self.label_smoothing = float(label_smoothing)
+
+    def forward(self, logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        import torch.nn.functional as F
+
+        ce = F.cross_entropy(
+            logits,
+            target,
+            weight=self.weight,
+            reduction="none",
+            label_smoothing=self.label_smoothing,
+        )
+        probs = F.softmax(logits.detach(), dim=1)
+        pt = probs.gather(1, target[:, None]).squeeze(1).clamp(1e-6, 1.0)
+        focal = (1.0 - pt).pow(self.gamma)
+        return (focal * ce).mean()
 
 
 def normalize_roi_batch(crops_uint8: np.ndarray, device: torch.device | str) -> torch.Tensor:
