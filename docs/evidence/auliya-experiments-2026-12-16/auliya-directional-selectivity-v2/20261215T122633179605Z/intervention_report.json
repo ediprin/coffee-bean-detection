@@ -1,0 +1,112 @@
+{
+  "protocol": "auliya-directional-selectivity-v2",
+  "arms": [
+    "RGB",
+    "HAAR",
+    "AF2",
+    "HAAR_MASK2"
+  ],
+  "conditions": [
+    [
+      "identity",
+      0.0
+    ],
+    [
+      "legacy_diag",
+      0.5
+    ],
+    [
+      "legacy_noise",
+      0.5
+    ],
+    [
+      "legacy_diag",
+      1.0
+    ],
+    [
+      "legacy_noise",
+      1.0
+    ],
+    [
+      "mid_deg0",
+      1.0
+    ],
+    [
+      "mid_deg45",
+      1.0
+    ],
+    [
+      "mid_deg90",
+      1.0
+    ],
+    [
+      "mid_deg135",
+      1.0
+    ],
+    [
+      "mid_diag",
+      1.0
+    ],
+    [
+      "mid_diag_amp",
+      1.0
+    ],
+    [
+      "mid_iso",
+      1.0
+    ],
+    [
+      "mid_phase",
+      1.0
+    ],
+    [
+      "high_deg0",
+      1.0
+    ],
+    [
+      "high_deg45",
+      1.0
+    ],
+    [
+      "high_deg90",
+      1.0
+    ],
+    [
+      "high_deg135",
+      1.0
+    ],
+    [
+      "high_diag",
+      1.0
+    ],
+    [
+      "high_diag_amp",
+      1.0
+    ],
+    [
+      "high_iso",
+      1.0
+    ],
+    [
+      "high_phase",
+      1.0
+    ]
+  ],
+  "images": 119,
+  "gt18": 302,
+  "grid": 2,
+  "conf": 0.25,
+  "box": 0.5,
+  "checkpoint_sha256": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "HAAR": "001eb28676f992384ea9bcee84a32c8b8b55bb7b010fd74bc47f13a0a77cd5d6",
+    "AF2": "08ba964e2c579eefe8163de8b2fb5e4478b0f334c16d26e5274c8fbbcca181e9",
+    "HAAR_MASK2": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb"
+  },
+  "training_executed": false,
+  "test_images_accessed": false,
+  "torch": "2.14.1+cu130",
+  "ultralytics": "8.4.210",
+  "gpu": "Tesla T4",
+  "note": "Exploratory input sensitivity, not causal attribution of naturally occurring error; no class margin from postprocessed top-1 scores; no GT-driven transform. Pointwise image-cluster bootstrap CIs; cluster sign-flip p and BH by frozen contrast family; same validation fold, no independent confirmation."
+}

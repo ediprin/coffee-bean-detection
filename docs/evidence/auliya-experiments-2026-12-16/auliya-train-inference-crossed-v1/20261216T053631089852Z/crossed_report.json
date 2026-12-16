@@ -1,0 +1,32 @@
+{
+  "protocol": "auliya-train-inference-crossed-v1",
+  "seed": 0,
+  "images": 119,
+  "primary18": 302,
+  "local": 70,
+  "grid": 2,
+  "checkpoint_sha256": {
+    "T1_HAAR": "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2",
+    "T3_HAAR_ISO": "8c5ac43bff3b5b46c739dffab26b50a0c8864ca0edc10b94056dc67c618a4d68"
+  },
+  "source_sha": "5231afd77e0b9e8852aa32293a3dfbe95da0a42fa34f74a1728a094e9ff04993",
+  "training_executed": false,
+  "test_images_accessed": false,
+  "identity_reproduction_drift_pp": {
+    "T1_HAAR": {
+      "mask_map50_95_18": 0.0,
+      "bottom3_mask_ap50_95_18": 0.0,
+      "worst_mask_ap50_95_18": 0.0,
+      "mask_ap95_18": 0.0,
+      "box_map50_95_21": 0.0
+    },
+    "T3_HAAR_ISO": {
+      "mask_map50_95_18": 0.0,
+      "bottom3_mask_ap50_95_18": 0.0,
+      "worst_mask_ap50_95_18": 0.0,
+      "mask_ap95_18": 0.0,
+      "box_map50_95_21": 0.0
+    }
+  },
+  "note": "Four frozen conditions, no selection or optimization. Same validation fold, single training seed. Cluster sign-flip assumes symmetric paired differences; BH across 12 correctness tests. Pointwise bootstrap CIs conditional on fixed checkpoints, not training-seed uncertainty. AP contrasts descriptive."
+}

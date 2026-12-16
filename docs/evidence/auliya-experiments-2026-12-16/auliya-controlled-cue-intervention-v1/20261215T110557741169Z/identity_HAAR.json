@@ -1,0 +1,9 @@
+{
+  "correctness_drift": 0,
+  "pred_class_drift": 0,
+  "metric_drift_pp": {
+    "mask_map50_95_18": 0.0,
+    "box_map50_95_21": 0.0,
+    "mask_ap95_18": 0.0
+  }
+}

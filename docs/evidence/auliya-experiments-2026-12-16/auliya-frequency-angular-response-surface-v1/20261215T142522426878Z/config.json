@@ -1,0 +1,40 @@
+{
+  "arms": [
+    "HAAR_MASK2",
+    "RGB_MASK2"
+  ],
+  "grids": [
+    2
+  ],
+  "weights": {
+    "HAAR_MASK2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/weights/best.pt",
+    "RGB_MASK2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/weights/best.pt"
+  },
+  "sha": {
+    "HAAR_MASK2": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb",
+    "RGB_MASK2": "0f6ce3060632d81de84c4022041a53c7526086481317bd5a51b9aab79c2edcbb"
+  },
+  "historical": {
+    "2": {
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.9051345257660647,
+        "box_map50_95_21": 0.937080130517737,
+        "mask_ap95_18": 0.5350060419048339
+      },
+      "RGB_MASK2": {
+        "mask_map50_95_18": 0.8747013392961337,
+        "box_map50_95_21": 0.9243422111096695,
+        "mask_ap95_18": 0.43860929285085726
+      }
+    }
+  },
+  "data": "/content/auliya-frequency-angular-response-surface/20261215T142522426878Z/fold_a",
+  "output": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z",
+  "v2_gt": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-directional-selectivity-v2/20261215T134641216796Z/gt_fingerprints.json",
+  "v2_instances": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-directional-selectivity-v2/20261215T134641216796Z/instance_interventions.csv",
+  "v2_sha": {
+    "gt_fingerprints.json": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+    "instance_interventions.csv": "42264af3ebe0116fb37c745ea095c63cfd4b7bd227a5d265a9b6006942b26554",
+    "intervention_report.json": "f1cea61b1152d6b257f189e6119a8448900d5f56fb8b40f2dcdf76088cbe07f3"
+  }
+}

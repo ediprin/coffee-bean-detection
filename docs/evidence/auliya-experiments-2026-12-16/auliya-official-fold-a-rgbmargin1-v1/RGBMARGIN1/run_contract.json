@@ -1,0 +1,42 @@
+{
+  "protocol": "auliya-official-fold-a-rgbmargin1-v1",
+  "arm": "RGBMARGIN1",
+  "fold": "A",
+  "model": "yolo26s-seg.pt",
+  "schedule": {
+    "epochs": 80,
+    "patience": 25,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "seed": 0,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "weight_decay": 0.0005,
+    "cos_lr": true,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.25,
+    "translate": 0.1,
+    "scale": 0.2,
+    "perspective": 0.0005,
+    "mosaic": 0.3,
+    "fliplr": 0.5,
+    "mixup": 0.0
+  },
+  "pretrained_sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+  "ultralytics": "8.4.210",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "development_contract_sha256": "a1bcb6e1c7d2be1266cb29cf18a1a47b4b9d5fd3e92ea52956f60a70639d5c05",
+  "rgb_reference_checkpoint_sha256": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+  "classification_objective": {
+    "kind": "positive_anchor_strongest_wrong_class_logit_hinge",
+    "relative_to_native_cls_gain": 0.1,
+    "logit_margin": 0.6931471805599453,
+    "branches": [
+      "one2many",
+      "one2one"
+    ]
+  }
+}

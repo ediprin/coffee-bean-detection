@@ -1,0 +1,53 @@
+{
+  "isotropic": {
+    "arm": "HAAR_MASK2",
+    "cue": "s0.12_m0.0",
+    "dose": 0.5,
+    "sigma": 0.12,
+    "mix": 0.0,
+    "local_correct": 62,
+    "local_net": 6,
+    "all_net": 9,
+    "min_local_class_net": 1,
+    "delta_mask_pp": 0.45949257617570183,
+    "delta_bottom3_pp": 0.8677000829837134,
+    "delta_worst_pp": 0.9880903793816564,
+    "delta_box_pp": 0.543646822366417,
+    "delta_unmatched_predictions": -6,
+    "eligible": true
+  },
+  "angular": {
+    "arm": "HAAR_MASK2",
+    "cue": "s0.18_m0.5",
+    "dose": 0.75,
+    "sigma": 0.18,
+    "mix": 0.5,
+    "local_correct": 60,
+    "local_net": 4,
+    "all_net": 10,
+    "min_local_class_net": 0,
+    "delta_mask_pp": 0.29135779730483646,
+    "delta_bottom3_pp": 0.9178335487239786,
+    "delta_worst_pp": 1.3073462960829674,
+    "delta_box_pp": 1.4673900241937599,
+    "delta_unmatched_predictions": -17,
+    "eligible": true
+  },
+  "matched_isotropic_for_angular": {
+    "arm": "HAAR_MASK2",
+    "cue": "s0.18_m0.0",
+    "dose": 0.75,
+    "sigma": 0.18,
+    "mix": 0.0,
+    "local_correct": 61,
+    "local_net": 5,
+    "all_net": 11,
+    "min_local_class_net": 1,
+    "delta_mask_pp": 0.26528705316336554,
+    "delta_bottom3_pp": 0.7387893689407621,
+    "delta_worst_pp": 1.2986796658242539,
+    "delta_box_pp": 1.2194388498973807,
+    "delta_unmatched_predictions": -13,
+    "eligible": true
+  }
+}

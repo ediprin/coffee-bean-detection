@@ -1,0 +1,39 @@
+{
+  "protocol": "auliya-official-fold-a-rgb-mask2-factorial-v1",
+  "arm": "RGB_MASK2",
+  "fold": "A",
+  "model": "yolo26s-seg.pt",
+  "schedule": {
+    "epochs": 80,
+    "patience": 25,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "seed": 0,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "weight_decay": 0.0005,
+    "cos_lr": true,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.25,
+    "translate": 0.1,
+    "scale": 0.2,
+    "perspective": 0.0005,
+    "mosaic": 0.3,
+    "fliplr": 0.5,
+    "mixup": 0.0,
+    "mask_ratio": 2
+  },
+  "pretrained_sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+  "ultralytics": "8.4.210",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "development_contract_sha256": "a1bcb6e1c7d2be1266cb29cf18a1a47b4b9d5fd3e92ea52956f60a70639d5c05",
+  "historical_checkpoint_sha256": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "HAAR": "001eb28676f992384ea9bcee84a32c8b8b55bb7b010fd74bc47f13a0a77cd5d6",
+    "HAAR_MASK2": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb"
+  },
+  "historical_paired_report_sha256": "529d9cf8e7ba10152e982c7246de8b65a56a599454930753a94971ff0872abea"
+}

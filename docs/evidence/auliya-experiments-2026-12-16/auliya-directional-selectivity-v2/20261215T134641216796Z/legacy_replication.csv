@@ -1,0 +1,9 @@
+arm,cue,dose,correctness_drift,pred_class_drift,matched_drift
+RGB,legacy_diag,0.5,0,0,0
+RGB,legacy_noise,0.5,0,0,0
+RGB,legacy_diag,1.0,0,0,0
+RGB,legacy_noise,1.0,0,0,0
+HAAR,legacy_diag,0.5,0,0,0
+HAAR,legacy_noise,0.5,0,0,0
+HAAR,legacy_diag,1.0,0,0,0
+HAAR,legacy_noise,1.0,0,0,0

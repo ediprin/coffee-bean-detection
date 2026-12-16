@@ -1,0 +1,30 @@
+{
+  "protocol": "auliya-visual-cue-v1",
+  "source_audit_sha256": {
+    "audit_report.json": "85650da66b7b996f531cb0e14a63b11a5af88e3dc986d986a6d56b87a1d99946",
+    "instance_predictions.csv": "e4384bc433f7a7af11a5175c7d068d9bfd6099933b6c67c91345ed5ea2eda0cf",
+    "config.json": "fb3291ece4d66e867bdf9424308b37060f15111ef39354df0f7ee4b4913b2bec"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "ultralytics": "8.4.210",
+    "opencv": "4.14.0",
+    "pywavelets": "1.8.0",
+    "scipy": "1.16.3"
+  },
+  "grid": 2,
+  "conf": 0.25,
+  "box_iou": 0.5,
+  "images": 119,
+  "gt21": 376,
+  "gt18": 302,
+  "native_mapped18": 302,
+  "same_class_ambiguous18": 238,
+  "features": 52,
+  "association_tests": 832,
+  "training_executed": false,
+  "checkpoint_loaded": false,
+  "test_images_accessed": false,
+  "identity_limit": "Recreated frozen loader order verified by per-image class sequence; old audit did not export GT geometry hashes. Same-class-in-image exclusions are sensitivity, not proof of byte-identical GT ordering.",
+  "interpretation": "Exploratory associations; no independent confirmation or causal claims; native features exported for subsequent sensitivity only; no learned router. GT masks are oracle diagnostic support."
+}

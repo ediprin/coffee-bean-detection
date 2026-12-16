@@ -1,0 +1,86 @@
+{
+  "arms": [
+    "RGB",
+    "HAAR",
+    "AF2",
+    "RGB_MASK2",
+    "HAAR_MASK2",
+    "RGBMARGIN1"
+  ],
+  "grids": [
+    4,
+    2
+  ],
+  "weights": {
+    "AF2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/AF2/weights/best.pt",
+    "HAAR": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/HAAR/weights/best.pt",
+    "RGB": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/RGB/weights/best.pt",
+    "HAAR_MASK2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/weights/best.pt",
+    "RGB_MASK2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/weights/best.pt",
+    "RGBMARGIN1": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/weights/best.pt"
+  },
+  "sha": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "HAAR": "001eb28676f992384ea9bcee84a32c8b8b55bb7b010fd74bc47f13a0a77cd5d6",
+    "HAAR_MASK2": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb",
+    "RGB_MASK2": "0f6ce3060632d81de84c4022041a53c7526086481317bd5a51b9aab79c2edcbb",
+    "AF2": "08ba964e2c579eefe8163de8b2fb5e4478b0f334c16d26e5274c8fbbcca181e9",
+    "RGBMARGIN1": "254a0a1adfa8f38872a71a7b718c903ca5dc6192cb74114e54765f06c79ad0be"
+  },
+  "historical": {
+    "4": {
+      "RGB": {
+        "mask_map50_95_18": 0.8267072162218991,
+        "box_map50_95_21": 0.9426882429515318,
+        "mask_ap95_18": 0.17730543926649953
+      },
+      "HAAR": {
+        "mask_map50_95_18": 0.8291086615828854,
+        "box_map50_95_21": 0.9398978186177486,
+        "mask_ap95_18": 0.15693514832685374
+      },
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.8303776597309803,
+        "box_map50_95_21": 0.9363705707870114,
+        "mask_ap95_18": 0.17386154849387153
+      },
+      "RGB_MASK2": {
+        "mask_map50_95_18": 0.8006574534462532,
+        "box_map50_95_21": 0.9244228464478541,
+        "mask_ap95_18": 0.11918628014744528
+      },
+      "AF2": {
+        "mask_map50_95_18": 0.8212094627609414
+      },
+      "RGBMARGIN1": {
+        "mask_map50_95_18": 0.810619818814713,
+        "box_map50_95_21": 0.9202540662817742,
+        "mask_ap95_18": 0.17824437376238186
+      }
+    },
+    "2": {
+      "RGB": {
+        "mask_map50_95_18": 0.8558818539489246,
+        "box_map50_95_21": 0.9392199542820482,
+        "mask_ap95_18": 0.18304215940966231
+      },
+      "HAAR": {
+        "mask_map50_95_18": 0.8616602110323835,
+        "box_map50_95_21": 0.9389575456656921,
+        "mask_ap95_18": 0.1782859713317236
+      },
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.9051345257660647,
+        "box_map50_95_21": 0.937080130517737,
+        "mask_ap95_18": 0.5350060419048339
+      },
+      "RGB_MASK2": {
+        "mask_map50_95_18": 0.8747013392961337,
+        "box_map50_95_21": 0.9243422111096695,
+        "mask_ap95_18": 0.43860929285085726
+      }
+    }
+  },
+  "data": "/content/auliya-complementarity-colab-six/20261215T085902556302Z/fold_a",
+  "output": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-complementarity-colab-six-v1/20261215T085902556302Z"
+}

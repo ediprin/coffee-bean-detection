@@ -1,0 +1,2481 @@
+{
+  "protocol": "auliya-official-fold-a-rgbmargin1-v1",
+  "seed": 0,
+  "evaluation_split": "val",
+  "evaluation_images": 119,
+  "training_executed": false,
+  "test_images_accessed": false,
+  "checkpoint_sha256": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "RGBMARGIN1": "254a0a1adfa8f38872a71a7b718c903ca5dc6192cb74114e54765f06c79ad0be"
+  },
+  "box_map50_95_21_delta_pp": -2.2434176669757555,
+  "mask_map50_95_18_delta_pp": -1.6087397407186121,
+  "endpoints": {
+    "RGB": {
+      "mask_map50_95_18": 0.8267072162218991,
+      "bottom3_mask_ap50_95_18": 0.7268280284258225,
+      "worst_mask_ap50_95_18": 0.7226942959001782,
+      "mask_map50_95_21": 0.8348861847459995,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.801092204620776,
+        "biji_berlubang_satu": 0.7226942959001782,
+        "biji_bertutul_tutul": 0.8607083612530797,
+        "biji_coklat": 0.8680048717948718,
+        "biji_gelondong": 0.915,
+        "biji_hitam": 0.8071308612440188,
+        "biji_hitam_pecah": 0.7259564560439561,
+        "biji_hitam_sebagian": 0.8071249999999999,
+        "biji_kulit_tanduk": 0.7855638888888888,
+        "biji_muda": 0.8615887445887445,
+        "biji_normal": 0.8568333333333333,
+        "biji_pecah": 0.7318333333333333,
+        "kulit_kopi_ukuran_besar": 0.9297213250517601,
+        "kulit_kopi_ukuran_kecil": 0.8142499999999998,
+        "kulit_kopi_ukuran_sedang": 0.8448340873015875,
+        "kulit_tanduk_ukuran_besar": 0.8770096679826658,
+        "kulit_tanduk_ukuran_kecil": 0.849177616501146,
+        "kulit_tanduk_ukuran_sedang": 0.822205844155844,
+        "tanah_batu_ranting_besar": 0.9422859943977591,
+        "tanah_batu_ranting_kecil": 0.8121952030929261,
+        "tanah_batu_ranting_sedang": 0.8973987901811226
+      },
+      "mask_ap90_18": 0.6272572457677604,
+      "mask_ap95_18": 0.17730543926649953,
+      "biji_hitam_pecah_mask_ap90": 0.016785714285714286,
+      "biji_hitam_pecah_mask_ap95": 0.0,
+      "box_map50_95_21": 0.9426882429515318,
+      "runtime_ms_per_image": {
+        "preprocess": 0.3580501260504367,
+        "inference": 9.518623789915159,
+        "loss": 0.0007273529416185945,
+        "postprocess": 1.3615521512605973
+      },
+      "mask_endpoint_drift_pp": 0.0
+    },
+    "RGBMARGIN1": {
+      "mask_map50_95_18": 0.810619818814713,
+      "bottom3_mask_ap50_95_18": 0.7114068340423944,
+      "worst_mask_ap50_95_18": 0.7058333333333333,
+      "mask_map50_95_21": 0.8128430378832305,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.7767103912147376,
+        "biji_berlubang_satu": 0.7165666330795641,
+        "biji_bertutul_tutul": 0.8624301846046674,
+        "biji_coklat": 0.8456389335596652,
+        "biji_gelondong": 0.9490000000000001,
+        "biji_hitam": 0.8183277777777779,
+        "biji_hitam_pecah": 0.7118205357142856,
+        "biji_hitam_sebagian": 0.7877382352941176,
+        "biji_kulit_tanduk": 0.7058333333333333,
+        "biji_muda": 0.8034448135713615,
+        "biji_normal": 0.8648840225563911,
+        "biji_pecah": 0.7642083333333334,
+        "kulit_kopi_ukuran_besar": 0.8359167791273053,
+        "kulit_kopi_ukuran_kecil": 0.7577307692307693,
+        "kulit_kopi_ukuran_sedang": 0.7902354476285962,
+        "kulit_tanduk_ukuran_besar": 0.845194480262861,
+        "kulit_tanduk_ukuran_kecil": 0.8826760683760684,
+        "kulit_tanduk_ukuran_sedang": 0.8728,
+        "tanah_batu_ranting_besar": 0.930583984642808,
+        "tanah_batu_ranting_kecil": 0.7520287694159986,
+        "tanah_batu_ranting_sedang": 0.7959343028242007
+      },
+      "mask_ap90_18": 0.5972580729527059,
+      "mask_ap95_18": 0.17824437376238186,
+      "biji_hitam_pecah_mask_ap90": 0.037000000000000005,
+      "biji_hitam_pecah_mask_ap95": 0.004642857142857143,
+      "box_map50_95_21": 0.9202540662817742,
+      "runtime_ms_per_image": {
+        "preprocess": 0.351464277310934,
+        "inference": 9.586990764706043,
+        "loss": 0.000646302520685478,
+        "postprocess": 1.3542922436971738
+      },
+      "mask_endpoint_drift_pp": 0.0
+    }
+  },
+  "paired_classification": {
+    "conf_0.25_iou_0.50": {
+      "18_class": {
+        "eligible_objects": 302,
+        "common_objects": 296,
+        "common_images": 107,
+        "arms": {
+          "RGB": {
+            "matched": 299,
+            "correct_common": 267,
+            "accuracy_common": 0.902027027027027,
+            "macro_accuracy_common": 0.8930860165556962,
+            "bottom3_accuracy_common": 0.7076023391812866,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 21
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_bertutul_tutul": {
+                "support": 26,
+                "correct": 23
+              },
+              "biji_coklat": {
+                "support": 21,
+                "correct": 19
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 15
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 19
+              },
+              "biji_normal": {
+                "support": 15,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 23
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 12
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 13
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 23
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                3
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                2
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_besar",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 297,
+            "correct_common": 251,
+            "accuracy_common": 0.847972972972973,
+            "macro_accuracy_common": 0.8448985673337314,
+            "bottom3_accuracy_common": 0.6549707602339181,
+            "worst_accuracy_common": 0.631578947368421,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 12
+              },
+              "biji_bertutul_tutul": {
+                "support": 26,
+                "correct": 23
+              },
+              "biji_coklat": {
+                "support": 21,
+                "correct": 18
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 18
+              },
+              "biji_normal": {
+                "support": 15,
+                "correct": 15
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 6
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 24
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 10
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 10
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 18
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 13
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                6
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                5
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "tanah_batu_ranting_sedang",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_besar",
+                1
+              ],
+              [
+                "biji_coklat",
+                "kulit_kopi_ukuran_besar",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_muda",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_besar",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -5.405405405405405,
+        "rescues": 7,
+        "regressions": 23,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -9.818341307814991,
+          -1.3070830938238502
+        ]
+      },
+      "prespecified_six_classes": {
+        "eligible_objects": 94,
+        "common_objects": 91,
+        "common_images": 41,
+        "arms": {
+          "RGB": {
+            "matched": 91,
+            "correct_common": 81,
+            "accuracy_common": 0.8901098901098901,
+            "macro_accuracy_common": 0.8844473048563438,
+            "bottom3_accuracy_common": 0.7897279430460209,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 21
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 15
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 92,
+            "correct_common": 74,
+            "accuracy_common": 0.8131868131868132,
+            "macro_accuracy_common": 0.820684712990205,
+            "bottom3_accuracy_common": 0.7306551402661242,
+            "worst_accuracy_common": 0.631578947368421,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 12
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 6
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -7.6923076923076925,
+        "rescues": 3,
+        "regressions": 10,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -17.500644329896907,
+          1.25
+        ]
+      }
+    },
+    "conf_0.25_iou_0.75": {
+      "18_class": {
+        "eligible_objects": 302,
+        "common_objects": 296,
+        "common_images": 107,
+        "arms": {
+          "RGB": {
+            "matched": 299,
+            "correct_common": 267,
+            "accuracy_common": 0.902027027027027,
+            "macro_accuracy_common": 0.8930860165556962,
+            "bottom3_accuracy_common": 0.7076023391812866,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 21
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_bertutul_tutul": {
+                "support": 26,
+                "correct": 23
+              },
+              "biji_coklat": {
+                "support": 21,
+                "correct": 19
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 15
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 19
+              },
+              "biji_normal": {
+                "support": 15,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 23
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 12
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 13
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 23
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                3
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                2
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_besar",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 297,
+            "correct_common": 251,
+            "accuracy_common": 0.847972972972973,
+            "macro_accuracy_common": 0.8448985673337314,
+            "bottom3_accuracy_common": 0.6549707602339181,
+            "worst_accuracy_common": 0.631578947368421,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 12
+              },
+              "biji_bertutul_tutul": {
+                "support": 26,
+                "correct": 23
+              },
+              "biji_coklat": {
+                "support": 21,
+                "correct": 18
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 18
+              },
+              "biji_normal": {
+                "support": 15,
+                "correct": 15
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 6
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 24
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 10
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 10
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 18
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 13
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                6
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                5
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "tanah_batu_ranting_sedang",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_besar",
+                1
+              ],
+              [
+                "biji_coklat",
+                "kulit_kopi_ukuran_besar",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_muda",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_besar",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -5.405405405405405,
+        "rescues": 7,
+        "regressions": 23,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -9.818341307814991,
+          -1.3070830938238502
+        ]
+      },
+      "prespecified_six_classes": {
+        "eligible_objects": 94,
+        "common_objects": 91,
+        "common_images": 41,
+        "arms": {
+          "RGB": {
+            "matched": 91,
+            "correct_common": 81,
+            "accuracy_common": 0.8901098901098901,
+            "macro_accuracy_common": 0.8844473048563438,
+            "bottom3_accuracy_common": 0.7897279430460209,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 21
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 15
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 92,
+            "correct_common": 74,
+            "accuracy_common": 0.8131868131868132,
+            "macro_accuracy_common": 0.820684712990205,
+            "bottom3_accuracy_common": 0.7306551402661242,
+            "worst_accuracy_common": 0.631578947368421,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 12
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 6
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -7.6923076923076925,
+        "rescues": 3,
+        "regressions": 10,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -17.500644329896907,
+          1.25
+        ]
+      }
+    },
+    "conf_0.10_iou_0.50": {
+      "18_class": {
+        "eligible_objects": 302,
+        "common_objects": 300,
+        "common_images": 107,
+        "arms": {
+          "RGB": {
+            "matched": 300,
+            "correct_common": 259,
+            "accuracy_common": 0.8633333333333333,
+            "macro_accuracy_common": 0.8652371958022861,
+            "bottom3_accuracy_common": 0.7446393762183235,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 19
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_bertutul_tutul": {
+                "support": 27,
+                "correct": 23
+              },
+              "biji_coklat": {
+                "support": 22,
+                "correct": 18
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 16
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 17
+              },
+              "biji_normal": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 8,
+                "correct": 8
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 23
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 11
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 19
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                4
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                3
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                2
+              ],
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                2
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "biji_pecah",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_pecah",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_besar",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_muda",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_normal",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_kecil",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_coklat",
+                "kulit_kopi_ukuran_besar",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_muda",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_hitam",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 300,
+            "correct_common": 242,
+            "accuracy_common": 0.8066666666666666,
+            "macro_accuracy_common": 0.8031567224692702,
+            "bottom3_accuracy_common": 0.6374269005847952,
+            "worst_accuracy_common": 0.5789473684210527,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 17
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 11
+              },
+              "biji_bertutul_tutul": {
+                "support": 27,
+                "correct": 21
+              },
+              "biji_coklat": {
+                "support": 22,
+                "correct": 19
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 17
+              },
+              "biji_normal": {
+                "support": 16,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 8,
+                "correct": 6
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 24
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 10
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 10
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 18
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 15,
+                "correct": 11
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 11
+              }
+            },
+            "confusions": [
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                5
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                5
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                2
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_besar",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                2
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                2
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_muda",
+                2
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                2
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                2
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                2
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_kecil",
+                2
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_pecah",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_kulit_tanduk",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_kulit_tanduk",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "biji_pecah",
+                1
+              ],
+              [
+                "biji_normal",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -5.666666666666666,
+        "rescues": 15,
+        "regressions": 32,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -10.219094703948135,
+          -1.0562453669384742
+        ]
+      },
+      "prespecified_six_classes": {
+        "eligible_objects": 94,
+        "common_objects": 92,
+        "common_images": 41,
+        "arms": {
+          "RGB": {
+            "matched": 92,
+            "correct_common": 81,
+            "accuracy_common": 0.8804347826086957,
+            "macro_accuracy_common": 0.880371217899822,
+            "bottom3_accuracy_common": 0.7607424357996441,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 19
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 15
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 16
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_pecah": {
+                "support": 8,
+                "correct": 8
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                2
+              ],
+              [
+                "biji_hitam_sebagian",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_hitam",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 92,
+            "correct_common": 71,
+            "accuracy_common": 0.7717391304347826,
+            "macro_accuracy_common": 0.7763925968302399,
+            "bottom3_accuracy_common": 0.6893592677345538,
+            "worst_accuracy_common": 0.5789473684210527,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 23,
+                "correct": 17
+              },
+              "biji_berlubang_satu": {
+                "support": 19,
+                "correct": 11
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 16,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 9,
+                "correct": 7
+              },
+              "biji_pecah": {
+                "support": 8,
+                "correct": 6
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                4
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                3
+              ],
+              [
+                "biji_hitam_pecah",
+                "kulit_kopi_ukuran_kecil",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_pecah",
+                "biji_berlubang_lebih_satu",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_hitam_pecah",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_pecah",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_bertutul_tutul",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_kulit_tanduk",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_hitam_sebagian",
+                1
+              ],
+              [
+                "biji_hitam_sebagian",
+                "tanah_batu_ranting_kecil",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -10.869565217391305,
+        "rescues": 2,
+        "regressions": 12,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -19.697503201024325,
+          -2.5641025641025643
+        ]
+      }
+    },
+    "conf_0.50_iou_0.50": {
+      "18_class": {
+        "eligible_objects": 302,
+        "common_objects": 275,
+        "common_images": 102,
+        "arms": {
+          "RGB": {
+            "matched": 295,
+            "correct_common": 259,
+            "accuracy_common": 0.9418181818181818,
+            "macro_accuracy_common": 0.938980463980464,
+            "bottom3_accuracy_common": 0.7746031746031746,
+            "worst_accuracy_common": 0.6666666666666666,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 19,
+                "correct": 19
+              },
+              "biji_berlubang_satu": {
+                "support": 15,
+                "correct": 14
+              },
+              "biji_bertutul_tutul": {
+                "support": 21,
+                "correct": 19
+              },
+              "biji_coklat": {
+                "support": 20,
+                "correct": 18
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 13,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 7,
+                "correct": 7
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 20
+              },
+              "biji_normal": {
+                "support": 14,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 24
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 13
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 22
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 14,
+                "correct": 12
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                3
+              ],
+              [
+                "kulit_tanduk_ukuran_kecil",
+                "kulit_tanduk_ukuran_sedang",
+                2
+              ],
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                2
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_normal",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_berlubang_satu",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_kecil",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 277,
+            "correct_common": 245,
+            "accuracy_common": 0.8909090909090909,
+            "macro_accuracy_common": 0.8974830237988134,
+            "bottom3_accuracy_common": 0.6444444444444444,
+            "worst_accuracy_common": 0.6,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 19,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 15,
+                "correct": 12
+              },
+              "biji_bertutul_tutul": {
+                "support": 21,
+                "correct": 19
+              },
+              "biji_coklat": {
+                "support": 20,
+                "correct": 17
+              },
+              "biji_gelondong": {
+                "support": 10,
+                "correct": 10
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 13,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 7,
+                "correct": 7
+              },
+              "biji_kulit_tanduk": {
+                "support": 9,
+                "correct": 6
+              },
+              "biji_muda": {
+                "support": 20,
+                "correct": 19
+              },
+              "biji_normal": {
+                "support": 14,
+                "correct": 14
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              },
+              "kulit_kopi_ukuran_besar": {
+                "support": 24,
+                "correct": 24
+              },
+              "kulit_kopi_ukuran_kecil": {
+                "support": 13,
+                "correct": 11
+              },
+              "kulit_kopi_ukuran_sedang": {
+                "support": 15,
+                "correct": 9
+              },
+              "kulit_tanduk_ukuran_besar": {
+                "support": 24,
+                "correct": 16
+              },
+              "kulit_tanduk_ukuran_kecil": {
+                "support": 14,
+                "correct": 14
+              },
+              "kulit_tanduk_ukuran_sedang": {
+                "support": 13,
+                "correct": 12
+              }
+            },
+            "confusions": [
+              [
+                "kulit_tanduk_ukuran_besar",
+                "biji_kulit_tanduk",
+                8
+              ],
+              [
+                "kulit_kopi_ukuran_sedang",
+                "kulit_kopi_ukuran_besar",
+                6
+              ],
+              [
+                "biji_kulit_tanduk",
+                "kulit_tanduk_ukuran_besar",
+                3
+              ],
+              [
+                "biji_bertutul_tutul",
+                "biji_muda",
+                2
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                2
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "tanah_batu_ranting_sedang",
+                1
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                1
+              ],
+              [
+                "biji_muda",
+                "biji_coklat",
+                1
+              ],
+              [
+                "biji_coklat",
+                "kulit_kopi_ukuran_besar",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_hitam",
+                1
+              ],
+              [
+                "biji_coklat",
+                "biji_gelondong",
+                1
+              ],
+              [
+                "kulit_kopi_ukuran_kecil",
+                "kulit_kopi_ukuran_sedang",
+                1
+              ],
+              [
+                "kulit_tanduk_ukuran_sedang",
+                "kulit_tanduk_ukuran_besar",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -5.090909090909091,
+        "rescues": 2,
+        "regressions": 16,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -9.163771144928484,
+          -1.4234875444839858
+        ]
+      },
+      "prespecified_six_classes": {
+        "eligible_objects": 94,
+        "common_objects": 78,
+        "common_images": 34,
+        "arms": {
+          "RGB": {
+            "matched": 90,
+            "correct_common": 77,
+            "accuracy_common": 0.9871794871794872,
+            "macro_accuracy_common": 0.9888888888888889,
+            "bottom3_accuracy_common": 0.9777777777777779,
+            "worst_accuracy_common": 0.9333333333333333,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 19,
+                "correct": 19
+              },
+              "biji_berlubang_satu": {
+                "support": 15,
+                "correct": 14
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 13,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 7,
+                "correct": 7
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ]
+            ]
+          },
+          "RGBMARGIN1": {
+            "matched": 80,
+            "correct_common": 74,
+            "accuracy_common": 0.9487179487179487,
+            "macro_accuracy_common": 0.9578947368421052,
+            "bottom3_accuracy_common": 0.9157894736842106,
+            "worst_accuracy_common": 0.8,
+            "per_class": {
+              "biji_berlubang_lebih_satu": {
+                "support": 19,
+                "correct": 18
+              },
+              "biji_berlubang_satu": {
+                "support": 15,
+                "correct": 12
+              },
+              "biji_hitam": {
+                "support": 17,
+                "correct": 17
+              },
+              "biji_hitam_pecah": {
+                "support": 13,
+                "correct": 13
+              },
+              "biji_hitam_sebagian": {
+                "support": 7,
+                "correct": 7
+              },
+              "biji_pecah": {
+                "support": 7,
+                "correct": 7
+              }
+            },
+            "confusions": [
+              [
+                "biji_berlubang_satu",
+                "biji_muda",
+                2
+              ],
+              [
+                "biji_berlubang_lebih_satu",
+                "biji_muda",
+                1
+              ],
+              [
+                "biji_berlubang_satu",
+                "biji_hitam",
+                1
+              ]
+            ]
+          }
+        },
+        "accuracy_delta_pp": -3.8461538461538463,
+        "rescues": 0,
+        "regressions": 3,
+        "paired_bootstrap_by_image_ci95_pp": [
+          -9.859589636584941,
+          0.0
+        ]
+      }
+    }
+  },
+  "status": "REVIEW_SINGLE_SEED"
+}

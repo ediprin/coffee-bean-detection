@@ -1,0 +1,78 @@
+{
+  "arm": "RGBMARGIN1",
+  "completed_epochs": 73,
+  "evaluation_split": "val",
+  "metrics": {
+    "mask_map50_95_18": 0.810619818814713,
+    "bottom3_mask_ap50_95_18": 0.7114068340423944,
+    "worst_mask_ap50_95_18": 0.7058333333333333,
+    "mask_map50_95_21": 0.8128430378832305,
+    "mask_ap_per_class": {
+      "biji_berlubang_lebih_satu": 0.7767103912147376,
+      "biji_berlubang_satu": 0.7165666330795641,
+      "biji_bertutul_tutul": 0.8624301846046674,
+      "biji_coklat": 0.8456389335596652,
+      "biji_gelondong": 0.9490000000000001,
+      "biji_hitam": 0.8183277777777779,
+      "biji_hitam_pecah": 0.7118205357142856,
+      "biji_hitam_sebagian": 0.7877382352941176,
+      "biji_kulit_tanduk": 0.7058333333333333,
+      "biji_muda": 0.8034448135713615,
+      "biji_normal": 0.8648840225563911,
+      "biji_pecah": 0.7642083333333334,
+      "kulit_kopi_ukuran_besar": 0.8359167791273053,
+      "kulit_kopi_ukuran_kecil": 0.7577307692307693,
+      "kulit_kopi_ukuran_sedang": 0.7902354476285962,
+      "kulit_tanduk_ukuran_besar": 0.845194480262861,
+      "kulit_tanduk_ukuran_kecil": 0.8826760683760684,
+      "kulit_tanduk_ukuran_sedang": 0.8728,
+      "tanah_batu_ranting_besar": 0.930583984642808,
+      "tanah_batu_ranting_kecil": 0.7520287694159986,
+      "tanah_batu_ranting_sedang": 0.7959343028242007
+    }
+  },
+  "run_contract": {
+    "protocol": "auliya-official-fold-a-rgbmargin1-v1",
+    "arm": "RGBMARGIN1",
+    "fold": "A",
+    "model": "yolo26s-seg.pt",
+    "schedule": {
+      "epochs": 80,
+      "patience": 25,
+      "imgsz": 640,
+      "batch": 16,
+      "workers": 4,
+      "seed": 0,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "weight_decay": 0.0005,
+      "cos_lr": true,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.25,
+      "translate": 0.1,
+      "scale": 0.2,
+      "perspective": 0.0005,
+      "mosaic": 0.3,
+      "fliplr": 0.5,
+      "mixup": 0.0
+    },
+    "pretrained_sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+    "ultralytics": "8.4.210",
+    "torch": "2.14.1+cu130",
+    "gpu": "Tesla T4",
+    "development_contract_sha256": "a1bcb6e1c7d2be1266cb29cf18a1a47b4b9d5fd3e92ea52956f60a70639d5c05",
+    "rgb_reference_checkpoint_sha256": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "classification_objective": {
+      "kind": "positive_anchor_strongest_wrong_class_logit_hinge",
+      "relative_to_native_cls_gain": 0.1,
+      "logit_margin": 0.6931471805599453,
+      "branches": [
+        "one2many",
+        "one2one"
+      ]
+    }
+  },
+  "checkpoint_sha256": "254a0a1adfa8f38872a71a7b718c903ca5dc6192cb74114e54765f06c79ad0be",
+  "test_images_accessed": false
+}

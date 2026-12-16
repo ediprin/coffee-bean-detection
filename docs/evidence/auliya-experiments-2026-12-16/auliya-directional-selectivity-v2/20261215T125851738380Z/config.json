@@ -1,0 +1,56 @@
+{
+  "arms": [
+    "RGB",
+    "HAAR",
+    "AF2",
+    "HAAR_MASK2"
+  ],
+  "grids": [
+    2
+  ],
+  "weights": {
+    "AF2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/AF2/weights/best.pt",
+    "HAAR": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/HAAR/weights/best.pt",
+    "RGB": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/RGB/weights/best.pt",
+    "HAAR_MASK2": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/weights/best.pt"
+  },
+  "sha": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "HAAR": "001eb28676f992384ea9bcee84a32c8b8b55bb7b010fd74bc47f13a0a77cd5d6",
+    "AF2": "08ba964e2c579eefe8163de8b2fb5e4478b0f334c16d26e5274c8fbbcca181e9",
+    "HAAR_MASK2": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb"
+  },
+  "historical": {
+    "2": {
+      "RGB": {
+        "mask_map50_95_18": 0.8558818539489246,
+        "box_map50_95_21": 0.9392199542820482,
+        "mask_ap95_18": 0.18304215940966231
+      },
+      "HAAR": {
+        "mask_map50_95_18": 0.8616602110323835,
+        "box_map50_95_21": 0.9389575456656921,
+        "mask_ap95_18": 0.1782859713317236
+      },
+      "AF2": {
+        "mask_map50_95_18": 0.8611268669116905,
+        "box_map50_95_21": 0.941699707324719,
+        "mask_ap95_18": 0.18586462166813045
+      },
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.9051345257660647,
+        "box_map50_95_21": 0.937080130517737,
+        "mask_ap95_18": 0.5350060419048339
+      }
+    }
+  },
+  "data": "/content/auliya-directional-selectivity-v2/20261215T125851738380Z/fold_a",
+  "output": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-directional-selectivity-v2/20261215T125851738380Z",
+  "v1_gt": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/gt_fingerprints.json",
+  "v1_instances": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/instance_interventions.csv",
+  "v1_sha": {
+    "gt_fingerprints.json": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+    "instance_interventions.csv": "6746b5fa4cfe541836fa9b5617b3d364e8484cbfc6dee77ee5349809c873aac8",
+    "intervention_report.json": "b19bf6c8836d24af78d599e1be97e8733dcecc313172708a29605c7464f2e917"
+  }
+}

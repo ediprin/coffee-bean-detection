@@ -1,0 +1,12 @@
+{
+  "protocol": "auliya-robusta-sni-frequency-v1",
+  "arm": "HAAR",
+  "seed": 42,
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 8,
+  "pretrained_weights_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+  "development_contract_sha256": "23d653ca2e98c185a76bb7b2095d6afc6401876cbe48fd219cb42bdc7ecbd360",
+  "input_bundle_sha256": "b8795e189b85a13201e54a562cbe0f42fa7e0f2bfc0eb4b6d04f85d2b4cf57be",
+  "ultralytics_version": "8.4.96"
+}

@@ -1,0 +1,7 @@
+{
+  "epoch": 80,
+  "maximum_epochs": 80,
+  "training_complete": true,
+  "last_sha256": "812f59f7ed6d81b32647faf521027626e324d680abaaf1d4cf62fa546504866b",
+  "best_sha256": "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2"
+}

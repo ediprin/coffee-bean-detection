@@ -1,0 +1,2007 @@
+{
+  "snapshot_date": "2026-12-16",
+  "source": "https://drive.google.com/drive/folders/1s1A401RqSNyj8vkHG2LbxlMYddDKeJ3f",
+  "base_commit": "f0f56689fdbc83f8b698acec42a8fdb19ce3209f",
+  "scope": "Twelve observed Auliya experiment groups; nested weights and review_crops kept externally and not enumerated. No permission changes.",
+  "copy_policy": "All observed non-partial CSV/JSON <=400000 bytes versioned exactly; remaining artifacts retained in Drive.",
+  "versioned_count": 141,
+  "total_listed_files": 193,
+  "versioned_bytes": 3834787,
+  "files": [
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/Auliya_Train_Inference_Crossed.zip",
+      "drive_url": "https://drive.google.com/file/d/1HzuTzw0e7ymWuHsOuFDzVDdNFJ-HmTb-/view?usp=drivesdk",
+      "size_bytes": 88771,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/crossed_report.json",
+      "drive_url": "https://drive.google.com/file/d/1r5xcC6K3pq5tkxG676IuZxWQVfOr6xNg/view?usp=drivesdk",
+      "size_bytes": 1207,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/crossed_report.json",
+      "sha256": "fcc1a778b47ff7a5bc2e3ded3bb765cc3920227d69010cd731183bb058a77001",
+      "git_blob_sha": "981880e61611aeb00142b90623d469cc057e9f37"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/ap_contrasts_pp.csv",
+      "drive_url": "https://drive.google.com/file/d/1U58QL0l73d0yKPBdFO7nnoQRW_pqKHjq/view?usp=drivesdk",
+      "size_bytes": 823,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/ap_contrasts_pp.csv",
+      "sha256": "03fb61cd806895319915d28c942e52f0a9d641fb6ae1b4b8f7c6f80bfbbe485d",
+      "git_blob_sha": "5763f92e6e266d62b55ad3395cd47ece73d7c20b"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/paired_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1yxwoyA_YCoreUv47B95jvqhO87QhBpVm/view?usp=drivesdk",
+      "size_bytes": 1402,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/paired_contrasts.csv",
+      "sha256": "9761589b9c46d0ae9293b54523f67ad0d19c791b81d909fd97c6f48258fd3826",
+      "git_blob_sha": "d7e603abe8ea56c258a928bdb6332a7ee0e93da4"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/paired_instances.csv",
+      "drive_url": "https://drive.google.com/file/d/1kfglas5I2ZBJD3S-zK0JZC6cEZxVzwNI/view?usp=drivesdk",
+      "size_bytes": 54498,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/paired_instances.csv",
+      "sha256": "f86eac1c7b4aa84fda9ae62677bdcfc4f2a7319eb286a8fa3887170563505795",
+      "git_blob_sha": "98c44d1e56b9250963cecfe736bf6f974c7a4014"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/crossed_metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1RfjBrvzI1CV4QsL0qqXESZKE9BzSw44Z/view?usp=drivesdk",
+      "size_bytes": 5302,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/crossed_metrics.csv",
+      "sha256": "986bfd95bb5f24f18d3c3a638323285d7bc27064d830553859a30cefa3692334",
+      "git_blob_sha": "5d3aeb096a6cf2d13cb4beb4dde29f1124a8e18c"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1RO5JBPSZRdX3i0YzxDHv1gebxtFuoNso/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO/unmatched_grid2.csv",
+      "sha256": "924c6d7a2fc3d12dc0f593156f37bfa29d76266d11b75326f49053186cd837e1",
+      "git_blob_sha": "188cccbef16445fa635f3918c1ea80767d3ea7f1"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1caZrqnKzGr8m6UtiSQVoV8cdUQYhGv51/view?usp=drivesdk",
+      "size_bytes": 73709,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO/instances_grid2.csv",
+      "sha256": "d6a2910c6d89bd5f7771d97a2ba7a3abe27e1957302d1eb55d9891427d7888db",
+      "git_blob_sha": "cd4d201db4f2b0aaf21f413c3ed1be901dcde94c"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1MLYPyzMFY3DkzNt_WOhqDQPfmRmk1M5l/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE/unmatched_grid2.csv",
+      "sha256": "5acb655347308c6da28637771a9e69ee3741f250fd82da2869631a2b413ef187",
+      "git_blob_sha": "6b86591ef06a71061601e4b116c7d18c7eb20189"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1gZqkHAdi1iGI4_DiA4J4Tta9GzfxQzhr/view?usp=drivesdk",
+      "size_bytes": 73489,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE/instances_grid2.csv",
+      "sha256": "197634b3e1f46b94c9c583a9f43c52897a8d1f82280b8004142270e9d506adc0",
+      "git_blob_sha": "95f9133e9843ced3933d5da6cb2aabd643637c15"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1uHcuScVKr3LZAlwNCye54jYDdlRcfxuo/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO/unmatched_grid2.csv",
+      "sha256": "3ec8ea9004a4e3d70c5a68fb0e1ff7fc342d39821d4e08048d3eee529953841a",
+      "git_blob_sha": "198db3de5e6d510a10b7ba8bc6e893c716a6c83f"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1nVdn34JTb14UAMLhiMVAgqveahOujwBA/view?usp=drivesdk",
+      "size_bytes": 73634,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO/instances_grid2.csv",
+      "sha256": "5ef5c36f620811e3df6f377adeb53f4a5d25a0c5bc91f3274fc53eee03652d3b",
+      "git_blob_sha": "cf9a469c8a0c1ad119e763f8a68fb4f333c4f18c"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1DPTk7criDCVzsJOXMyrKDckrG8Psu8wJ/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE/unmatched_grid2.csv",
+      "sha256": "a531deba4eacd80605343bae13a465eb39ab97e96641633c05453a2a15b62f05",
+      "git_blob_sha": "d970e1b5b2ee9cf121f145c1f50b5b64c1a984dc"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1G9KkgVHBE7StKg2wRDGfek2-N8N3WFI4/view?usp=drivesdk",
+      "size_bytes": 73456,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE/instances_grid2.csv",
+      "sha256": "7fe772a02a41d92ffee87c2520d0c3310a10f8a58532f022863e9fc9ca910d9b",
+      "git_blob_sha": "ca52308425ff7c0f0b95f724d252ce7b6c05206c"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/completed_factorial_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1cTySK12Md5PJS5zb4ZW_z7_AT1YHAKdE/view?usp=drivesdk",
+      "size_bytes": 198,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/completed_factorial_contrasts.csv",
+      "sha256": "0d4ef56efc66c91885cb7b6e1d514d1f206f0aebf54c1ae9ce06e2cb185970ef",
+      "git_blob_sha": "ce4cb381295cadb4479321536bbd51425d9de856"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/completed_validation_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1Onbt6d6O-qzCJJw3hqUGzwoPPQNu9VPq/view?usp=drivesdk",
+      "size_bytes": 494,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/completed_validation_summary.csv",
+      "sha256": "cc3f06a2aad44d81e176e12dcc8367d55aaa759fed0ebfff5c3962386395ad01",
+      "git_blob_sha": "a2f4766ddecfcf0b1a96955250f8d44ca4fff502"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1JdOLVbwTod8wR7cpfcQSb404QTd6ScEW/view?usp=drivesdk",
+      "size_bytes": 5068,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/validation_result.json",
+      "sha256": "b5d801daa2b4761dfc7a76389a10185dfdcfcdbb25357c815d83d0c48d1f05f1",
+      "git_blob_sha": "0420c2729adb81b73a5690bede3a1054ef2d8aba"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/progress.json",
+      "drive_url": "https://drive.google.com/file/d/11zaMIs6aiH9O3dBgclBHYh2HHNq-fDLJ/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/progress.json",
+      "sha256": "f368bb1bd1e99474a0b8019587138fece9837c9b6641bd09a2df08f1ad01630e",
+      "git_blob_sha": "5ae969be14e53a667f4c93b89f30dd581e8461cc"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1LiFKn9kMl-sdWFVWjZEHscmIWp5hyKW_/view?usp=drivesdk",
+      "size_bytes": 14953,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/results.csv",
+      "sha256": "68356e7964abebc9f9452c8cb71b1db6fe46490ed356431f35cc0c5b3e021e75",
+      "git_blob_sha": "6b9916c81b4568dae280b57430f293b92680103d"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1XJ5MTyBPAbxjX3bHbCHujs-XMKn7qZUZ/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/unmatched_grid2.csv",
+      "sha256": "a531deba4eacd80605343bae13a465eb39ab97e96641633c05453a2a15b62f05",
+      "git_blob_sha": "d970e1b5b2ee9cf121f145c1f50b5b64c1a984dc"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1sV3K-mqyc1fVlXv6DJ-nm9-SnNGZ9Fxc/view?usp=drivesdk",
+      "size_bytes": 73456,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/instances_grid2.csv",
+      "sha256": "7fe772a02a41d92ffee87c2520d0c3310a10f8a58532f022863e9fc9ca910d9b",
+      "git_blob_sha": "ca52308425ff7c0f0b95f724d252ce7b6c05206c"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1TfgRuUa791I01V3CbOIu4BeUFo85nYYH/view?usp=drivesdk",
+      "size_bytes": 1102,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/run_contract.json",
+      "sha256": "3d9db13a50a5eb3a3442cd7801713bb741a2ded2118b6fbadd16198f24bb2490",
+      "git_blob_sha": "ff8df23a406e1198bc2535c02b222998cc4aaee3"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/training.log",
+      "drive_url": "https://drive.google.com/file/d/1qC5C2i4A1POGezGjcrgwf62GbHE6m2Nm/view?usp=drivesdk",
+      "size_bytes": 718315,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1oxI50q2E5b8dmNUgo-o_WhlZ_Al76jIa/view?usp=drivesdk",
+      "size_bytes": 5085,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/validation_result.json",
+      "sha256": "4c6f9d828cafffc7ac2bc2f14c3726515cfbcdfe4dd871d7e3f5ee5a79f93bc7",
+      "git_blob_sha": "5fb850504b6180778b3c0bb3580f4cd39745ae4b"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1IQBMZaO48osQyAgF_45_yhjTDHA2uGAH/view?usp=drivesdk",
+      "size_bytes": 14920,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/results.csv",
+      "sha256": "8f488cb207bc31c6ba60d8603a0923c73f8d23acb41b1c0e1554ab0d8a10fbc8",
+      "git_blob_sha": "71ecba4e7fd3aa75bc7a21d15610ab8308be6baf"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1Hgpus5zSYlLW81y0hLrKxGkV6ew35X_C/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/progress.json",
+      "sha256": "881c4436fcdd752a3c3b817f1486d6d15e68e7566eaad824f7ad6c1fbccf1076",
+      "git_blob_sha": "844cb239c12d154953747621c3b523f02f0f4d6c"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1EbEevwFHfh8SGey4On5aYtBSxdoE3EYH/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/unmatched_grid2.csv",
+      "sha256": "924c6d7a2fc3d12dc0f593156f37bfa29d76266d11b75326f49053186cd837e1",
+      "git_blob_sha": "188cccbef16445fa635f3918c1ea80767d3ea7f1"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/16GAX1FsF_n5WVIUyuY2aoSYuNKHb2rEM/view?usp=drivesdk",
+      "size_bytes": 73709,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/instances_grid2.csv",
+      "sha256": "d6a2910c6d89bd5f7771d97a2ba7a3abe27e1957302d1eb55d9891427d7888db",
+      "git_blob_sha": "cd4d201db4f2b0aaf21f413c3ed1be901dcde94c"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1T7TsiWaphBHJ1vuIbsYOSTzH9d_CFlm7/view?usp=drivesdk",
+      "size_bytes": 1132,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/run_contract.json",
+      "sha256": "6b0e84c426dfab836c124c8da41ad8ef67ce4a6848464252d791f6295a3f33ff",
+      "git_blob_sha": "999bffe577a8b44ad599dac451f4be9bc3fcae3e"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/training.log",
+      "drive_url": "https://drive.google.com/file/d/1ENmGvBxzdCTSF2hMYLtoOILzyEdkwZtk/view?usp=drivesdk",
+      "size_bytes": 719018,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/bridge_report.json",
+      "drive_url": "https://drive.google.com/file/d/1VHctb6u2CuIXWrC0mDuwwew8GlLKuoSF/view?usp=drivesdk",
+      "size_bytes": 6261,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/bridge_report.json",
+      "sha256": "7cdc8d93bb73f2c34c50a36f557f927f3644e53a2513bf8b1eb623e235af5dc9",
+      "git_blob_sha": "4943c068b2efe0bfbb27682deeb2c73db3fa4061"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1EE4z5kIq6Vemu0g2tl-ONySsvhtxoN-K/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/unmatched_grid2.csv",
+      "sha256": "a1143e25ecd10323f54274771a182869aba49298ef3928ab6a7b31f50c7cd62f",
+      "git_blob_sha": "64ab9e0a32aee71e6ac2d6b8b69ec75082fa6e5f"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1-zuQYUb66DInJmyguGmwGOYjD-Oe3h4s/view?usp=drivesdk",
+      "size_bytes": 73626,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/instances_grid2.csv",
+      "sha256": "651efe50f0bb3343a4da094646530e55c9ae9ab4275f4970c9b6529cda1e44fa",
+      "git_blob_sha": "e9f9883217944fb859db3fe7b4f243be45cafb1e"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1R05tCwSpn9SBFbH4gVM-aj38cj8DKer9/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/unmatched_grid2.csv",
+      "sha256": "6581e4edb1360fca70631020076e438ed1d8742d31b4d92819361627154052e8",
+      "git_blob_sha": "f3590c28f54644070c5f43a83afb328eeba47002"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/13fL0P70Ron2yqnWXlfpJOUMIuOWvwYI-/view?usp=drivesdk",
+      "size_bytes": 73652,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/instances_grid2.csv",
+      "sha256": "3ecb4aac656eeef29e182ca65a78410d6aa55b3e7988329bd1a36aab36c5c1a0",
+      "git_blob_sha": "4b72eeca05907d2a37638d78926a0ab0afdfdbda"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/unmatched_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1uZ7J6kjk1dzFavPfz989khJSoApgaJlH/view?usp=drivesdk",
+      "size_bytes": 11538,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/unmatched_grid2.csv",
+      "sha256": "3ec8ea9004a4e3d70c5a68fb0e1ff7fc342d39821d4e08048d3eee529953841a",
+      "git_blob_sha": "198db3de5e6d510a10b7ba8bc6e893c716a6c83f"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/instances_grid2.csv",
+      "drive_url": "https://drive.google.com/file/d/1HtbuWNdndwE0p7sLf9nnrWLDf4SVevRp/view?usp=drivesdk",
+      "size_bytes": 73634,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/instances_grid2.csv",
+      "sha256": "5ef5c36f620811e3df6f377adeb53f4a5d25a0c5bc91f3274fc53eee03652d3b",
+      "git_blob_sha": "cf9a469c8a0c1ad119e763f8a68fb4f333c4f18c"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/Auliya_Frequency_Angular_Response_Surface.zip",
+      "drive_url": "https://drive.google.com/file/d/1pPxP9-C6fje4isxbcSzkEQ1slNZruT9J/view?usp=drivesdk",
+      "size_bytes": 2901049,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/intervention_report.json",
+      "drive_url": "https://drive.google.com/file/d/1SiSrP1Obx8R69DDDODZbgFvwHLd0W2ID/view?usp=drivesdk",
+      "size_bytes": 3165,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/intervention_report.json",
+      "sha256": "6109c4d7457ca3bb6b3531dc65f2389295c1925e2d661da8c19006deab93d183",
+      "git_blob_sha": "fe9e6b33069d18c859302b73fda928d43fa358a8"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/shortlist.json",
+      "drive_url": "https://drive.google.com/file/d/1gCB9EY_KvYAm6cgSWdAgkcp-7WcN0ffq/view?usp=drivesdk",
+      "size_bytes": 1360,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/shortlist.json",
+      "sha256": "d07d3e9fe0034679a556248af5713920d40fcbeea21542f994f1079c60f5fd04",
+      "git_blob_sha": "f79145a20663168c4c4b1deb0c956d8f2243b1db"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/candidate_ranking.csv",
+      "drive_url": "https://drive.google.com/file/d/1Q0OEvRJY1AnqOBmm3qX0b54pUYzcc0ll/view?usp=drivesdk",
+      "size_bytes": 12636,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/candidate_ranking.csv",
+      "sha256": "dbb27a0e15bc5a75abce7ac102fe3f82e5bd486c43a50776197fb12f138a1624",
+      "git_blob_sha": "01453a4931aa88944e527ee6fe87efb1f146ac69"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/surface_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1U5_gTohzWOXcvlyZcOpBtLiN5MnGoE83/view?usp=drivesdk",
+      "size_bytes": 41668,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/surface_contrasts.csv",
+      "sha256": "c6a70732d807e2f5faa53cbd4469d7aa501d71a20a7a6ad71e2eb8e446ab5578",
+      "git_blob_sha": "255390cb01a652ccd3f6975ec7fcfa56f7aa7b36"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/per_class_correctness.csv",
+      "drive_url": "https://drive.google.com/file/d/1YP_3oclXsEM2qEt5vmAM0WzbXHRjg_aJ/view?usp=drivesdk",
+      "size_bytes": 104955,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/per_class_correctness.csv",
+      "sha256": "ce14b23266c1a7ab0b4784e9048c69fcfbb2844c8d3e44b98f1f8ef7ef9e73c8",
+      "git_blob_sha": "62512e790242a9573fcbcfb99202cc52cdc9c8db"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/intervention_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1d-LJVQZJrfKthuYqOWQbNrbRwUDIMjpu/view?usp=drivesdk",
+      "size_bytes": 61423,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/intervention_summary.csv",
+      "sha256": "ffda3a0632626f39e43279724d927e6911f3545f0d21cc2efd5adc296865e141",
+      "git_blob_sha": "a655462fa81708d510a1b361183fff8f4f206a82"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/instance_interventions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1cn362dAuJP6TEuxMkamlY5EbwcF_BMAq/view?usp=drivesdk",
+      "size_bytes": 8865981,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/image_distortion_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1BqffkDVPd8G7LL2r6YRnbsBg5BIhZ8Qe/view?usp=drivesdk",
+      "size_bytes": 3758537,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/metrics_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1Ak3JOI8uAnHBhnnlu602cj26npgiGQ4y/view?usp=drivesdk",
+      "size_bytes": 126886,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/gt_fingerprints.json",
+      "drive_url": "https://drive.google.com/file/d/1xJfNufflYfbC_9eXV-2pxymDWOHYd1vu/view?usp=drivesdk",
+      "size_bytes": 19961,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/gt_fingerprints.json",
+      "sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+      "git_blob_sha": "1fa6b55cc8ad6c3b3129bbe1971c8625ef840f1a"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1cn4LG1-2zWf3KgusJxE5XrHWP8m8oLti/view?usp=drivesdk",
+      "size_bytes": 126886,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/metrics.csv",
+      "sha256": "707115b66d0ea6dff9bc53f0123b98d7cc7a3ae48127e47ea2bb6bc81c7432c9",
+      "git_blob_sha": "37439ae390f6108c776ba55da3fc9d8be5866338"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1LDM68sSjlDI_0FrcquMLCib37HYWqza-/view?usp=drivesdk",
+      "size_bytes": 1518857,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/image_distortion.csv",
+      "drive_url": "https://drive.google.com/file/d/1pZSHiEtrBXcHcQ3lsdff5JXlXmAA9tyu/view?usp=drivesdk",
+      "size_bytes": 3758537,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/instance_interventions.csv",
+      "drive_url": "https://drive.google.com/file/d/1zD-z-WBhyjAqoxZDrhrwG84grlXdxDeR/view?usp=drivesdk",
+      "size_bytes": 8865981,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/identity_RGB_MASK2.json",
+      "drive_url": "https://drive.google.com/file/d/1Ekt8RNC-Dm9sj1LAmyaP1qqblhYjrujt/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/identity_RGB_MASK2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/anchor_replication.csv",
+      "drive_url": "https://drive.google.com/file/d/12nC6vTA7TsfYG8U9vIvFvrTqNSzK85iF/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/anchor_replication.csv",
+      "sha256": "80fb9b252a56bf7a3c2f58028203283f8460bfe45586088017624f2a785054b6",
+      "git_blob_sha": "a3c194994c2880792a4c5a3fef746cfcaac46a02"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/identity_HAAR_MASK2.json",
+      "drive_url": "https://drive.google.com/file/d/1EQcOYVrlccaino9KklDLxSuD88HxHL8n/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/identity_HAAR_MASK2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1VaXEsnqfa_yHowQ8UmSfVNLESGRDp4rO/view?usp=drivesdk",
+      "size_bytes": 1810,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-frequency-angular-response-surface-v1/20261215T142522426878Z/config.json",
+      "sha256": "366fae60d4311cf340c91afb5fd026132b4db9e1002c8883c14286748152b3fb",
+      "git_blob_sha": "d2f5f67904b8053e7fb499ef4fc3f7ed1e9b2377"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/instance_interventions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1QB400XM4L3n06I_DmZjPVQJFuEAPcYMJ/view?usp=drivesdk",
+      "size_bytes": 6986019,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/image_distortion_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/126hBjqW8sapqdGdmEX3RGnMOzFFlnw_U/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/Auliya_Directional_Selectivity_V2.zip",
+      "drive_url": "https://drive.google.com/file/d/1h_O0R3yWyy6WndSZfzvySMalmWbKgtzR/view?usp=drivesdk",
+      "size_bytes": 2296894,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/intervention_report.json",
+      "drive_url": "https://drive.google.com/file/d/1GqFsF1FkQSdqOTwtNkfre4-f_z5zLP3W/view?usp=drivesdk",
+      "size_bytes": 1923,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/intervention_report.json",
+      "sha256": "f1cea61b1152d6b257f189e6119a8448900d5f56fb8b40f2dcdf76088cbe07f3",
+      "git_blob_sha": "5fbd1f137f97e9f65f5f6781093dd384fb97c662"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/directional_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1vGhukSB-7rzwcMCptvMZkH1c6c_CR-t5/view?usp=drivesdk",
+      "size_bytes": 31185,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/directional_contrasts.csv",
+      "sha256": "31e382829d5e0152322535694ea4705201c9bc79874b365b0a703bd634f5b281",
+      "git_blob_sha": "0120ef4193c93cb7ae3ecefbb760b0475395b944"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/intervention_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1pcGBNtfGHGa3Kwq0NJxBJB8eQbrE0lpK/view?usp=drivesdk",
+      "size_bytes": 49159,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/intervention_summary.csv",
+      "sha256": "8405ed64c951b43a335b54abaf8384438db0b9184ce5f4ad65d82a047d2fc171",
+      "git_blob_sha": "55097df480fea66aaea2e7219828452cd91a9f1d"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/metrics_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1GgKucHGxGkeawlDYZXWZx1uTPLzUVPiD/view?usp=drivesdk",
+      "size_bytes": 102564,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/gt_fingerprints.json",
+      "drive_url": "https://drive.google.com/file/d/16GAzmnZUbiUYPuniJTTprnNHrf8-RLJW/view?usp=drivesdk",
+      "size_bytes": 19961,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/gt_fingerprints.json",
+      "sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+      "git_blob_sha": "1fa6b55cc8ad6c3b3129bbe1971c8625ef840f1a"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1lrYp_NfaSZES6OG8xPGkcq3aFBTOX9nA/view?usp=drivesdk",
+      "size_bytes": 102564,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/metrics.csv",
+      "sha256": "badd8fc26850ee1a6034e030f7904af83f6afcb09362b9e634a3a423166f11a1",
+      "git_blob_sha": "91fabea5033630c2f26bc588828775ae2ad08e8d"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1oSLNcTMibxcjbjFYNpgwKEu6nRK5-YHo/view?usp=drivesdk",
+      "size_bytes": 1174893,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/image_distortion.csv",
+      "drive_url": "https://drive.google.com/file/d/1U_smd8kT4cXpcGdQ4cgeReQ0SPUCH8yL/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/instance_interventions.csv",
+      "drive_url": "https://drive.google.com/file/d/1JQhjrIwScTiUS2lM4gjfw5xm3y8qWkir/view?usp=drivesdk",
+      "size_bytes": 6986019,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/identity_HAAR_MASK2.json",
+      "drive_url": "https://drive.google.com/file/d/1kKaRhuUamvmSkxdHfI3U9A68rKpf9BtZ/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/identity_HAAR_MASK2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/identity_AF2.json",
+      "drive_url": "https://drive.google.com/file/d/18YtG_em8D5hDx9v7nADhu1DH3B03fas9/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/identity_AF2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/legacy_replication.csv",
+      "drive_url": "https://drive.google.com/file/d/1F415hR-uSQLeh0bLir5po3vkDy5RTTKh/view?usp=drivesdk",
+      "size_bytes": 278,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/legacy_replication.csv",
+      "sha256": "1ba0b7e07c38ac72b3fb07bb9298acc2eed3ab2eba21f206abad0d7d3f1d9bc3",
+      "git_blob_sha": "015bcfe1207f7661bc8eed9a6fcb77a79f611e1b"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/identity_HAAR.json",
+      "drive_url": "https://drive.google.com/file/d/1T-auTmCCz2Jqsd2t7FrNfeHaLiRLQh-a/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/identity_HAAR.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/identity_RGB.json",
+      "drive_url": "https://drive.google.com/file/d/1qVvhnF07hatAP22GYx3ngcLyQg294-xV/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/identity_RGB.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1hOEpFupDmAiA6UOaok-wLToH0wTep-0f/view?usp=drivesdk",
+      "size_bytes": 2522,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T134641216796Z/config.json",
+      "sha256": "7cbecfd271904232b5eb898ccc06c464f9ded484baa818e3e35e0680c48f1de2",
+      "git_blob_sha": "ced31bede5ab061820f6512ce92c32398c4144e5"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/instance_interventions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1sJG8bTvfY_6mpFphxHRIKWneGiNYi_AQ/view?usp=drivesdk",
+      "size_bytes": 6985962,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/image_distortion_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/15Rtyh9zSGPHgH_vey8-S9eLuPQ60uGKX/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/Auliya_Directional_Selectivity_V2.zip",
+      "drive_url": "https://drive.google.com/file/d/1a-6qlrUQetv8syWFU2rxGVQu1HctNbs5/view?usp=drivesdk",
+      "size_bytes": 2296864,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/intervention_report.json",
+      "drive_url": "https://drive.google.com/file/d/1iEzyBYeabwNj6L4Miv_gye38Fc_nY53F/view?usp=drivesdk",
+      "size_bytes": 1923,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/intervention_report.json",
+      "sha256": "f1cea61b1152d6b257f189e6119a8448900d5f56fb8b40f2dcdf76088cbe07f3",
+      "git_blob_sha": "5fbd1f137f97e9f65f5f6781093dd384fb97c662"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/directional_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1m2VhSaDVnUPz1z7lgaI1F3KfbB8dU9Qu/view?usp=drivesdk",
+      "size_bytes": 31185,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/directional_contrasts.csv",
+      "sha256": "31e382829d5e0152322535694ea4705201c9bc79874b365b0a703bd634f5b281",
+      "git_blob_sha": "0120ef4193c93cb7ae3ecefbb760b0475395b944"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/intervention_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/11ZTdraLiCOaM7E1QAGI9wieZcEj853hx/view?usp=drivesdk",
+      "size_bytes": 49154,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/intervention_summary.csv",
+      "sha256": "9dd5ac54e78cdc79430c3447f5c1ba13f8b32d12fd8e9995617c6f7aee4e6e05",
+      "git_blob_sha": "2999fa84304d14213229f9788f7c5278c26fde87"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/metrics_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1lvtphcsu_ugU9BczPfPRGgau7I8Bq34E/view?usp=drivesdk",
+      "size_bytes": 102568,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/gt_fingerprints.json",
+      "drive_url": "https://drive.google.com/file/d/1hC0-Kfk-SeNgvs_ZUi-z83X6H8znFxWU/view?usp=drivesdk",
+      "size_bytes": 19961,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/gt_fingerprints.json",
+      "sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+      "git_blob_sha": "1fa6b55cc8ad6c3b3129bbe1971c8625ef840f1a"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1oEx9uj4e_s-sOIrbcF2r81izkci30sdB/view?usp=drivesdk",
+      "size_bytes": 102568,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/metrics.csv",
+      "sha256": "c54e8c33c9a17647bca7675dd533cf277ccac0f187bd238ab9f5195f38611515",
+      "git_blob_sha": "d0cc78bc3a45701e2999ba1539e9f336533e361f"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1qg79MZF3AusB8naCTm5PiB77JO-n7BU8/view?usp=drivesdk",
+      "size_bytes": 1174893,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/image_distortion.csv",
+      "drive_url": "https://drive.google.com/file/d/1F4nNFILAPVB9axjaciX1qY9ImrrBrrQk/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/instance_interventions.csv",
+      "drive_url": "https://drive.google.com/file/d/1rFz_6DZPKEJh0fdJZEYGRGKuZFhMqYfP/view?usp=drivesdk",
+      "size_bytes": 6985962,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/identity_HAAR_MASK2.json",
+      "drive_url": "https://drive.google.com/file/d/1ZttpaELFQEzLRN1-R6DrhWqzKrtTRj-b/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/identity_HAAR_MASK2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/identity_AF2.json",
+      "drive_url": "https://drive.google.com/file/d/1d4KBWCnweVU7vNEM8CLBOxx3XOvnxXHe/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/identity_AF2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/legacy_replication.csv",
+      "drive_url": "https://drive.google.com/file/d/1u7KuOL7i_WLEiKH3wrjbI6MVIdxKmI4X/view?usp=drivesdk",
+      "size_bytes": 278,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/legacy_replication.csv",
+      "sha256": "1ba0b7e07c38ac72b3fb07bb9298acc2eed3ab2eba21f206abad0d7d3f1d9bc3",
+      "git_blob_sha": "015bcfe1207f7661bc8eed9a6fcb77a79f611e1b"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/identity_HAAR.json",
+      "drive_url": "https://drive.google.com/file/d/1-doZ7d6eQqXWt4ADDs8byKxnlR7qbR9D/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/identity_HAAR.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/identity_RGB.json",
+      "drive_url": "https://drive.google.com/file/d/1Y8CEBUEr858UaBhVBiM-XOdLUDAk2BtW/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/identity_RGB.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1OBgItWY4ZGW9pNGScUPjLFvKcUVfILq4/view?usp=drivesdk",
+      "size_bytes": 2522,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T125851738380Z/config.json",
+      "sha256": "9bd755d72d6fde04d9263a6347776f9cfa6cc9e8640cf7cee05a35b7a121593d",
+      "git_blob_sha": "d44580f9da53a390d5ee030165db7b97eb6fbe88"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/Auliya_Directional_Selectivity_V2.zip",
+      "drive_url": "https://drive.google.com/file/d/1m234pOIU0ES7ELDRoWzhxV9WxuX-sQLS/view?usp=drivesdk",
+      "size_bytes": 2296768,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/intervention_report.json",
+      "drive_url": "https://drive.google.com/file/d/1ro_kD6-Mn5HiSobE7UHldKbAhosYKd41/view?usp=drivesdk",
+      "size_bytes": 1923,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/intervention_report.json",
+      "sha256": "f1cea61b1152d6b257f189e6119a8448900d5f56fb8b40f2dcdf76088cbe07f3",
+      "git_blob_sha": "5fbd1f137f97e9f65f5f6781093dd384fb97c662"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/directional_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1VZRGQTA9ZiQms296Sz0lVv_jZMbrRGeO/view?usp=drivesdk",
+      "size_bytes": 31185,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/directional_contrasts.csv",
+      "sha256": "31e382829d5e0152322535694ea4705201c9bc79874b365b0a703bd634f5b281",
+      "git_blob_sha": "0120ef4193c93cb7ae3ecefbb760b0475395b944"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/intervention_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1ZCt9WfS8nl7nkwff53z_l3h2a8hyB4uv/view?usp=drivesdk",
+      "size_bytes": 49156,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/intervention_summary.csv",
+      "sha256": "16f91241b1f1e4df796b76fd71a86cdfa485f50cf9fbcc60ead9edabe8789032",
+      "git_blob_sha": "446be70bf082c1bb8f6a57d14dd038e174f40917"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/instance_interventions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1Zz_i4Ps0tVBJBslTVom1jz508lXq4hTF/view?usp=drivesdk",
+      "size_bytes": 6985981,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/image_distortion_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1I_a07cji-KJzkR4QIJcJEtpSbPjcQ5ab/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/metrics_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1Cg8jAUVgo6Ar3dMn5VseNaXA_4GQrknv/view?usp=drivesdk",
+      "size_bytes": 102542,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/gt_fingerprints.json",
+      "drive_url": "https://drive.google.com/file/d/17hF71kCjmGMFe8JTWPXF-sk0vlfb8LHR/view?usp=drivesdk",
+      "size_bytes": 19961,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/gt_fingerprints.json",
+      "sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+      "git_blob_sha": "1fa6b55cc8ad6c3b3129bbe1971c8625ef840f1a"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1ZQ_t5xHGAMUHfKYo4lxjRLBDFVc_fepB/view?usp=drivesdk",
+      "size_bytes": 102542,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/metrics.csv",
+      "sha256": "f376c1454df810aad191aa01e66555f696c4ef14c7ceb79828c2cf2fb67eeda2",
+      "git_blob_sha": "8af4f667e846c5fcdf70008db8b8be1e364aec81"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1kq8aHI_yaQdjkG9T7qJnkEC2bnqhFMFC/view?usp=drivesdk",
+      "size_bytes": 1174893,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/image_distortion.csv",
+      "drive_url": "https://drive.google.com/file/d/11wpNEwVuqMcG05t3K_94nkKQ2_uVMDOt/view?usp=drivesdk",
+      "size_bytes": 2916909,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/instance_interventions.csv",
+      "drive_url": "https://drive.google.com/file/d/1rOXCGwKAVLT4qFemMNjfeyg6_CC0UCyr/view?usp=drivesdk",
+      "size_bytes": 6985981,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/identity_HAAR_MASK2.json",
+      "drive_url": "https://drive.google.com/file/d/1jXDBJJgSpiRjsVVMCOMr3th59B-z6Bk_/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/identity_HAAR_MASK2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/identity_AF2.json",
+      "drive_url": "https://drive.google.com/file/d/1rR1iMbFuPZe0PRQl7-B-BsesKNNjysz8/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/identity_AF2.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/legacy_replication.csv",
+      "drive_url": "https://drive.google.com/file/d/1A5lPHncWUrXlrtBwFAORPl7GCde7GGfa/view?usp=drivesdk",
+      "size_bytes": 278,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/legacy_replication.csv",
+      "sha256": "1ba0b7e07c38ac72b3fb07bb9298acc2eed3ab2eba21f206abad0d7d3f1d9bc3",
+      "git_blob_sha": "015bcfe1207f7661bc8eed9a6fcb77a79f611e1b"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/identity_HAAR.json",
+      "drive_url": "https://drive.google.com/file/d/1t_EQXzRh_nfNEyUzQnLZ5sz0BT1tC5vC/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/identity_HAAR.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/identity_RGB.json",
+      "drive_url": "https://drive.google.com/file/d/1AHu5moNWV_YUmlQvR2ViH0Lpm5-NxCKb/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/identity_RGB.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1fcHkZbsokougJ8UYuzUUE7028HJLQYgr/view?usp=drivesdk",
+      "size_bytes": 2522,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-directional-selectivity-v2/20261215T122633179605Z/config.json",
+      "sha256": "bdbd6a79d1dc9365cca11d282427eeecc48df03b202b4d26137a4379eb287947",
+      "git_blob_sha": "140f3e6bd141b925b54899d1bb0576f5b4b366c8"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/instance_interventions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1K_QDL5G6bKmvpk0CNj4_L-IQgcxKpGIl/view?usp=drivesdk",
+      "size_bytes": 2462574,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/Auliya_Controlled_Cue_Intervention.zip",
+      "drive_url": "https://drive.google.com/file/d/1b0gfxi02q8U2RbhW-O8vXC_XhfaArFnI/view?usp=drivesdk",
+      "size_bytes": 639324,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/intervention_report.json",
+      "drive_url": "https://drive.google.com/file/d/1PezjvnVQnXoXV3TqFP-ayaOl0qE4pvoj/view?usp=drivesdk",
+      "size_bytes": 1376,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/intervention_report.json",
+      "sha256": "b19bf6c8836d24af78d599e1be97e8733dcecc313172708a29605c7464f2e917",
+      "git_blob_sha": "08037dd4bde1451f9122cecccf3aec59be6eb16b"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/matched_noise_contrasts.csv",
+      "drive_url": "https://drive.google.com/file/d/1nNnF9VOkAUtR0YCBcjmxZopYbK28u7hN/view?usp=drivesdk",
+      "size_bytes": 1999,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/matched_noise_contrasts.csv",
+      "sha256": "f16d3b65c6ca3bec8b665d68750e4e2123bb60fcc4922a58eab7453ae0aba511",
+      "git_blob_sha": "6457102b61cbd33e2203b9fa40e71b4febcd3bb4"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/intervention_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1TMG7E-aJt0Is2qt1WIJCR8vbM6BV_IGw/view?usp=drivesdk",
+      "size_bytes": 17111,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/intervention_summary.csv",
+      "sha256": "1ae3cc863d5d0dc4d0655274e868caadd05ad6700401b88b5614ef1366e27bff",
+      "git_blob_sha": "b543262b2bc890f7fd7e55a62004430c6b9d6fd7"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/gt_fingerprints.json",
+      "drive_url": "https://drive.google.com/file/d/1RwLHg6WhvbFKiqH-8QqQI2djPZKlbHWp/view?usp=drivesdk",
+      "size_bytes": 19961,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/gt_fingerprints.json",
+      "sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+      "git_blob_sha": "1fa6b55cc8ad6c3b3129bbe1971c8625ef840f1a"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/metrics.csv",
+      "drive_url": "https://drive.google.com/file/d/1z_G6_NDyGz0t2j4OfS1IHVKQVI0jcUz1/view?usp=drivesdk",
+      "size_bytes": 36728,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/metrics.csv",
+      "sha256": "93dc1d47fa5c6026f0b75e9dde657bcbd6060e09f13628bcc25d10365c4cb845",
+      "git_blob_sha": "8a5e64434c56280766239a8e493800f0ec20524e"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1_cW3kMBaYTsfXXAaNT16J8Hsg1ElSKm0/view?usp=drivesdk",
+      "size_bytes": 409244,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/image_distortion.csv",
+      "drive_url": "https://drive.google.com/file/d/1j2hzyC698JNYhA7_93sqmtNBXQK7fzgO/view?usp=drivesdk",
+      "size_bytes": 745241,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/instance_interventions.csv",
+      "drive_url": "https://drive.google.com/file/d/1rd6yMRD90DTY56U1JqUrkdrZHEGETxAw/view?usp=drivesdk",
+      "size_bytes": 2462574,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/identity_HAAR.json",
+      "drive_url": "https://drive.google.com/file/d/1k4-KNIVhIBu7JFKxrtgZWAwqhhzGgqAC/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/identity_HAAR.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/identity_RGB.json",
+      "drive_url": "https://drive.google.com/file/d/1nthmYn09yuTVMYDk1VCnL3ksE_mwEkT4/view?usp=drivesdk",
+      "size_bytes": 162,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/identity_RGB.json",
+      "sha256": "e4f59696e809d492527ee70da28e379759aa19b169f4d04959d09f9a452b0fa1",
+      "git_blob_sha": "d24d80a73f348affb765287295d21a33aac9ffcc"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1SjTCDnq-ZQjnYy3B78my0RO2sOEYY5pn/view?usp=drivesdk",
+      "size_bytes": 2359,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-controlled-cue-intervention-v1/20261215T110557741169Z/config.json",
+      "sha256": "c53dfafb71c908a0dba43467740c4bc2d7249037c8ec1771fcb5a7af0ca1e177",
+      "git_blob_sha": "02f14eadf194ba83e2584941db52ca9c2576d243"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/Auliya_Visual_Cue_Analysis.zip",
+      "drive_url": "https://drive.google.com/file/d/1GNylbqGLjCzQbvDHZ8AbI_uk4ZXiHVbC/view?usp=drivesdk",
+      "size_bytes": 2413215,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_cue_report.json",
+      "drive_url": "https://drive.google.com/file/d/1UYXPPk7Ai6dMJT6e5f4NCjQrIZw8cNa3/view?usp=drivesdk",
+      "size_bytes": 1228,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_cue_report.json",
+      "sha256": "132eb713bcdc5d2a4d9a07e7d5e64298b17c4915c434043a3177d668b0ace107",
+      "git_blob_sha": "c3367bccd9a53cd6229e610c67e95208cc3fff2b"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/review_key.csv",
+      "drive_url": "https://drive.google.com/file/d/1pqosqsSQ5W0LJJPwHtNj99AJWuD4_bgk/view?usp=drivesdk",
+      "size_bytes": 5662,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/review_key.csv",
+      "sha256": "b60d7c90dae2023735fe252356ee1fd0d85101e162f3f07e6f56d2701f3d2b69",
+      "git_blob_sha": "c6a80d01ba74ee29217990a1a11946ecd21f78d9"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/cue_redundancy_spearman.csv",
+      "drive_url": "https://drive.google.com/file/d/1HLqbPdCoxYYfcQ6z4yYT-ASrPU3LDAlQ/view?usp=drivesdk",
+      "size_bytes": 54063,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/cue_redundancy_spearman.csv",
+      "sha256": "290258e7e5bcf81c56ce359ed5233352cc9b30891953a9657ee64f94531c5186",
+      "git_blob_sha": "5a76bc7c361279628b5fcacd05d7161a4dc2961c"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/rescue_damage.csv",
+      "drive_url": "https://drive.google.com/file/d/1-x5kiy0zw-v-gaiVnm2qvnUTx1QTzxfP/view?usp=drivesdk",
+      "size_bytes": 231,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/rescue_damage.csv",
+      "sha256": "0fed7887e480f1fdb85ce8ef0f773a6aff07d3989c5eced29e8f06309a28b595",
+      "git_blob_sha": "cebf2635c286935cd02b48c7dd423eca446cf809"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/cue_associations.csv",
+      "drive_url": "https://drive.google.com/file/d/1o_JsgB_Aog27CBUcsTDNouVF9lwfKDSa/view?usp=drivesdk",
+      "size_bytes": 138378,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/cue_associations.csv",
+      "sha256": "5b3d7dab425d914d59553fcb3e5b36a017d573df8cf0f2f50848968caed72d24",
+      "git_blob_sha": "d9d698295d5a7c2c1aad8807d94bd9d0165b068f"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/instance_cues_and_correctness.csv",
+      "drive_url": "https://drive.google.com/file/d/12f4W7Sk1Fe0CV2pHdpxHZysL3iGvfRGS/view?usp=drivesdk",
+      "size_bytes": 363126,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/instance_cues_and_correctness.csv",
+      "sha256": "9e38ce6724dc41f9c19038145e479f96317ce0a72278dc50de597a31c41c00c5",
+      "git_blob_sha": "896c4c00662d9fd40fea8c708a93a538840d43a6"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/join_audit.csv",
+      "drive_url": "https://drive.google.com/file/d/1G9wNwzEyVdfuEKCCafFMBzRnbdNlJx0g/view?usp=drivesdk",
+      "size_bytes": 56023,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/join_audit.csv",
+      "sha256": "8e82112802eb4bafb9b0bcd9cbd6cfaf3f7afae16b916d21905cf3f46bb35295",
+      "git_blob_sha": "0642ce4d11c4e978c965b41a186edac0cd01209f"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_features_native_scale.csv",
+      "drive_url": "https://drive.google.com/file/d/1UJmAqwG5ncoidHY-xDfhISooil1FzDC3/view?usp=drivesdk",
+      "size_bytes": 341909,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_features_native_scale.csv",
+      "sha256": "a2e27eec40ba87db33e1cbdfa010d110f24e96ef1758dd70ba6f5de00ae33743",
+      "git_blob_sha": "5aa59d366a2322972d26af353195df6c5238f115"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_features_model_scale.csv",
+      "drive_url": "https://drive.google.com/file/d/14-L4yeF_KR0K-y4g2KY6dKQ7uufkSJo9/view?usp=drivesdk",
+      "size_bytes": 351967,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-visual-cue-audit-v1/20261215T094514501880Z/visual_features_model_scale.csv",
+      "sha256": "cd0d59b53d0d81db1275942ac5184e8dfc5ca3905842daed3f325f15d5ed0b15",
+      "git_blob_sha": "d1361278c80ecaef4b59c16766d152dee800f76b"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/Auliya_Complementarity_Colab_Six_Analysis.zip",
+      "drive_url": "https://drive.google.com/file/d/1QSh_AoD8sltRxsHdFNHTKD5DtOLQbyS5/view?usp=drivesdk",
+      "size_bytes": 525080,
+      "storage": "drive_only",
+      "reason": "binary result archive"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/audit_report.json",
+      "drive_url": "https://drive.google.com/file/d/1Ci9du-Sn0pGgxFWNCPu2t8DkvdKb_SCa/view?usp=drivesdk",
+      "size_bytes": 26256,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/audit_report.json",
+      "sha256": "85650da66b7b996f531cb0e14a63b11a5af88e3dc986d986a6d56b87a1d99946",
+      "git_blob_sha": "456730aff102121cd71e4dfde8f431fbde18eacc"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/instance_oracle_routes.csv",
+      "drive_url": "https://drive.google.com/file/d/1oioVl0E6haEhNN-UHQt0mlcFDcoRWfNy/view?usp=drivesdk",
+      "size_bytes": 845125,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/per_class_oracles.csv",
+      "drive_url": "https://drive.google.com/file/d/1lwyuCu_MjOqSQp8GZ2sxEoWW7LLkbAFC/view?usp=drivesdk",
+      "size_bytes": 161867,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/per_class_oracles.csv",
+      "sha256": "f47a24b25cc1ae1a8b2b68d7afaa779851a7ca948d65b96a9d463a17374f994a",
+      "git_blob_sha": "f734d24485f70fb0d305e1e55d8d4726aab2ac72"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/subset_oracles.csv",
+      "drive_url": "https://drive.google.com/file/d/1nFUk4E2f1ev5Ums4s19zAUylmgDq_oKN/view?usp=drivesdk",
+      "size_bytes": 100146,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/subset_oracles.csv",
+      "sha256": "5b83dbb854a120546e95eb38803ce81860f189896e4507da20150ea0f74ed862",
+      "git_blob_sha": "1e97ae8b666be41a334b16a8f872faf424f2dd98"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/pairwise_rescue_damage.csv",
+      "drive_url": "https://drive.google.com/file/d/147eQCmUGehu23SOjAOC82R3A41t1vPz3/view?usp=drivesdk",
+      "size_bytes": 20788,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/pairwise_rescue_damage.csv",
+      "sha256": "3c719ccd80e9f444049cadef18013f25ef24b381e9cb94ead01d81c3c2852d84",
+      "git_blob_sha": "edee819e3bf96b29f6d15943e68dbdfd932dd451"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/arm_summary.csv",
+      "drive_url": "https://drive.google.com/file/d/1dr1mGjBzElCcdbP8uCeGr8KK_ku7cmOW/view?usp=drivesdk",
+      "size_bytes": 6229,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/arm_summary.csv",
+      "sha256": "c623e34498b37f03c7fa64c07e59e2b815d347c80bc9a5498ef8e4aa3a83bf0d",
+      "git_blob_sha": "e99a526fa456ae0a332b886241bbe6b50adf4e9a"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/instance_predictions_partial.csv",
+      "drive_url": "https://drive.google.com/file/d/1yV-eFcIhW0t8Eax9rg967YlxE9fXI4aE/view?usp=drivesdk",
+      "size_bytes": 6230784,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/endpoints_partial.json",
+      "drive_url": "https://drive.google.com/file/d/1WDzjMhhnVKq7t3CqKgL7jbmdjt_J4h1X/view?usp=drivesdk",
+      "size_bytes": 24149,
+      "storage": "drive_only",
+      "reason": "intermediate partial output"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/unmatched_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/1UViERkfLdy-H3T2Tnus5JfmTw47ZT3s1/view?usp=drivesdk",
+      "size_bytes": 1003038,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/instance_predictions.csv",
+      "drive_url": "https://drive.google.com/file/d/154agLovMZf3VjxhDUX7HnQXocI3O5wi1/view?usp=drivesdk",
+      "size_bytes": 6230784,
+      "storage": "drive_only",
+      "reason": "large raw table"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z/config.json",
+      "drive_url": "https://drive.google.com/file/d/1XT5XoBNYoYIBuzJSFxxnu0EQLn0aRAkA/view?usp=drivesdk",
+      "size_bytes": 3322,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-complementarity-colab-six-v1/20261215T085902556302Z/config.json",
+      "sha256": "fb3291ece4d66e867bdf9424308b37060f15111ef39354df0f7ee4b4913b2bec",
+      "git_blob_sha": "b0c392b791d542a66658e2db525d5f4a0239fc4c"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/factorial_validation.json",
+      "drive_url": "https://drive.google.com/file/d/17j6VGNd-stFayQmnqCfWJ_xojDnRlaH4/view?usp=drivesdk",
+      "size_bytes": 21111,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgb-mask2-factorial-v1/factorial_validation.json",
+      "sha256": "c85ae8945c07bc3bc71ccbe19b316ee23ccf1981968f535f4216448f6d1d644e",
+      "git_blob_sha": "0ba195a2ff94d191ee3765f567e07c24205c1e36"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1oLF85K6cXgdVzXQJmBlTugce6IM0ptcf/view?usp=drivesdk",
+      "size_bytes": 2755,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/validation_result.json",
+      "sha256": "2b50cad0357dfdde68f40fb10c1ae396b4b733053d9b2633823d120c090f412e",
+      "git_blob_sha": "dde76ed8c0916f3b9339f2bc5b8040784ccb9193"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/progress.json",
+      "drive_url": "https://drive.google.com/file/d/19sQZ5m-SLTDI-vc7wqQYAP6hqOd2X58A/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/progress.json",
+      "sha256": "5219003476341d53080778e87729a6a0adc9653d64b6bd9757d911167e30b2d0",
+      "git_blob_sha": "a883f1a584c2d6356f64f25f5272033818df8045"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1N0xsjHOCxc39HrQ-okEIqxYyzVzOXPKb/view?usp=drivesdk",
+      "size_bytes": 14947,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/results.csv",
+      "sha256": "3c64468e087ebfdf7374d8f8f95453c72ed5cd5b90d079335cd5d0f9191fdb2d",
+      "git_blob_sha": "bcdb4433bb016d0e2219d6ac48b779570c3203c0"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1iGpsnpM7CoasWoAJ7hQOTKXhAJ40EHIk/view?usp=drivesdk",
+      "size_bytes": 1209,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/run_contract.json",
+      "sha256": "15c47d384e2960e106b6136039ba8ae384c46fddff3e91e8b514e00aadcb57bf",
+      "git_blob_sha": "4bda30d2891dd5e6005d5b07b0f15341ff67d458"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/training_and_compare.log",
+      "drive_url": "https://drive.google.com/file/d/1FspnNxWWtdMZRIwSAUulMzIFino5jCrc/view?usp=drivesdk",
+      "size_bytes": 763018,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/paired_classification.json",
+      "drive_url": "https://drive.google.com/file/d/1iWe9dcLUx1toG1WD2maemAu6ZEis6mcB/view?usp=drivesdk",
+      "size_bytes": 68888,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgbmargin1-v1/paired_classification.json",
+      "sha256": "90fd8a64f13787974bae18e5872e577f30541ed7d17c33298ce9634c2b3b156b",
+      "git_blob_sha": "367293e648e063095080ccbd9ea53ad689c55db5"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/training.log",
+      "drive_url": "https://drive.google.com/file/d/1ISovk1NSapbJFmw1HvtcHK8BR0IwSRVB/view?usp=drivesdk",
+      "size_bytes": 643151,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1YY-_nkQGaUZMk_SLL2-MHV8LJy6jaHPR/view?usp=drivesdk",
+      "size_bytes": 2695,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/validation_result.json",
+      "sha256": "1d41ccd7ce4c679a7bc98712aeb92f49a2e7e8092289ded9c6bac8bc936b9b4b",
+      "git_blob_sha": "2282c81204d9eb04d98163a1ed3c128529f5abb6"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/progress.json",
+      "drive_url": "https://drive.google.com/file/d/17bWxmYRW8KFlfBlHd1xsjYdkCaEtFwgv/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/progress.json",
+      "sha256": "abdfbea72b7080a295a1297b9a231dcd362572126d6dd1cd89bc4382dc0816e6",
+      "git_blob_sha": "103ab141e919d167560edbd1b09a469205754ac1"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1_JAUkTCeh0aTosfTf_WDBM5YfVTJRKR5/view?usp=drivesdk",
+      "size_bytes": 13657,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/results.csv",
+      "sha256": "ae413963c4e39fd90a4013fc901dd67a25a4a70ac13f15d268354a6242c0643d",
+      "git_blob_sha": "170d4c361e06dadaa4bb479adb7a8622398f6feb"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1Fu-eAA661cjuQTgFIhH-twOVAWlWwJgs/view?usp=drivesdk",
+      "size_bytes": 1135,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/run_contract.json",
+      "sha256": "f1670ab2b816b2d2a1dfef85d85f34031f9d76710186e3541516635f7310e63b",
+      "git_blob_sha": "060ecce5145152295bdf8d1a11fadb06eb7e6b2f"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/paired_validation.json",
+      "drive_url": "https://drive.google.com/file/d/1Xx9NtBZwR5__8lfPtsvFZrqSPEAkTkc3/view?usp=drivesdk",
+      "size_bytes": 9103,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-haar-mask2-v1/paired_validation.json",
+      "sha256": "529d9cf8e7ba10152e982c7246de8b65a56a599454930753a94971ff0872abea",
+      "git_blob_sha": "36457d1c353fe4c5d11d493e0cc5639c314d3cf3"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/12FGUMK_D_4nWr4cBmC1YMvM1S5x40pXE/view?usp=drivesdk",
+      "size_bytes": 2456,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/validation_result.json",
+      "sha256": "4e4e8e6f19d54a960c78ae11b31434d053b1f860a47b7f8b4bfb4631f591251d",
+      "git_blob_sha": "99b045a4ec140f30571b2b9916fb142512d6b37e"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1NXlnJzKXXmcb2l1Bm78VRCi2OYstBCrE/view?usp=drivesdk",
+      "size_bytes": 14946,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/results.csv",
+      "sha256": "48271203ff0830312190b603dd641ecad77b79cc174ab5509e15498b2eb94ae8",
+      "git_blob_sha": "5ac7ae0d91dc04e6a9eb51cc96dadba72bd3a3fb"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1XQ6feLcboaYlrwTTUJnQnNig7vCDCyYf/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/progress.json",
+      "sha256": "0c4c2c849b394ea52f4c291291fbb695e8e858e22982437328129c0617d4b433",
+      "git_blob_sha": "7ee18ec1c173e8cece2563531c26297dfe3bb145"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1dFTeyN-37FP5CB9ellmdPA14TqvniP2r/view?usp=drivesdk",
+      "size_bytes": 917,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/run_contract.json",
+      "sha256": "0e2e0e82c1e7cdf11ab9073c117a7fc8fb2ed44331b301180be1dd981978269f",
+      "git_blob_sha": "62d9a787006a1b7a4cfb0c911f0b7968b07d06a7"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/training.log",
+      "drive_url": "https://drive.google.com/file/d/1f-_J-hmHQd4htpoZbTLp8RuNeWq-XPtD/view?usp=drivesdk",
+      "size_bytes": 704221,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1CNRSSM2_dlQQpIKW_amPc9LY9HjLnuj8/view?usp=drivesdk",
+      "size_bytes": 2302,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/HAAR/validation_result.json",
+      "sha256": "20a00b1cde5c9762a198a3ba9337506bb12e14e599051249b7d506600bfdccf0",
+      "git_blob_sha": "557b0221f1e88802977b39ff15e9efcc26e0c85f"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1GCHhpR_mjGLUSxW-eOnJgGNGN5UdN3Lu/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/HAAR/progress.json",
+      "sha256": "f840e9975903d86ad094f19b4482ecd9138a83876280d131b83a700b3add4469",
+      "git_blob_sha": "d07e424b13fce01295bacbe2790af1967e19f4ea"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1dOroR5gSk3dkjCHsR4QxGA5mE0mf77ER/view?usp=drivesdk",
+      "size_bytes": 14912,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/HAAR/results.csv",
+      "sha256": "5fdfc855800188661655b38387876c14630d68d98dcfb274010a50092be9fdb2",
+      "git_blob_sha": "0900a4e3e0f346c7b7d7b5e02f8ffb31778eda3f"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1vgqa6fEjW5ThRRNuDzO2JOd1UiF4WXmT/view?usp=drivesdk",
+      "size_bytes": 783,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/HAAR/run_contract.json",
+      "sha256": "c4c8f2f0e46c7ea2e6a437309d7e9f48f308d44bc885570f4d79076955365b73",
+      "git_blob_sha": "8dd4dc3f5c2f087aa9ce286e20fed13ccf4dbd63"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/training.log",
+      "drive_url": "https://drive.google.com/file/d/14sU4_Bx-7loWqHnZ0BMlhMmd1Sh1nJYQ/view?usp=drivesdk",
+      "size_bytes": 698697,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1FQd4kq9QTxGNNu_8T8WvbLVF3gWyGPQB/view?usp=drivesdk",
+      "size_bytes": 2329,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/AF2/validation_result.json",
+      "sha256": "9390c6dc131fce9578926579a791bb8381766bd6905a9c3ba021c8e6eb1e9391",
+      "git_blob_sha": "fd7cfb1e7b6d48c7613f377a32c0dfc3580c5b40"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1l8NSiTXKlC1f070--h66hASZ00LS_fXA/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/AF2/progress.json",
+      "sha256": "f1f636bb785d4d75c70bce9421ea8d79dcd2cd4360a28bf60b990b4ca331abd7",
+      "git_blob_sha": "e707c8f77b1bd62c0b905ded9722769ef6f4c0ae"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/results.csv",
+      "drive_url": "https://drive.google.com/file/d/13ffjllCgZwYBroQDY-kcdlDqgVMO9aey/view?usp=drivesdk",
+      "size_bytes": 14905,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/AF2/results.csv",
+      "sha256": "1e5cec15021455f62a67c2340314d14ad67890538a1544e6fc266e9b6d057844",
+      "git_blob_sha": "c7b08087c16917f1cfc2fe2e58d53c3faf9d37c1"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1HAO4L3Rjm8pzbp6TY1W_gyFp6V00HHLS/view?usp=drivesdk",
+      "size_bytes": 782,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/AF2/run_contract.json",
+      "sha256": "7f6b97780ca4455fc749153bb23efba742f0446fa2e29afb8ea5540f82dea00a",
+      "git_blob_sha": "0cb4d149d3b604292f37611213ce5c91fec1dfa5"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/training.log",
+      "drive_url": "https://drive.google.com/file/d/1M9ZqD8O27UA-_CW4P_WfOwW7JH9kaNAv/view?usp=drivesdk",
+      "size_bytes": 702539,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1GFmnlrLuykthaEtl6J-kNXhMphJzxpy6/view?usp=drivesdk",
+      "size_bytes": 241,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/RGB/progress.json",
+      "sha256": "1dfc1486a118413d2db288b345c5d7221335e2e507d3911a7ba1b52199b07901",
+      "git_blob_sha": "8c953e13e6423cd2299a64ac78c8a75bcdac21e2"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1pi4WIYxwd0yKqL_t43UEJNLQyoOnxF0B/view?usp=drivesdk",
+      "size_bytes": 2314,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/RGB/validation_result.json",
+      "sha256": "84978814d1ffc14932a4bdf043dfb3ba77358b716427c9034bc4d73589170f7d",
+      "git_blob_sha": "7b2d95261035d35fcf4c0c0c838ddc5b1ba78bb5"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/results.csv",
+      "drive_url": "https://drive.google.com/file/d/107nbPWV90VSJbbvYqYqatyFkFf4DqGoG/view?usp=drivesdk",
+      "size_bytes": 14923,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/RGB/results.csv",
+      "sha256": "b8e18e3e457336a1a6747a5c9f0db3e6dd5da8bc53b90eee50b9345ab8846e9d",
+      "git_blob_sha": "62b15dad2db07f965b64734c421830e311768b15"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1c2-VxiLDjDRjoRck1FhTdWhO2cdRGv1g/view?usp=drivesdk",
+      "size_bytes": 782,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-official-fold-a-frequency-v1/RGB/run_contract.json",
+      "sha256": "ed1258ac3f3872b0cc0c69dea930321c63b8344b9ec0be06028698e903df83d1",
+      "git_blob_sha": "7962710128242090725011c24ce4936acd09bef6"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/training.log",
+      "drive_url": "https://drive.google.com/file/d/1ObNj49AkN2Pl6QOGOVbZ9kkPg1wYuM2w/view?usp=drivesdk",
+      "size_bytes": 697373,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/training.log",
+      "drive_url": "https://drive.google.com/file/d/1R8MsiTAVkUs3--gbcq6t8jjmveudyhaR/view?usp=drivesdk",
+      "size_bytes": 720101,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1pcNvDU-q_5kTHv0tninyx3wIwfeWI3eY/view?usp=drivesdk",
+      "size_bytes": 2351,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/RGB/validation_result.json",
+      "sha256": "7fc49c99f03ad38bb7633138e1f040d90155885d08ea997ac03af71f27f70df3",
+      "git_blob_sha": "b0c2a40806da8c9a890342d213b2226debe99a81"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1GaoH6QD-2DZgJ8GrQdtrE0FQGozuZ5GW/view?usp=drivesdk",
+      "size_bytes": 9207,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/RGB/results.csv",
+      "sha256": "136edbc1c2ea85a196ae0fcf5138597c42d6309e293cc508c9b6a37261eabd69",
+      "git_blob_sha": "58a97249582966d96203aab2f5d7c50203fc9ac9"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1qxOscNj7xEXrcUwte0LB76HTjDZz0o7F/view?usp=drivesdk",
+      "size_bytes": 34,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/RGB/progress.json",
+      "sha256": "5ba44d375580cf6d4631b1456b441bc6cb2fd5bd222afecf7cd40ee38c735d34",
+      "git_blob_sha": "323ce52876d1f37bac36a0b103913c3b99eb34be"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/13dWxTvsu50iFQWiUXOrt6dm3A9S8e0Ri/view?usp=drivesdk",
+      "size_bytes": 456,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/RGB/run_contract.json",
+      "sha256": "89dce977d3f45d479dc63038d0903f36ace5774db127a40ec202d8979762ab86",
+      "git_blob_sha": "1189e09c101e47ecc985c4535cc1d7f827631d5c"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/training.log",
+      "drive_url": "https://drive.google.com/file/d/1YW7nOhzckgZ3YjYGyJD9VtM5mIPVJIzR/view?usp=drivesdk",
+      "size_bytes": 721001,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/18x82dF4m-jjlNmBAbUbG6fONhz6eXltW/view?usp=drivesdk",
+      "size_bytes": 2412,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/HAAR/validation_result.json",
+      "sha256": "e4a36585cde1c364dd43039aaf717b42d0439d225bf963db73afd351a4998804",
+      "git_blob_sha": "0fb7aea54fb781bc8c210cffa22e0a4c8bef6948"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/progress.json",
+      "drive_url": "https://drive.google.com/file/d/136yJnTxp7gtoCo4vTuzmMSGKHvus6f6D/view?usp=drivesdk",
+      "size_bytes": 34,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/HAAR/progress.json",
+      "sha256": "5ba44d375580cf6d4631b1456b441bc6cb2fd5bd222afecf7cd40ee38c735d34",
+      "git_blob_sha": "323ce52876d1f37bac36a0b103913c3b99eb34be"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1jyQDM6phJv8PCOOpQpIG4Aw3MT-tEKl2/view?usp=drivesdk",
+      "size_bytes": 9193,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/HAAR/results.csv",
+      "sha256": "14515757411192fccf540565c2224be225cad5afef844db46ee181280edf63ac",
+      "git_blob_sha": "23419999f9063e0121a595f37ba24d6851159174"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1ZlqM6mdOSall6pUZORyqEfSiGuHYs4-0/view?usp=drivesdk",
+      "size_bytes": 457,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/HAAR/run_contract.json",
+      "sha256": "eb99cff9e8b66ba1520eca7bcfc69c860c841b3a415ab0d0f0b0f6be4d5f1ee5",
+      "git_blob_sha": "ca967bb9cf9e43f32643861bfa613cf3e28a3988"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/training.log",
+      "drive_url": "https://drive.google.com/file/d/1ZyPNK1_zst9sTqVXh2WUjpqSjwEAIU9B/view?usp=drivesdk",
+      "size_bytes": 721386,
+      "storage": "drive_only",
+      "reason": "training log"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/validation_result.json",
+      "drive_url": "https://drive.google.com/file/d/1-JgrVx-y-Mv0D4KqezD1_sLxUuaPZ0MH/view?usp=drivesdk",
+      "size_bytes": 2405,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/AF2/validation_result.json",
+      "sha256": "f55a74005143532bdbbe06d7d757708a94e1aa73ff17743f7e0f7fa1645050e5",
+      "git_blob_sha": "32ab32778a8cddba43ca36b63187ca4236d39749"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/progress.json",
+      "drive_url": "https://drive.google.com/file/d/1ydQ5Oe6sQXAJ96NQwCNBVLPKDN9-j8qP/view?usp=drivesdk",
+      "size_bytes": 34,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/AF2/progress.json",
+      "sha256": "5ba44d375580cf6d4631b1456b441bc6cb2fd5bd222afecf7cd40ee38c735d34",
+      "git_blob_sha": "323ce52876d1f37bac36a0b103913c3b99eb34be"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/results.csv",
+      "drive_url": "https://drive.google.com/file/d/1J_ByaV_lR_xr9rxWSkopEMh_fFB9bFyJ/view?usp=drivesdk",
+      "size_bytes": 9220,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/AF2/results.csv",
+      "sha256": "02e35076cba650c4bb1eaf57df2bd5731311217615cc380f05a4df7754593ce2",
+      "git_blob_sha": "1d33ff32b0efba1f17a7f914b9b2d06a2e58f69a"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/run_contract.json",
+      "drive_url": "https://drive.google.com/file/d/1UupCF0wPD2OHW4ZZzDU2g1U_E2JG8Lnx/view?usp=drivesdk",
+      "size_bytes": 456,
+      "storage": "git_and_drive",
+      "repo_path": "docs/evidence/auliya-experiments-2026-12-16/auliya-robusta-sni-frequency-v1/AF2/run_contract.json",
+      "sha256": "96311b19acddc7e965bb6ce457da3022898a9a060810ece0d9e92d352a61c6cd",
+      "git_blob_sha": "ce49f247e03d0119174baf7e8abc2e7fd4e81ddf"
+    }
+  ],
+  "directories": [
+    {
+      "source_path": "auliya-train-inference-crossed-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1_KmnNe7wgMUL2TNxdKMMMqO3rpTlRO11",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z",
+      "drive_url": "https://drive.google.com/drive/folders/1sQC4aNuz-MO8bA8uVKJUlsqu8kyaTvDN",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO",
+      "drive_url": "https://drive.google.com/drive/folders/1qsaSH-WM8ZBpiohLI79bpmQoqLIyZtIm",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO",
+      "drive_url": "https://drive.google.com/drive/folders/13zgxxaYRkzhub5g5oQHBRBZH9OpT17bB",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/ISO/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1AcS006tN3-vsYU80qofgtgdO8BAsQslv",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE",
+      "drive_url": "https://drive.google.com/drive/folders/1fT4WR150_tP5V00oe_Q7sr-Q_VB8YAaH",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T3_HAAR_ISO/NONE/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1jOHsc8qmL2EVhP9a1q9BrdnIMJbwB8Kb",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR",
+      "drive_url": "https://drive.google.com/drive/folders/1z1HNZGKfP8pGlcXgkJrybmdK3sQH4SxF",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO",
+      "drive_url": "https://drive.google.com/drive/folders/161TOm-fTvdAxCqQaXxPoPRNecSd_b_lr",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/ISO/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/13vbn4MuTEpm_Da6Tq3wrD8S8N0SJEuzs",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE",
+      "drive_url": "https://drive.google.com/drive/folders/1uyzdIiTvcMJkgq1x7F4e5sbyJyyrg2t5",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-train-inference-crossed-v1/20261216T053631089852Z/T1_HAAR/NONE/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1UL_uau6Zs4vuDJ3vUzwujOziukSt-lo_",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1qZqf50MGlTiQzbphCWvYEYx2OjemukcN",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0",
+      "drive_url": "https://drive.google.com/drive/folders/1HeIx8HAbt4XvFZF3uOCQhcDk1d2RecRR",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR",
+      "drive_url": "https://drive.google.com/drive/folders/1VEwTU3DJ-21y06fJOcG3z7WWp-oq18GE",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation",
+      "drive_url": "https://drive.google.com/drive/folders/1m79aNjy37V3-iIniUVNN7Ydy8FzTh9nb",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/136Dh9gyJwUKTesvWlmblcM9NKZscw8xM",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/evaluation/grid4",
+      "drive_url": "https://drive.google.com/drive/folders/12Gipw4Ry05h_KrTV6iAUYU28P4UDUxKL",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T1_HAAR/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1bLm5VZKM0ODdXJde1fbRq0fm-gaq6V2u",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO",
+      "drive_url": "https://drive.google.com/drive/folders/1syqZ67Kr8Qmaa4S2jDcSB8iqHPSaT976",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation",
+      "drive_url": "https://drive.google.com/drive/folders/1hJF0iSk-lesJepTBs19UY0W4Hl6JlioX",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1ECZuu3yBXhjkFnhH1RuWEoQcfg7PWI3I",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/evaluation/grid4",
+      "drive_url": "https://drive.google.com/drive/folders/16YiHGks4DN2DANH2QhStVAU7hs19LCLY",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/seed_0/T3_HAAR_ISO/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1vljIURNZ1dzGt0USaijJIMggGNuluCu8",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge",
+      "drive_url": "https://drive.google.com/drive/folders/1f5SxM6ecYA26m1NhfFAHf5WsC-aRVEGy",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0",
+      "drive_url": "https://drive.google.com/drive/folders/1GA6HG_i3g8RNyxoAXNsQn1oePhbK621G",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO",
+      "drive_url": "https://drive.google.com/drive/folders/1FabxsgxsTXBOv6Qs8PkvUtC_GKyZIcsF",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/grid2-2",
+      "drive_url": "https://drive.google.com/drive/folders/1z44sKu_3Mgxrvmfu0_rghvBZOeLcmJe5",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/MATCHED_ISO/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1DBsSv9-IIMmsW3UemiOV1xBUI95EquSh",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG",
+      "drive_url": "https://drive.google.com/drive/folders/1ITbJVlemxx4Ci73LZl0aMiv1EpZbE-a4",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/grid2-2",
+      "drive_url": "https://drive.google.com/drive/folders/1bs17b9ipNl67YZIkOf1YL18AJWboaLZT",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ANG/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/1shwIwP40u4c5EGUfem1gUhomrvhjDnqr",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO",
+      "drive_url": "https://drive.google.com/drive/folders/1VE4qbAkpEtPN2R2EeG_lzadk94Kp3XbN",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/grid2-2",
+      "drive_url": "https://drive.google.com/drive/folders/1x_iIok78xrb8h5OMySH2kdYePKDgwnmT",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-attenuation-training-v1/bridge/seed_0/ISO/grid2",
+      "drive_url": "https://drive.google.com/drive/folders/127pLVUYKVXxJlJf2yWN_Sgk_SZl9WTdd",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1jAssddRVOJcEwciyJbSYlZkdCQoAdb04",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-frequency-angular-response-surface-v1/20261215T142522426878Z",
+      "drive_url": "https://drive.google.com/drive/folders/1INVrXqOIqq6ZyZBocofM7_T2tNCGts8X",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2",
+      "drive_url": "https://drive.google.com/drive/folders/1fIjGW5mvsxYNvMJ5nSL38RXirxrPlmEP",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T134641216796Z",
+      "drive_url": "https://drive.google.com/drive/folders/1bp7B1JcLPqctVM9uzHrqoDXNqY-V8pe7",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125851738380Z",
+      "drive_url": "https://drive.google.com/drive/folders/1xTfrJLbp-7uA0d9ZV_ov4zzyixboMa2t",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T125731963737Z",
+      "drive_url": "https://drive.google.com/drive/folders/1OUKKcrDnHEKwgWKWHeOP9yc2YvUmT7eL",
+      "status": "empty"
+    },
+    {
+      "source_path": "auliya-directional-selectivity-v2/20261215T122633179605Z",
+      "drive_url": "https://drive.google.com/drive/folders/1-P-sa_XvdeJaF02WPq0nnGgs0CnvjpE1",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1aQz8bKgT1hQDXAGqQDe1eMl4TldsVmg_",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-controlled-cue-intervention-v1/20261215T110557741169Z",
+      "drive_url": "https://drive.google.com/drive/folders/1Nl0_kNlF7yN7QIW9WCajYZjTF9Y4GsBo",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1",
+      "drive_url": "https://drive.google.com/drive/folders/17DMf79IaTMS6Ev1kXo5Zpijivt3RE6Dx",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z",
+      "drive_url": "https://drive.google.com/drive/folders/1vslFVAy640R3fO6LZ0BdlgW15H74Nx4I",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-visual-cue-audit-v1/20261215T094514501880Z/review_crops",
+      "drive_url": "https://drive.google.com/drive/folders/1txOYJbSDZtj3UgHb9x2SKF3uvyoE1xZa",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1G4Go7s1u0kCMlZwZhicjRWt4EtEeK_4k",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-complementarity-colab-six-v1/20261215T085902556302Z",
+      "drive_url": "https://drive.google.com/drive/folders/117hXR66UsYI7rnBInUuLVt7nDtsDYDGk",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1t8-l2bLAsd7v1LmfeyoJrEpA0IhxdPYM",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2",
+      "drive_url": "https://drive.google.com/drive/folders/1hCDEqeCk0zS6nvM2ioUt8h1nTI4OUcnW",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgb-mask2-factorial-v1/RGB_MASK2/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1bpcLcm5VkGa09L_Dn6cYRn9YYn3AdC9w",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1quO6FptjwkyDSYIAoehGiXxd-vJpKSKa",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1",
+      "drive_url": "https://drive.google.com/drive/folders/1h6B9hMBIEiFQmadmDd_5tqtKZ8dmMMgs",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-rgbmargin1-v1/RGBMARGIN1/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1nXfTvKn5UrWsRKVGgRUG-zhllB2wg-Qi",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1",
+      "drive_url": "https://drive.google.com/drive/folders/13GUD3jxcJhieDRgdYpNeqDOJyWXLV7mX",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2",
+      "drive_url": "https://drive.google.com/drive/folders/1f0hjMwh5UfK4kcI7lExu06hJs2jsm1lk",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-haar-mask2-v1/HAAR_MASK2/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1f4n_I24ipcHcPvT4eqWhHrjaJp5FE_QG",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1",
+      "drive_url": "https://drive.google.com/drive/folders/1JtNwdYFtbviigXCpb7_bEFdevuiVhWBW",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR",
+      "drive_url": "https://drive.google.com/drive/folders/1deAibjodw-usyVkthzMYVD70qaxxwXpN",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/HAAR/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1LXsJI8Ixx8uXETbjog8-rmQsNMXC1PiI",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2",
+      "drive_url": "https://drive.google.com/drive/folders/1Ca-lWLcpc3bcg6Srn3FSFUAIUQfpALaX",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/AF2/weights",
+      "drive_url": "https://drive.google.com/drive/folders/18tprWnBmAftkYzgVzDOm7NwWHa8Jag7W",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB",
+      "drive_url": "https://drive.google.com/drive/folders/1QEIuaTay9Hon6jDNmBz-SYsvO7VMLm58",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-official-fold-a-frequency-v1/RGB/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1Ijv5w0uhm7Wu9EF5ZXcuDDa8QGbAGzD4",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1",
+      "drive_url": "https://drive.google.com/drive/folders/16iNBK9ne-ECSmvzG9Y0E115sjEDhbj0L",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB",
+      "drive_url": "https://drive.google.com/drive/folders/10gXs2uGvD6UPZ_etU-4NZLTs3OQnB2P9",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/RGB/weights",
+      "drive_url": "https://drive.google.com/drive/folders/12CEFJlTvbZggnMa-7MeEMbolfnc-2EGa",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR",
+      "drive_url": "https://drive.google.com/drive/folders/1xajbv5ln-4ieQKiSdnUUX6_HS-2NCPlD",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/HAAR/weights",
+      "drive_url": "https://drive.google.com/drive/folders/10aeQt4eWcKC-SKASMVDymNXu-hT91FFC",
+      "status": "external"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2",
+      "drive_url": "https://drive.google.com/drive/folders/1LKyplb0SH_p-Rt9MGzDrXNcYYaS1bctk",
+      "status": "listed"
+    },
+    {
+      "source_path": "auliya-robusta-sni-frequency-v1/AF2/weights",
+      "drive_url": "https://drive.google.com/drive/folders/1ZIq0owSEJLr7VRSEN0pLQg_5g2n4Dnkm",
+      "status": "external"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+seed,contrast,correct_local,correct_all,mask_mAP,bottom3,worst,box_mAP,unmatched
+0,ISO in HAAR,-2.0,1.0,-0.020563983923860385,-0.015536688650715003,-0.011113179845516519,-0.0005477685400070431,-9.0

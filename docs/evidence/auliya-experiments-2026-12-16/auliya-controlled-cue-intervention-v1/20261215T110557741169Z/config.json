@@ -1,0 +1,73 @@
+{
+  "arms": [
+    "RGB",
+    "HAAR"
+  ],
+  "grids": [
+    2
+  ],
+  "weights": {
+    "HAAR": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/HAAR/weights/best.pt",
+    "RGB": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-official-fold-a-frequency-v1/RGB/weights/best.pt"
+  },
+  "sha": {
+    "RGB": "dbee92959b1d6ddb0011108382ead91aba59448dfe6f1722a9ce8d4931874953",
+    "HAAR": "001eb28676f992384ea9bcee84a32c8b8b55bb7b010fd74bc47f13a0a77cd5d6"
+  },
+  "historical": {
+    "4": {
+      "RGB": {
+        "mask_map50_95_18": 0.8267072162218991,
+        "box_map50_95_21": 0.9426882429515318,
+        "mask_ap95_18": 0.17730543926649953
+      },
+      "HAAR": {
+        "mask_map50_95_18": 0.8291086615828854,
+        "box_map50_95_21": 0.9398978186177486,
+        "mask_ap95_18": 0.15693514832685374
+      },
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.8303776597309803,
+        "box_map50_95_21": 0.9363705707870114,
+        "mask_ap95_18": 0.17386154849387153
+      },
+      "RGB_MASK2": {
+        "mask_map50_95_18": 0.8006574534462532,
+        "box_map50_95_21": 0.9244228464478541,
+        "mask_ap95_18": 0.11918628014744528
+      },
+      "AF2": {
+        "mask_map50_95_18": 0.8212094627609414
+      },
+      "RGBMARGIN1": {
+        "mask_map50_95_18": 0.810619818814713,
+        "box_map50_95_21": 0.9202540662817742,
+        "mask_ap95_18": 0.17824437376238186
+      }
+    },
+    "2": {
+      "RGB": {
+        "mask_map50_95_18": 0.8558818539489246,
+        "box_map50_95_21": 0.9392199542820482,
+        "mask_ap95_18": 0.18304215940966231
+      },
+      "HAAR": {
+        "mask_map50_95_18": 0.8616602110323835,
+        "box_map50_95_21": 0.9389575456656921,
+        "mask_ap95_18": 0.1782859713317236
+      },
+      "HAAR_MASK2": {
+        "mask_map50_95_18": 0.9051345257660647,
+        "box_map50_95_21": 0.937080130517737,
+        "mask_ap95_18": 0.5350060419048339
+      },
+      "RGB_MASK2": {
+        "mask_map50_95_18": 0.8747013392961337,
+        "box_map50_95_21": 0.9243422111096695,
+        "mask_ap95_18": 0.43860929285085726
+      }
+    }
+  },
+  "data": "/content/auliya-controlled-cue-intervention/20261215T110557741169Z/fold_a",
+  "output": "/content/drive/MyDrive/Coffee_Bean_Detection/experiments/auliya-controlled-cue-intervention-v1/20261215T110557741169Z"
+}
