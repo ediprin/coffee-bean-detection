@@ -88,7 +88,7 @@ def details(gt_iou, gt_mask_iou, matched_row, family, true, boxes, scores, stage
                 alternatives=summary)
 
 
-def validator_for(old, selected, head, records):
+def validator_for(old, selected, head, records, inspect=None):
     class Capture(SegmentationValidator):
         def get_dataloader(self, path, batch_size):
             return SparseLoader(super().get_dataloader(path, batch_size), set(selected), full_batches=True)
@@ -130,6 +130,10 @@ def validator_for(old, selected, head, records):
                         np.array_equal(labels, cached['target']) and np.array_equal(ip, cached['box_iou']) and
                         np.array_equal(boxes, self.raw_boxes[i, ids[keep]].numpy()) and
                         np.array_equal(classes, self.classes[i, keep]), f'Frozen candidate drift in {name}')
+                if inspect is not None:
+                    records[name] = inspect(name, cached, selected[name], self.raw_boxes[i].numpy(),
+                                            self.raw_scores[i], ids, self.classes[i], keep)
+                    continue
                 # Reconstruct the exact geometry-only primary matching used by the local screen.
                 primaries = list({tuple(b): j for j, b in reversed(list(enumerate(boxes)))}.values())
                 primaries.sort()
