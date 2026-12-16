@@ -159,7 +159,7 @@ def fuse_stage1_and_stage2_scores(
     """Combine Stage-1 21-class sigmoid probabilities with Stage-2 21-class softmax probabilities."""
     if s1_probs.shape != s2_probs.shape:
         raise ValueError(f"Shape mismatch between Stage-1 {s1_probs.shape} and Stage-2 {s2_probs.shape}")
-    s1_top_conf, _ = s1_probs.max(dim=1)
+    s1_top_conf, s1_cls = s1_probs.max(dim=1)
     s2_top_conf, s2_cls = s2_probs.max(dim=1)
     if mode == "label_only":
         return s1_top_conf, s2_cls
@@ -176,6 +176,30 @@ def fuse_stage1_and_stage2_scores(
     if mode == "fused21_lin_45":
         fused = 0.55 * s1_probs + 0.45 * s2_probs
         return fused.max(dim=1)
+    if mode.startswith("lin_"):
+        w2 = float(int(mode.split("_")[1])) / 100.0
+        fused = (1.0 - w2) * s1_probs + w2 * s2_probs
+        return fused.max(dim=1)
+    if mode.startswith("poe_"):
+        w2 = float(int(mode.split("_")[1])) / 100.0
+        fused = s1_probs.clamp_min(1e-6).pow(1.0 - w2) * s2_probs.clamp_min(1e-6).pow(w2)
+        return fused.max(dim=1)
+    if mode.startswith("logit_"):
+        w2 = float(int(mode.split("_")[1])) / 100.0
+        l1 = torch.logit(s1_probs.clamp(1e-5, 1.0 - 1e-5))
+        l2 = torch.log(s2_probs.clamp_min(1e-6))
+        fused = torch.sigmoid((1.0 - w2) * l1 + w2 * l2)
+        return fused.max(dim=1)
+    if mode.startswith("gated_"):
+        # Format: gated_<s1_thresh_pct>_lin_<w2_pct>
+        parts = mode.split("_")
+        thresh = float(int(parts[1])) / 100.0
+        w2 = float(int(parts[3])) / 100.0
+        fused_conf, fused_cls = (((1.0 - w2) * s1_probs) + (w2 * s2_probs)).max(dim=1)
+        keep_s1 = s1_top_conf >= thresh
+        out_conf = torch.where(keep_s1, s1_top_conf, fused_conf)
+        out_cls = torch.where(keep_s1, s1_cls, fused_cls)
+        return out_conf, out_cls
     raise ValueError(f"Unknown Stage-1/Stage-2 fusion mode: {mode}")
 
 

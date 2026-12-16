@@ -83,7 +83,7 @@ def test_fuse_stage1_and_stage2_scores_vetoes_spurious_override_and_resolves_tie
     s2[1, 13], s2[1, 14] = 0.92, 0.05
     s2 = s2 / s2.sum(dim=1, keepdim=True)
 
-    for mode in ("fused21_poe_40", "fused21_poe_50", "fused21_lin_45"):
+    for mode in ("fused21_poe_40", "fused21_poe_50", "fused21_lin_45", "lin_45", "poe_45", "logit_45", "gated_70_lin_50"):
         conf, cls = fuse_stage1_and_stage2_scores(s1, s2, mode)
         assert cls.tolist() == [15, 13]
         assert bool((conf > 0.25).all())
