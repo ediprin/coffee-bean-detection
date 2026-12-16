@@ -1,0 +1,151 @@
+"""Stage-2 high-resolution RGB + geometric ROI fine-grained classifier for 21 SNI classes."""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import cv2
+import numpy as np
+import torch
+from torch import nn
+from torchvision import models
+
+ROI_ARM = "TWO_STAGE_ROI_CONVNEXT_TINY"
+ROI_PROTOCOL = "auliya-official-fold-a-two-stage-roi-v1"
+ROI_SIZE = 224
+CONTEXT_PAD = 0.14
+GEOM_DIM = 4
+NUM_CLASSES = 21
+
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
+
+
+def extract_gt_boxes_from_label(label_path: Path, img_w: int, img_h: int) -> list[tuple[int, tuple[float, float, float, float]]]:
+    """Parse YOLO polygon or box label lines into (class_id, (x1, y1, x2, y2)) pixels."""
+    if not label_path.is_file():
+        return []
+    boxes: list[tuple[int, tuple[float, float, float, float]]] = []
+    for raw_line in label_path.read_text(encoding="utf-8").splitlines():
+        parts = raw_line.strip().split()
+        if len(parts) < 5:
+            continue
+        cls_id = int(float(parts[0]))
+        coords = [float(v) for v in parts[1:]]
+        if len(coords) == 4:
+            xc, yc, bw, bh = coords
+            x1 = max(0.0, (xc - 0.5 * bw) * img_w)
+            y1 = max(0.0, (yc - 0.5 * bh) * img_h)
+            x2 = min(float(img_w), (xc + 0.5 * bw) * img_w)
+            y2 = min(float(img_h), (yc + 0.5 * bh) * img_h)
+        elif len(coords) >= 6 and len(coords) % 2 == 0:
+            xs = [coords[i] * img_w for i in range(0, len(coords), 2)]
+            ys = [coords[i + 1] * img_h for i in range(0, len(coords), 2)]
+            x1 = max(0.0, min(xs))
+            y1 = max(0.0, min(ys))
+            x2 = min(float(img_w), max(xs))
+            y2 = min(float(img_h), max(ys))
+        else:
+            continue
+        if x2 > x1 + 1.0 and y2 > y1 + 1.0:
+            boxes.append((cls_id, (x1, y1, x2, y2)))
+    return boxes
+
+
+def compute_geom_features(box_xyxy: tuple[float, float, float, float], img_w: int, img_h: int) -> np.ndarray:
+    """Rotation-invariant normalized size & aspect descriptor for an object box."""
+    x1, y1, x2, y2 = box_xyxy
+    w = max(1.0, float(x2) - float(x1))
+    h = max(1.0, float(y2) - float(y1))
+    img_area = max(1.0, float(img_w) * float(img_h))
+    major = max(w, h)
+    minor = min(w, h)
+    major_frac = major / max(1.0, float(max(img_w, img_h)))
+    minor_frac = minor / max(1.0, float(max(img_w, img_h)))
+    area_frac = (w * h) / img_area
+    return np.array(
+        [
+            math.log(area_frac + 1e-6),
+            math.log(major_frac + 1e-4),
+            math.log(minor_frac + 1e-4),
+            math.log(major / minor),
+        ],
+        dtype=np.float32,
+    )
+
+
+def crop_roi_rgb(
+    image_rgb: np.ndarray,
+    box_xyxy: tuple[float, float, float, float],
+    *,
+    context_pad: float = CONTEXT_PAD,
+    out_size: int = ROI_SIZE,
+) -> np.ndarray:
+    """Crop full-resolution RGB ROI with aspect-preserving square letterbox padding."""
+    img_h, img_w = image_rgb.shape[:2]
+    x1, y1, x2, y2 = box_xyxy
+    bw = max(2.0, x2 - x1)
+    bh = max(2.0, y2 - y1)
+    cx = 0.5 * (x1 + x2)
+    cy = 0.5 * (y1 + y2)
+    half_w = 0.5 * bw * (1.0 + 2.0 * context_pad)
+    half_h = 0.5 * bh * (1.0 + 2.0 * context_pad)
+
+    cx1 = max(0, int(math.floor(cx - half_w)))
+    cy1 = max(0, int(math.floor(cy - half_h)))
+    cx2 = min(img_w, int(math.ceil(cx + half_w)))
+    cy2 = min(img_h, int(math.ceil(cy + half_h)))
+    crop = image_rgb[cy1:cy2, cx1:cx2]
+    if crop.size == 0:
+        return np.full((out_size, out_size, 3), 114, dtype=np.uint8)
+
+    ch, cw = crop.shape[:2]
+    scale = out_size / max(ch, cw)
+    new_w = max(1, int(round(cw * scale)))
+    new_h = max(1, int(round(ch * scale)))
+    interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
+    resized = cv2.resize(crop, (new_w, new_h), interpolation=interp)
+
+    canvas = np.full((out_size, out_size, 3), 114, dtype=np.uint8)
+    top = (out_size - new_h) // 2
+    left = (out_size - new_w) // 2
+    canvas[top : top + new_h, left : left + new_w] = resized
+    return canvas
+
+
+def normalize_roi_batch(crops_uint8: np.ndarray, device: torch.device | str) -> torch.Tensor:
+    """Convert (N, H, W, 3) uint8 RGB batch into ImageNet-normalized (N, 3, H, W) float32."""
+    tensor = torch.from_numpy(crops_uint8).to(device=device, dtype=torch.float32).permute(0, 3, 1, 2) / 255.0
+    mean = torch.tensor(IMAGENET_MEAN, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+    std = torch.tensor(IMAGENET_STD, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+    return (tensor - mean) / std
+
+
+class ROIFineGrainedClassifier(nn.Module):
+    """ConvNeXt-Tiny visual encoder fused with explicit normalized object-size MLP."""
+
+    def __init__(self, num_classes: int = NUM_CLASSES, pretrained: bool = True, dropout: float = 0.25) -> None:
+        super().__init__()
+        weights = models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1 if pretrained else None
+        backbone = models.convnext_tiny(weights=weights)
+        feat_dim = backbone.classifier[2].in_features
+        backbone.classifier = nn.Sequential(backbone.classifier[0], backbone.classifier[1])
+        self.backbone = backbone
+        self.geom_mlp = nn.Sequential(
+            nn.LayerNorm(GEOM_DIM),
+            nn.Linear(GEOM_DIM, 64),
+            nn.GELU(),
+            nn.Linear(64, 64),
+            nn.GELU(),
+        )
+        self.head = nn.Sequential(
+            nn.LayerNorm(feat_dim + 64),
+            nn.Dropout(dropout),
+            nn.Linear(feat_dim + 64, num_classes),
+        )
+
+    def forward(self, images: torch.Tensor, geom: torch.Tensor) -> torch.Tensor:
+        vis = self.backbone(images)
+        geo = self.geom_mlp(geom)
+        return self.head(torch.cat((vis, geo), dim=1))
