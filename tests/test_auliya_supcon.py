@@ -96,9 +96,12 @@ def test_haar_mask2_supcon_preserves_state_dict_and_backprops(tmp_path):
     assert head.one2one_cv3[0][-1].weight.grad is not None and torch.isfinite(head.one2one_cv3[0][-1].weight.grad).all()
     assert head.proto.detail.weight.grad is not None and torch.count_nonzero(head.proto.detail.weight.grad) > 0
 
-    # Eval mode must not populate _supcon_cache
+    # Eval mode must not populate _supcon_cache and validation loss must stay finite
     head._supcon_cache.clear()
     loaded.eval()
     with torch.no_grad():
-        _ = loaded.predict(x)
+        eval_out = loaded.predict(x)
     assert head._supcon_cache == {}
+    preds_for_loss = eval_out[1] if isinstance(eval_out, tuple) else eval_out
+    val_loss, _ = loaded.loss(batch, preds=preds_for_loss)
+    assert torch.isfinite(val_loss).all()

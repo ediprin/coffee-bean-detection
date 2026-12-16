@@ -103,6 +103,8 @@ class SupConSegmentLoss(_BaseSegmentLoss):
 
     def get_assigned_targets_and_loss(self, preds, batch):
         assignment, loss, items = super().get_assigned_targets_and_loss(preds, batch)
+        if not self._head.training:
+            return assignment, loss, items
         cache = getattr(self._head, "_supcon_cache", None)
         if not cache or self._branch not in cache or len(cache[self._branch]) != self._head.nl:
             raise RuntimeError(f"Missing pre-cls embeddings for branch {self._branch}")
