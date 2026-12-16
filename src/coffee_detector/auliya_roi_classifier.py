@@ -181,17 +181,47 @@ def fuse_stage1_and_stage2_scores(
 
 def match_stage1_21_probs(
     det_native_i: torch.Tensor,
-    topk_anchor_idx_i: torch.Tensor,
     s21_all_i: torch.Tensor,
     pred: dict[str, torch.Tensor],
     conf_thres: float,
     max_det: int,
+    topk_anchor_idx_i: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Recover per-row 21-class Stage-1 probabilities for postprocessed detections."""
+    """Recover per-row 21-class Stage-1 probabilities for both end2end and dense YOLO outputs."""
+    from ultralytics.utils.ops import xywh2xyxy
+
+    num_classes = int(s21_all_i.shape[-1])
     n_pred = int(pred["cls"].shape[0])
     if n_pred == 0:
-        return s21_all_i.new_zeros((0, s21_all_i.shape[-1]))
+        return s21_all_i.new_zeros((0, num_classes))
 
+    # Dense format: (4 + nc + nm, num_anchors) from non-end2end / fused head.
+    # Note: Ultralytics non_max_suppression converts det_native[:, :4] from xywh to xyxy
+    # in-place on a transposed view; accept both already-xyxy and raw xywh tensors.
+    if det_native_i.ndim == 2 and det_native_i.shape[0] >= 4 + num_classes and det_native_i.shape[1] == s21_all_i.shape[0]:
+        raw_boxes = det_native_i[:4, :].transpose(0, 1).float().to(pred["bboxes"].device)
+        dense_s21 = det_native_i[4 : 4 + num_classes, :].transpose(0, 1).float().to(pred["conf"].device)
+        pred_cls = pred["cls"].long().to(dense_s21.device)
+        anchor_cls_scores = dense_s21[:, pred_cls].T
+        conf_dist = (pred["conf"].float()[:, None] - anchor_cls_scores).abs()
+
+        best_anchor = None
+        best_max_err = float("inf")
+        for cand_boxes in (raw_boxes, xywh2xyxy(raw_boxes.clone())):
+            box_dist = (pred["bboxes"].float()[:, None, :] - cand_boxes[None, :, :]).abs().amax(dim=-1)
+            cost = box_dist + 1e3 * conf_dist
+            cand_idx = cost.argmin(dim=1)
+            cand_err = float(cost[torch.arange(n_pred, device=cost.device), cand_idx].max().item())
+            if cand_err < best_max_err:
+                best_max_err = cand_err
+                best_anchor = cand_idx
+        if best_max_err > 1.0 or best_anchor is None:
+            raise RuntimeError(f"Failed to align dense Stage-1 21-class rows (max cost={best_max_err:.4f})")
+        return dense_s21[best_anchor].to(s21_all_i.device)
+
+    # End2end top-k format: (k, 6 + nm) with [x1, y1, x2, y2, conf, cls, mask_coeff...].
+    if topk_anchor_idx_i is None:
+        raise ValueError("topk_anchor_idx_i is required for end2end det_native format")
     keep_mask = det_native_i[:, 4] > conf_thres
     kept_rows = keep_mask.nonzero(as_tuple=False).view(-1)[:max_det]
     if len(kept_rows) == n_pred:
@@ -204,7 +234,6 @@ def match_stage1_21_probs(
         ):
             return cand_scores
 
-    # Fallback if Ultralytics postprocess reordered or NMS-filtered det_native_i rows.
     native_boxes = det_native_i[:, :4].float().to(pred["bboxes"].device)
     native_conf = det_native_i[:, 4].float().to(pred["conf"].device)
     native_cls = det_native_i[:, 5].float().to(pred["cls"].device)
@@ -215,6 +244,6 @@ def match_stage1_21_probs(
     best_native_idx = cost.argmin(dim=1)
     best_err = cost[torch.arange(n_pred, device=cost.device), best_native_idx]
     if float(best_err.max().item()) > 1.0:
-        raise RuntimeError(f"Failed to align Stage-1 21-class rows (max cost={float(best_err.max().item()):.4f})")
+        raise RuntimeError(f"Failed to align end2end Stage-1 21-class rows (max cost={float(best_err.max().item()):.4f})")
     matched_anchors = topk_anchor_idx_i[best_native_idx.to(topk_anchor_idx_i.device), 0]
     return s21_all_i[matched_anchors]
