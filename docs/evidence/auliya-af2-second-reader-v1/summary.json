@@ -1,0 +1,337 @@
+{
+  "protocol": "auliya-af2-second-reader-v1",
+  "evaluation_split": "val",
+  "validation_images": 119,
+  "training_executed": false,
+  "test_images_accessed": false,
+  "seed_of_checkpoints": 0,
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.13.0+cpu",
+    "ultralytics": "8.4.210"
+  },
+  "checkpoints_sha256": {
+    "HAAR_MASK2_ISO": "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2",
+    "AF2": "08ba964e2c579eefe8163de8b2fb5e4478b0f334c16d26e5274c8fbbcca181e9"
+  },
+  "inherited_code_sha256": {
+    "auliya_complementarity_audit": "cd876fa5831e5da4890acbcdcabc32c6bcc52d1d8eab39b7ed5974e3cd90ed5c",
+    "auliya_controlled_cue_intervention": "0f6ebb244c7d9d6636898917519e09f8cb243cc19bf1705985162781c4b14e9a",
+    "auliya_directional_selectivity_v2": "26f73aaae0ffd012ee22e30a6e82c2085c400e43343677ac9e70b22ee0f92b58",
+    "auliya_frequency_angular_response_surface": "fe86aa39f5feb2c276a4f69aeb900ef24c678ecb7b48043254a9cb98bc55aa63",
+    "auliya_frequency_attenuation_training": "95a11c19358c06e0f546b947b54351faab7606b665fd9d3ea90054988f28ba63"
+  },
+  "rule": {
+    "af2_and_primary_min_conf": 0.25,
+    "mutually_unique_box_iou_min": 0.9,
+    "confidence_reused": "primary",
+    "target_class_ids": [
+      5,
+      6
+    ],
+    "iso_policy": [
+      0.12,
+      0.0,
+      0.5
+    ],
+    "gt_matching_conf": 0.25,
+    "gt_matching_box_iou": 0.5
+  },
+  "box_mask_score_rows_unchanged": true,
+  "gt_and_raw_input_fingerprints_exact": true,
+  "historical_metrics_reproduced_within_0_10_pp": true,
+  "historical_drift_pp": {
+    "AF2": {
+      "mask_map50_95_18": 0.0,
+      "bottom3_mask_ap50_95_18": 0.0,
+      "worst_mask_ap50_95_18": 0.0,
+      "mask_ap95_18": 0.0,
+      "box_map50_95_21": 0.0
+    },
+    "HAAR_MASK2_ISO": {
+      "mask_map50_95_18": 0.0,
+      "bottom3_mask_ap50_95_18": 0.0,
+      "worst_mask_ap50_95_18": 0.0,
+      "mask_ap95_18": 0.0,
+      "box_map50_95_21": 0.0
+    }
+  },
+  "status": "EXPLORATORY_VALIDATION",
+  "values": {
+    "AF2": {
+      "mask_map50_95_18": 0.8611268669116905,
+      "bottom3_mask_ap50_95_18": 0.7850854760226853,
+      "worst_mask_ap50_95_18": 0.7652923588039867,
+      "mask_map50_95_21": 0.866203643458407,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8078504970298518,
+        "biji_berlubang_satu": 0.7934878787878787,
+        "biji_bertutul_tutul": 0.8632505462373883,
+        "biji_coklat": 0.8823511904761903,
+        "biji_gelondong": 0.9591000000000001,
+        "biji_hitam": 0.8970970588235294,
+        "biji_hitam_pecah": 0.814397619047619,
+        "biji_hitam_sebagian": 0.7652923588039867,
+        "biji_kulit_tanduk": 0.7964761904761906,
+        "biji_muda": 0.8959848484848484,
+        "biji_normal": 0.8588072977214602,
+        "biji_pecah": 0.7981428571428572,
+        "kulit_kopi_ukuran_besar": 0.9524118078000431,
+        "kulit_kopi_ukuran_kecil": 0.8463761111111111,
+        "kulit_kopi_ukuran_sedang": 0.9204363622651858,
+        "kulit_tanduk_ukuran_besar": 0.864280485974294,
+        "kulit_tanduk_ukuran_kecil": 0.8998113275613274,
+        "kulit_tanduk_ukuran_sedang": 0.8847291666666667,
+        "tanah_batu_ranting_besar": 0.9450594405594405,
+        "tanah_batu_ranting_kecil": 0.8189040202924487,
+        "tanah_batu_ranting_sedang": 0.9260294473642301
+      },
+      "mask_ap90_18": 0.8802159499103105,
+      "mask_ap95_18": 0.18586462166813045,
+      "biji_hitam_pecah_mask_ap90": 0.3543333333333333,
+      "biji_hitam_pecah_mask_ap95": 0.004642857142857143,
+      "box_map50_95_21": 0.941699707324719,
+      "runtime_ms_per_image": {
+        "preprocess": 3.331218487419239,
+        "inference": 339.1962092437785,
+        "loss": 0.00048067219929080925,
+        "postprocess": 7.0020310922394735
+      }
+    },
+    "HAAR_MASK2_ISO": {
+      "mask_map50_95_18": 0.9097294515278218,
+      "bottom3_mask_ap50_95_18": 0.8395768969273968,
+      "worst_mask_ap50_95_18": 0.8153512264964761,
+      "mask_map50_95_21": 0.9072162362066267,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8683451603644269,
+        "biji_berlubang_satu": 0.8153512264964761,
+        "biji_bertutul_tutul": 0.9287482044982045,
+        "biji_coklat": 0.925331686239009,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.84509375,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.8893874269005847,
+        "biji_muda": 0.9083203443099729,
+        "biji_normal": 0.943318487394958,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.8800821067821065,
+        "kulit_kopi_ukuran_sedang": 0.9154499299719886,
+        "kulit_tanduk_ukuran_besar": 0.9489326203208558,
+        "kulit_tanduk_ukuran_kecil": 0.9164978022708288,
+        "kulit_tanduk_ukuran_sedang": 0.9291759906759903,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.8568178596350989,
+        "tanah_batu_ranting_sedang": 0.9017958952811893
+      },
+      "mask_ap90_18": 0.9224593258744479,
+      "mask_ap95_18": 0.5516386717370547,
+      "biji_hitam_pecah_mask_ap90": 0.4912500000000001,
+      "biji_hitam_pecah_mask_ap95": 0.09843750000000001,
+      "box_map50_95_21": 0.9425165987414013,
+      "runtime_ms_per_image": {
+        "preprocess": 131.63664789898263,
+        "inference": 238.64470924376246,
+        "loss": 0.0009546219640286217,
+        "postprocess": 4.756476470741772
+      }
+    },
+    "SECOND_READER": {
+      "mask_map50_95_18": 0.9097294515278218,
+      "bottom3_mask_ap50_95_18": 0.8395768969273968,
+      "worst_mask_ap50_95_18": 0.8153512264964761,
+      "mask_map50_95_21": 0.9072162362066267,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8683451603644269,
+        "biji_berlubang_satu": 0.8153512264964761,
+        "biji_bertutul_tutul": 0.9287482044982045,
+        "biji_coklat": 0.925331686239009,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.84509375,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.8893874269005847,
+        "biji_muda": 0.9083203443099729,
+        "biji_normal": 0.943318487394958,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.8800821067821065,
+        "kulit_kopi_ukuran_sedang": 0.9154499299719886,
+        "kulit_tanduk_ukuran_besar": 0.9489326203208558,
+        "kulit_tanduk_ukuran_kecil": 0.9164978022708288,
+        "kulit_tanduk_ukuran_sedang": 0.9291759906759903,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.8568178596350989,
+        "tanah_batu_ranting_sedang": 0.9017958952811893
+      },
+      "mask_ap90_18": 0.9224593258744479,
+      "mask_ap95_18": 0.5516386717370547,
+      "biji_hitam_pecah_mask_ap90": 0.4912500000000001,
+      "biji_hitam_pecah_mask_ap95": 0.09843750000000001,
+      "box_map50_95_21": 0.9425344558842584,
+      "runtime_ms_per_image": {}
+    }
+  },
+  "delta_pp": {
+    "mask_map50_95_18": 0.0,
+    "bottom3_mask_ap50_95_18": 0.0,
+    "worst_mask_ap50_95_18": 0.0,
+    "mask_ap95_18": 0.0,
+    "box_map50_95_21": 0.0017857142857180541
+  },
+  "target_mask_delta_pp": {
+    "biji_hitam": 0.0,
+    "biji_hitam_pecah": 0.0
+  },
+  "relabeled_predictions": 4,
+  "semantic_transitions": {
+    "target_pair": {
+      "both_correct": 30,
+      "both_wrong": 0,
+      "rescue": 2,
+      "damage": 1
+    },
+    "primary18": {
+      "both_correct": 269,
+      "both_wrong": 30,
+      "rescue": 2,
+      "damage": 1
+    },
+    "other_classes": {
+      "both_correct": 301,
+      "both_wrong": 42,
+      "rescue": 0,
+      "damage": 0
+    }
+  },
+  "classwise_semantic_transitions": {
+    "biji_berlubang_lebih_satu": {
+      "both_correct": 21,
+      "both_wrong": 3,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_berlubang_satu": {
+      "both_correct": 16,
+      "both_wrong": 3,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_bertutul_tutul": {
+      "both_correct": 25,
+      "both_wrong": 2,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_coklat": {
+      "both_correct": 18,
+      "both_wrong": 4,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_gelondong": {
+      "both_correct": 10,
+      "both_wrong": 0,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_hitam": {
+      "both_correct": 17,
+      "both_wrong": 0,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_hitam_pecah": {
+      "both_correct": 13,
+      "both_wrong": 0,
+      "rescue": 2,
+      "damage": 1
+    },
+    "biji_hitam_sebagian": {
+      "both_correct": 9,
+      "both_wrong": 0,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_kulit_tanduk": {
+      "both_correct": 8,
+      "both_wrong": 1,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_muda": {
+      "both_correct": 18,
+      "both_wrong": 2,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_normal": {
+      "both_correct": 14,
+      "both_wrong": 2,
+      "rescue": 0,
+      "damage": 0
+    },
+    "biji_pecah": {
+      "both_correct": 8,
+      "both_wrong": 1,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_kopi_ukuran_besar": {
+      "both_correct": 24,
+      "both_wrong": 0,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_kopi_ukuran_kecil": {
+      "both_correct": 10,
+      "both_wrong": 3,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_kopi_ukuran_sedang": {
+      "both_correct": 13,
+      "both_wrong": 2,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_tanduk_ukuran_besar": {
+      "both_correct": 23,
+      "both_wrong": 1,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_tanduk_ukuran_kecil": {
+      "both_correct": 10,
+      "both_wrong": 5,
+      "rescue": 0,
+      "damage": 0
+    },
+    "kulit_tanduk_ukuran_sedang": {
+      "both_correct": 12,
+      "both_wrong": 1,
+      "rescue": 0,
+      "damage": 0
+    },
+    "tanah_batu_ranting_besar": {
+      "both_correct": 15,
+      "both_wrong": 0,
+      "rescue": 0,
+      "damage": 0
+    },
+    "tanah_batu_ranting_kecil": {
+      "both_correct": 31,
+      "both_wrong": 5,
+      "rescue": 0,
+      "damage": 0
+    },
+    "tanah_batu_ranting_sedang": {
+      "both_correct": 16,
+      "both_wrong": 7,
+      "rescue": 0,
+      "damage": 0
+    }
+  }
+}

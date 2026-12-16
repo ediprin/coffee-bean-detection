@@ -1,0 +1,5 @@
+image,base_row,af2_row,base_class,af2_class,box_iou,base_score,af2_score,matched_gt_index,matched_gt_class
+source/train/images/Biji_Bertutul_Biji_Hitam_Pecah_jpg.rf.b523da94d1d8e1213f935c8e95803cbc.jpg,3,2,5,6,0.9741594195365906,0.40932777523994446,0.9134400486946106,2,6
+source/train/images/Biji_Hitam_Pecah_002_jpg.rf.4769628bf9999eace61ecf7fefb7986e.jpg,1,0,5,6,0.978334903717041,0.328091561794281,0.7541390061378479,0,6
+source/train/images/Kulit_Tanduk_Kecil_Biji_Hitam_Pecah_jpg.rf.64d61878a398b4e7b39f7766f6effaca.jpg,2,2,5,6,0.9913411736488342,0.6340062022209167,0.5992671251296997,,
+source/train/images/Kulit_Tanduk_Kecil_Biji_Hitam_Pecah_jpg.rf.64d61878a398b4e7b39f7766f6effaca.jpg,3,3,6,5,0.9883949160575867,0.34587472677230835,0.5460150837898254,2,6
