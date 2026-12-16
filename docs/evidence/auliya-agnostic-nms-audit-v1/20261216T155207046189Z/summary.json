@@ -1,0 +1,285 @@
+{
+  "protocol": "auliya-agnostic-nms-audit-v1",
+  "evaluation_split": "val",
+  "validation_images": 119,
+  "training_executed": false,
+  "test_images_accessed": false,
+  "checkpoint_sha256": "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2",
+  "inherited_code_sha256": {
+    "auliya_complementarity_audit": "cd876fa5831e5da4890acbcdcabc32c6bcc52d1d8eab39b7ed5974e3cd90ed5c",
+    "auliya_controlled_cue_intervention": "0f6ebb244c7d9d6636898917519e09f8cb243cc19bf1705985162781c4b14e9a",
+    "auliya_directional_selectivity_v2": "26f73aaae0ffd012ee22e30a6e82c2085c400e43343677ac9e70b22ee0f92b58",
+    "auliya_frequency_angular_response_surface": "fe86aa39f5feb2c276a4f69aeb900ef24c678ecb7b48043254a9cb98bc55aa63",
+    "auliya_frequency_attenuation_training": "95a11c19358c06e0f546b947b54351faab7606b665fd9d3ea90054988f28ba63"
+  },
+  "runtime": {
+    "device": "0",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.210",
+    "gpu_name": "Tesla T4"
+  },
+  "historical_t1_iso_reproduced": true,
+  "historical_drift_pp": {
+    "mask_map50_95_18": 0.0,
+    "bottom3_mask_ap50_95_18": 0.0,
+    "worst_mask_ap50_95_18": 0.0,
+    "mask_ap95_18": 0.0,
+    "box_map50_95_21": 0.0
+  },
+  "values": {
+    "BASELINE": {
+      "mask_map50_95_18": 0.9097294515278218,
+      "bottom3_mask_ap50_95_18": 0.8395768969273968,
+      "worst_mask_ap50_95_18": 0.8153512264964761,
+      "mask_map50_95_21": 0.9072162362066267,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8683451603644269,
+        "biji_berlubang_satu": 0.8153512264964761,
+        "biji_bertutul_tutul": 0.9287482044982045,
+        "biji_coklat": 0.925331686239009,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.84509375,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.8893874269005847,
+        "biji_muda": 0.9083203443099729,
+        "biji_normal": 0.943318487394958,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.8800821067821065,
+        "kulit_kopi_ukuran_sedang": 0.9154499299719886,
+        "kulit_tanduk_ukuran_besar": 0.9489326203208558,
+        "kulit_tanduk_ukuran_kecil": 0.9164978022708288,
+        "kulit_tanduk_ukuran_sedang": 0.9291759906759903,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.8568178596350989,
+        "tanah_batu_ranting_sedang": 0.9017958952811893
+      },
+      "mask_ap90_18": 0.9224593258744479,
+      "mask_ap95_18": 0.5516386717370547,
+      "biji_hitam_pecah_mask_ap90": 0.4912500000000001,
+      "biji_hitam_pecah_mask_ap95": 0.09843750000000001,
+      "box_map50_95_21": 0.9425165987414013,
+      "runtime_ms_per_image": {
+        "preprocess": 18.270285428570308,
+        "inference": 13.51890829411792,
+        "loss": 0.002638840336593213,
+        "postprocess": 1.7102062857141758
+      },
+      "condition": "BASELINE",
+      "head_agnostic_nms": false,
+      "box_nms_iou": null,
+      "correct_all": 270,
+      "correct_local": 62,
+      "unmatched_predictions": 58,
+      "suppressed_rows_total": 0,
+      "suppressed_rows_ge_025": 0
+    },
+    "SAME_ANCHOR_TOP1": {
+      "mask_map50_95_18": 0.8362249440748041,
+      "bottom3_mask_ap50_95_18": 0.6914981481481481,
+      "worst_mask_ap50_95_18": 0.64475,
+      "mask_map50_95_21": 0.8300650832393134,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8000422105601134,
+        "biji_berlubang_satu": 0.754609492481203,
+        "biji_bertutul_tutul": 0.8584999999999999,
+        "biji_coklat": 0.7662777777777778,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.7886333333333334,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.64475,
+        "biji_muda": 0.8719709936606221,
+        "biji_normal": 0.8640714285714285,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.7172444444444445,
+        "kulit_kopi_ukuran_sedang": 0.7125,
+        "kulit_tanduk_ukuran_besar": 0.9142659536541891,
+        "kulit_tanduk_ukuran_kecil": 0.8101392496392499,
+        "kulit_tanduk_ukuran_sedang": 0.8879487179487182,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.7881873434237006,
+        "tanah_batu_ranting_sedang": 0.6733333333333332
+      },
+      "mask_ap90_18": 0.8465041016625349,
+      "mask_ap95_18": 0.5052248872515513,
+      "biji_hitam_pecah_mask_ap90": 0.43833333333333335,
+      "biji_hitam_pecah_mask_ap95": 0.06533333333333333,
+      "box_map50_95_21": 0.8632659207684159,
+      "runtime_ms_per_image": {
+        "preprocess": 13.698655445378664,
+        "inference": 13.532729915967696,
+        "loss": 0.002379806724016786,
+        "postprocess": 1.4990109999992822
+      },
+      "condition": "SAME_ANCHOR_TOP1",
+      "head_agnostic_nms": true,
+      "box_nms_iou": null,
+      "correct_all": 270,
+      "correct_local": 61,
+      "unmatched_predictions": 3,
+      "suppressed_rows_total": 0,
+      "suppressed_rows_ge_025": 0
+    },
+    "BOX_NMS_IOU70": {
+      "mask_map50_95_18": 0.8362249440748041,
+      "bottom3_mask_ap50_95_18": 0.6914981481481481,
+      "worst_mask_ap50_95_18": 0.64475,
+      "mask_map50_95_21": 0.8300650832393134,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8000422105601134,
+        "biji_berlubang_satu": 0.754609492481203,
+        "biji_bertutul_tutul": 0.8584999999999999,
+        "biji_coklat": 0.7662777777777778,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.7886333333333334,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.64475,
+        "biji_muda": 0.8719709936606221,
+        "biji_normal": 0.8640714285714285,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.7172444444444445,
+        "kulit_kopi_ukuran_sedang": 0.7125,
+        "kulit_tanduk_ukuran_besar": 0.9142659536541891,
+        "kulit_tanduk_ukuran_kecil": 0.8101392496392499,
+        "kulit_tanduk_ukuran_sedang": 0.8879487179487182,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.7881873434237006,
+        "tanah_batu_ranting_sedang": 0.6733333333333332
+      },
+      "mask_ap90_18": 0.8465041016625349,
+      "mask_ap95_18": 0.5052248872515513,
+      "biji_hitam_pecah_mask_ap90": 0.43833333333333335,
+      "biji_hitam_pecah_mask_ap95": 0.06533333333333333,
+      "box_map50_95_21": 0.8632659207684159,
+      "runtime_ms_per_image": {
+        "preprocess": 13.395583436974215,
+        "inference": 12.40560388235189,
+        "loss": 0.002323957984258834,
+        "postprocess": 3.0655868067229033
+      },
+      "condition": "BOX_NMS_IOU70",
+      "head_agnostic_nms": true,
+      "box_nms_iou": 0.7,
+      "correct_all": 270,
+      "correct_local": 61,
+      "unmatched_predictions": 3,
+      "suppressed_rows_total": 0,
+      "suppressed_rows_ge_025": 0
+    },
+    "BOX_NMS_IOU50": {
+      "mask_map50_95_18": 0.8362249440748041,
+      "bottom3_mask_ap50_95_18": 0.6914981481481481,
+      "worst_mask_ap50_95_18": 0.64475,
+      "mask_map50_95_21": 0.8300650832393134,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8000422105601134,
+        "biji_berlubang_satu": 0.754609492481203,
+        "biji_bertutul_tutul": 0.8584999999999999,
+        "biji_coklat": 0.7662777777777778,
+        "biji_gelondong": 0.985909090909091,
+        "biji_hitam": 0.9353333333333333,
+        "biji_hitam_pecah": 0.7886333333333334,
+        "biji_hitam_sebagian": 0.9209857142857143,
+        "biji_kulit_tanduk": 0.64475,
+        "biji_muda": 0.8719709936606221,
+        "biji_normal": 0.8640714285714285,
+        "biji_pecah": 0.8582857142857143,
+        "kulit_kopi_ukuran_besar": 0.9605815384615388,
+        "kulit_kopi_ukuran_kecil": 0.7172444444444445,
+        "kulit_kopi_ukuran_sedang": 0.7125,
+        "kulit_tanduk_ukuran_besar": 0.9142659536541891,
+        "kulit_tanduk_ukuran_kecil": 0.8101392496392499,
+        "kulit_tanduk_ukuran_sedang": 0.8879487179487182,
+        "tanah_batu_ranting_besar": 0.9177970779220777,
+        "tanah_batu_ranting_kecil": 0.7881873434237006,
+        "tanah_batu_ranting_sedang": 0.6733333333333332
+      },
+      "mask_ap90_18": 0.8465041016625349,
+      "mask_ap95_18": 0.5052248872515513,
+      "biji_hitam_pecah_mask_ap90": 0.43833333333333335,
+      "biji_hitam_pecah_mask_ap95": 0.06533333333333333,
+      "box_map50_95_21": 0.8632659207684159,
+      "runtime_ms_per_image": {
+        "preprocess": 12.963134571428904,
+        "inference": 12.504486999999154,
+        "loss": 0.002427352941721124,
+        "postprocess": 2.9907523025204843
+      },
+      "condition": "BOX_NMS_IOU50",
+      "head_agnostic_nms": true,
+      "box_nms_iou": 0.5,
+      "correct_all": 270,
+      "correct_local": 61,
+      "unmatched_predictions": 3,
+      "suppressed_rows_total": 17,
+      "suppressed_rows_ge_025": 0
+    }
+  },
+  "transitions_vs_baseline": {
+    "SAME_ANCHOR_TOP1": {
+      "all_376": {
+        "both_correct": 321,
+        "both_wrong": 32,
+        "rescue": 12,
+        "damage": 11
+      },
+      "primary18": {
+        "both_correct": 261,
+        "both_wrong": 23,
+        "rescue": 9,
+        "damage": 9
+      },
+      "local_defect": {
+        "both_correct": 59,
+        "both_wrong": 6,
+        "rescue": 2,
+        "damage": 3
+      }
+    },
+    "BOX_NMS_IOU70": {
+      "all_376": {
+        "both_correct": 321,
+        "both_wrong": 32,
+        "rescue": 12,
+        "damage": 11
+      },
+      "primary18": {
+        "both_correct": 261,
+        "both_wrong": 23,
+        "rescue": 9,
+        "damage": 9
+      },
+      "local_defect": {
+        "both_correct": 59,
+        "both_wrong": 6,
+        "rescue": 2,
+        "damage": 3
+      }
+    },
+    "BOX_NMS_IOU50": {
+      "all_376": {
+        "both_correct": 321,
+        "both_wrong": 32,
+        "rescue": 12,
+        "damage": 11
+      },
+      "primary18": {
+        "both_correct": 261,
+        "both_wrong": 23,
+        "rescue": 9,
+        "damage": 9
+      },
+      "local_defect": {
+        "both_correct": 59,
+        "both_wrong": 6,
+        "rescue": 2,
+        "damage": 3
+      }
+    }
+  }
+}

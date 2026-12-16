@@ -111,7 +111,7 @@ def test_match_stage1_21_probs_handles_direct_and_reordered_rows():
         "conf": det_native[:2, 4],
         "cls": det_native[:2, 5],
     }
-    out_direct = match_stage1_21_probs(det_native, topk_idx, s21_all, pred_direct, conf_thres=0.001, max_det=10)
+    out_direct = match_stage1_21_probs(det_native, s21_all, pred_direct, conf_thres=0.001, max_det=10, topk_anchor_idx_i=topk_idx)
     assert torch.allclose(out_direct[0], s21_all[7])
     assert torch.allclose(out_direct[1], s21_all[3])
 
@@ -121,6 +121,32 @@ def test_match_stage1_21_probs_handles_direct_and_reordered_rows():
         "conf": det_native[[1, 0], 4],
         "cls": det_native[[1, 0], 5],
     }
-    out_reordered = match_stage1_21_probs(det_native, topk_idx, s21_all, pred_reordered, conf_thres=0.001, max_det=10)
+    out_reordered = match_stage1_21_probs(det_native, s21_all, pred_reordered, conf_thres=0.001, max_det=10, topk_anchor_idx_i=topk_idx)
     assert torch.allclose(out_reordered[0], s21_all[3])
     assert torch.allclose(out_reordered[1], s21_all[7])
+
+
+def test_match_stage1_21_probs_handles_dense_non_end2end_tensor():
+    from ultralytics.utils.ops import xywh2xyxy
+
+    num_anchors = 12
+    dense = torch.zeros((4 + 21 + 32, num_anchors))
+    # Anchor 5: center (100, 120), w=40, h=60 -> xyxy (80, 90, 120, 150)
+    dense[:4, 5] = torch.tensor([100.0, 120.0, 40.0, 60.0])
+    dense[4 + 15, 5] = 0.88
+    dense[4 + 8, 5] = 0.02
+
+    # Anchor 9: center (200, 220), w=20, h=30 -> xyxy (190, 205, 210, 235)
+    dense[:4, 9] = torch.tensor([200.0, 220.0, 20.0, 30.0])
+    dense[4 + 1, 9] = 0.72
+
+    s21_all = dense[4 : 4 + 21, :].transpose(0, 1)
+    boxes_xyxy = xywh2xyxy(dense[:4, :].transpose(0, 1))
+    pred = {
+        "bboxes": boxes_xyxy[[9, 5]],
+        "conf": torch.tensor([0.72, 0.88]),
+        "cls": torch.tensor([1.0, 15.0]),
+    }
+    out = match_stage1_21_probs(dense, s21_all, pred, conf_thres=0.001, max_det=300)
+    assert torch.allclose(out[0], s21_all[9])
+    assert torch.allclose(out[1], s21_all[5])

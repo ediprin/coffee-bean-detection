@@ -1,0 +1,325 @@
+{
+  "run_contract": {
+    "protocol": "auliya-official-fold-a-haar-mask2-supcon-v1",
+    "arm": "HAAR_MASK2_SUPCON",
+    "frontend": "HAAR",
+    "supcon": {
+      "kind": "positive_anchor_precls_supcon_p3_p5",
+      "relative_to_native_cls_gain": 0.05,
+      "temperature": 0.1,
+      "max_anchors": 1536,
+      "branches": [
+        "one2many",
+        "one2one"
+      ]
+    },
+    "seed": 0,
+    "schedule": {
+      "epochs": 80,
+      "patience": 25,
+      "imgsz": 640,
+      "batch": 16,
+      "workers": 4,
+      "seed": 0,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "weight_decay": 0.0005,
+      "cos_lr": true,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.25,
+      "translate": 0.1,
+      "scale": 0.2,
+      "perspective": 0.0005,
+      "mosaic": 0.3,
+      "fliplr": 0.5,
+      "mixup": 0.0,
+      "mask_ratio": 2,
+      "deterministic": true,
+      "multi_scale": 0.0
+    },
+    "pretrained_sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+    "development_sha256": "a1bcb6e1c7d2be1266cb29cf18a1a47b4b9d5fd3e92ea52956f60a70639d5c05",
+    "ultralytics": "8.4.210",
+    "torch": "2.14.1+cu130",
+    "gpu": "Tesla T4"
+  },
+  "checkpoint_sha256": "9aa3c597ccc188ff29d4fa66034056619b75454f33d79a62be9a550c266825fa",
+  "completed_epochs": 80,
+  "evaluation_split": "val",
+  "test_images_accessed": false,
+  "grid2_modes": {
+    "NONE_BASELINE": {
+      "mask_map50_95_18": 0.8860345694390436,
+      "bottom3_mask_ap50_95_18": 0.7822347743789478,
+      "worst_mask_ap50_95_18": 0.7164542717086835,
+      "mask_map50_95_21": 0.8873333118746467,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.864633862419741,
+        "biji_berlubang_satu": 0.77275005142816,
+        "biji_bertutul_tutul": 0.9111952707856597,
+        "biji_coklat": 0.8877750000000001,
+        "biji_gelondong": 0.983,
+        "biji_hitam": 0.9038087044534411,
+        "biji_hitam_pecah": 0.8714173076923076,
+        "biji_hitam_sebagian": 0.8878947368421052,
+        "biji_kulit_tanduk": 0.7164542717086835,
+        "biji_muda": 0.8621133631713553,
+        "biji_normal": 0.8962642328259974,
+        "biji_pecah": 0.8574999999999999,
+        "kulit_kopi_ukuran_besar": 0.9756209523809526,
+        "kulit_kopi_ukuran_kecil": 0.9146794871794872,
+        "kulit_kopi_ukuran_sedang": 0.9493652065527064,
+        "kulit_tanduk_ukuran_besar": 0.9067420875420875,
+        "kulit_tanduk_ukuran_kecil": 0.895660749467251,
+        "kulit_tanduk_ukuran_sedang": 0.8917469654528478,
+        "tanah_batu_ranting_besar": 0.9337412698412699,
+        "tanah_batu_ranting_kecil": 0.8441243954243955,
+        "tanah_batu_ranting_sedang": 0.9075116341991343
+      },
+      "mask_ap90_18": 0.9064500578399959,
+      "mask_ap95_18": 0.45042777954466967,
+      "biji_hitam_pecah_mask_ap90": 0.50875,
+      "biji_hitam_pecah_mask_ap95": 0.2454230769230769,
+      "box_map50_95_21": 0.9301014170614778,
+      "runtime_ms_per_image": {
+        "preprocess": 0.5620174621805493,
+        "inference": 18.463859134430432,
+        "loss": 0.0026665630463232923,
+        "postprocess": 1.863142075590917
+      },
+      "mode": "NONE_BASELINE",
+      "policy": "NONE",
+      "agnostic_nms": false,
+      "correct_all": 262,
+      "correct_local": 55,
+      "local_class_correct": {
+        "0": 19,
+        "1": 14,
+        "2": 22
+      },
+      "unmatched_predictions": 43
+    },
+    "NONE_SAME_ANCHOR_TOP1": {
+      "mask_map50_95_18": 0.8217381126663461,
+      "bottom3_mask_ap50_95_18": 0.6551117569249924,
+      "worst_mask_ap50_95_18": 0.6029416666666667,
+      "mask_map50_95_21": 0.820721911626469,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.746865176775932,
+        "biji_berlubang_satu": 0.6872348739495799,
+        "biji_bertutul_tutul": 0.8277391304347826,
+        "biji_coklat": 0.8427749999999999,
+        "biji_gelondong": 0.983,
+        "biji_hitam": 0.9038087044534411,
+        "biji_hitam_pecah": 0.7648692307692307,
+        "biji_hitam_sebagian": 0.841,
+        "biji_kulit_tanduk": 0.6029416666666667,
+        "biji_muda": 0.8082731092436974,
+        "biji_normal": 0.8766704545454547,
+        "biji_pecah": 0.8574999999999999,
+        "kulit_kopi_ukuran_besar": 0.9756209523809526,
+        "kulit_kopi_ukuran_kecil": 0.9146794871794872,
+        "kulit_kopi_ukuran_sedang": 0.885548076923077,
+        "kulit_tanduk_ukuran_besar": 0.7497301587301587,
+        "kulit_tanduk_ukuran_kecil": 0.8478712757830404,
+        "kulit_tanduk_ukuran_sedang": 0.6751587301587303,
+        "tanah_batu_ranting_besar": 0.9356888888888891,
+        "tanah_batu_ranting_kecil": 0.7940393939393939,
+        "tanah_batu_ranting_sedang": 0.7141458333333334
+      },
+      "mask_ap90_18": 0.8391591251584052,
+      "mask_ap95_18": 0.42671507195955194,
+      "biji_hitam_pecah_mask_ap90": 0.4257692307692308,
+      "biji_hitam_pecah_mask_ap95": 0.22292307692307695,
+      "box_map50_95_21": 0.8591724066706582,
+      "runtime_ms_per_image": {
+        "preprocess": 0.5063976554419921,
+        "inference": 18.514315378134988,
+        "loss": 0.00203449580105004,
+        "postprocess": 1.4800819916129841
+      },
+      "mode": "NONE_SAME_ANCHOR_TOP1",
+      "policy": "NONE",
+      "agnostic_nms": true,
+      "correct_all": 266,
+      "correct_local": 57,
+      "local_class_correct": {
+        "0": 19,
+        "1": 15,
+        "2": 23
+      },
+      "unmatched_predictions": 3
+    },
+    "ISO_BASELINE": {
+      "mask_map50_95_18": 0.8912136209843428,
+      "bottom3_mask_ap50_95_18": 0.7925057775716412,
+      "worst_mask_ap50_95_18": 0.7046975867269984,
+      "mask_map50_95_21": 0.8927588107295839,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8782936248041393,
+        "biji_berlubang_satu": 0.8162364126545917,
+        "biji_bertutul_tutul": 0.8969968006418133,
+        "biji_coklat": 0.8935357142857143,
+        "biji_gelondong": 0.983,
+        "biji_hitam": 0.9089499999999999,
+        "biji_hitam_pecah": 0.8706923076923075,
+        "biji_hitam_sebagian": 0.8966875,
+        "biji_kulit_tanduk": 0.7046975867269984,
+        "biji_muda": 0.8890294642857144,
+        "biji_normal": 0.9134444444444444,
+        "biji_pecah": 0.8565833333333334,
+        "kulit_kopi_ukuran_besar": 0.9770690909090911,
+        "kulit_kopi_ukuran_kecil": 0.9153692307692308,
+        "kulit_kopi_ukuran_sedang": 0.9641211180124223,
+        "kulit_tanduk_ukuran_besar": 0.9087823379976679,
+        "kulit_tanduk_ukuran_kecil": 0.8740360091404984,
+        "kulit_tanduk_ukuran_sedang": 0.8943202020202017,
+        "tanah_batu_ranting_besar": 0.9416309941520469,
+        "tanah_batu_ranting_kecil": 0.850846392636002,
+        "tanah_batu_ranting_sedang": 0.9136124608150469
+      },
+      "mask_ap90_18": 0.9128030457985294,
+      "mask_ap95_18": 0.461883072424041,
+      "biji_hitam_pecah_mask_ap90": 0.4932142857142858,
+      "biji_hitam_pecah_mask_ap95": 0.2537087912087912,
+      "box_map50_95_21": 0.9357975225802044,
+      "runtime_ms_per_image": {
+        "preprocess": 17.466976411756264,
+        "inference": 13.028568647085104,
+        "loss": 0.0021446974780029,
+        "postprocess": 1.443583436977723
+      },
+      "mode": "ISO_BASELINE",
+      "policy": "ISO",
+      "agnostic_nms": false,
+      "correct_all": 268,
+      "correct_local": 57,
+      "local_class_correct": {
+        "0": 20,
+        "1": 15,
+        "2": 22
+      },
+      "unmatched_predictions": 44
+    },
+    "ISO_SAME_ANCHOR_TOP1": {
+      "mask_map50_95_18": 0.8411831357711029,
+      "bottom3_mask_ap50_95_18": 0.6748915343915346,
+      "worst_mask_ap50_95_18": 0.5868333333333334,
+      "mask_map50_95_21": 0.8398428223459237,
+      "mask_ap_per_class": {
+        "biji_berlubang_lebih_satu": 0.8557544622425629,
+        "biji_berlubang_satu": 0.7614570135746606,
+        "biji_bertutul_tutul": 0.8169360613810742,
+        "biji_coklat": 0.8070277777777777,
+        "biji_gelondong": 0.983,
+        "biji_hitam": 0.91145,
+        "biji_hitam_pecah": 0.8166923076923076,
+        "biji_hitam_sebagian": 0.9152500000000001,
+        "biji_kulit_tanduk": 0.5868333333333334,
+        "biji_muda": 0.862202380952381,
+        "biji_normal": 0.8846250000000001,
+        "biji_pecah": 0.8565833333333334,
+        "kulit_kopi_ukuran_besar": 0.9770690909090911,
+        "kulit_kopi_ukuran_kecil": 0.9153692307692308,
+        "kulit_kopi_ukuran_sedang": 0.9246428571428572,
+        "kulit_tanduk_ukuran_besar": 0.7517301587301588,
+        "kulit_tanduk_ukuran_kecil": 0.8285623249299722,
+        "kulit_tanduk_ukuran_sedang": 0.6861111111111111,
+        "tanah_batu_ranting_besar": 0.9416309941520469,
+        "tanah_batu_ranting_kecil": 0.7996884978991599,
+        "tanah_batu_ranting_sedang": 0.7540833333333333
+      },
+      "mask_ap90_18": 0.8619024781137528,
+      "mask_ap95_18": 0.4398213867995871,
+      "biji_hitam_pecah_mask_ap90": 0.45571428571428585,
+      "biji_hitam_pecah_mask_ap95": 0.2312087912087912,
+      "box_map50_95_21": 0.8799982201025527,
+      "runtime_ms_per_image": {
+        "preprocess": 13.538232655432578,
+        "inference": 13.692353789911296,
+        "loss": 0.002228789923696959,
+        "postprocess": 1.4109921680488589
+      },
+      "mode": "ISO_SAME_ANCHOR_TOP1",
+      "policy": "ISO",
+      "agnostic_nms": true,
+      "correct_all": 273,
+      "correct_local": 61,
+      "local_class_correct": {
+        "0": 22,
+        "1": 16,
+        "2": 23
+      },
+      "unmatched_predictions": 3
+    }
+  },
+  "comparisons_vs_t1_haar": {
+    "ISO_BASELINE": {
+      "reference": "T1_HAAR_BASELINE",
+      "delta_pp": {
+        "mask_map50_95_18": -1.851583054347905,
+        "bottom3_mask_ap50_95_18": -4.707111935575559,
+        "worst_mask_ap50_95_18": -11.065363976947761,
+        "mask_ap95_18": -8.975559931301374,
+        "box_map50_95_21": -0.6719076161196824
+      },
+      "correct_all_delta": -2,
+      "correct_local_delta": -5,
+      "unmatched_delta": -14,
+      "transitions": {
+        "all_376": {
+          "both_correct": 310,
+          "both_wrong": 21,
+          "rescue": 23,
+          "damage": 22
+        },
+        "primary18": {
+          "both_correct": 251,
+          "both_wrong": 15,
+          "rescue": 17,
+          "damage": 19
+        },
+        "local_defect": {
+          "both_correct": 55,
+          "both_wrong": 6,
+          "rescue": 2,
+          "damage": 7
+        }
+      }
+    },
+    "ISO_SAME_ANCHOR_TOP1": {
+      "reference": "T1_HAAR_SAME_ANCHOR_TOP1",
+      "delta_pp": {
+        "mask_map50_95_18": 0.49581916962988526,
+        "bottom3_mask_ap50_95_18": -1.6606613756613542,
+        "worst_mask_ap50_95_18": -5.791666666666662,
+        "mask_ap95_18": -6.5403500451964245,
+        "box_map50_95_21": 1.673229933413678
+      },
+      "correct_all_delta": 3,
+      "correct_local_delta": 0,
+      "unmatched_delta": 0,
+      "transitions": {
+        "all_376": {
+          "both_correct": 318,
+          "both_wrong": 22,
+          "rescue": 21,
+          "damage": 15
+        },
+        "primary18": {
+          "both_correct": 256,
+          "both_wrong": 15,
+          "rescue": 17,
+          "damage": 14
+        },
+        "local_defect": {
+          "both_correct": 60,
+          "both_wrong": 8,
+          "rescue": 1,
+          "damage": 1
+        }
+      }
+    }
+  }
+}

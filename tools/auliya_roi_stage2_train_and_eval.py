@@ -300,17 +300,18 @@ def evaluate_two_stage(
                 if "scores" not in branch:
                     raise KeyError(f"Expected 'scores' in branch dict; got keys={list(raw_dict.keys())}")
                 s21_all = branch["scores"].sigmoid().transpose(1, 2).float()
-                _, _, topk_anchor_idx = head.get_topk_index(s21_all, head.max_det)
+                is_dense = det_native.ndim == 3 and det_native.shape[1] >= 4 + NUM_CLASSES and det_native.shape[2] == s21_all.shape[1]
+                topk_anchor_idx = None if is_dense else head.get_topk_index(s21_all, head.max_det)[2]
 
                 updated = []
                 for si, pred in enumerate(results):
                     s1_scores_21 = match_stage1_21_probs(
                         det_native_i=det_native[si],
-                        topk_anchor_idx_i=topk_anchor_idx[si],
                         s21_all_i=s21_all[si],
                         pred=pred,
                         conf_thres=float(self.args.conf),
                         max_det=int(self.args.max_det),
+                        topk_anchor_idx_i=None if topk_anchor_idx is None else topk_anchor_idx[si],
                     )
 
                     scores = pred["conf"]
