@@ -13,6 +13,7 @@ from coffee_detector.auliya_roi_classifier import (
     compute_geom_features,
     crop_roi_rgb,
     extract_gt_boxes_from_label,
+    fuse_stage1_and_stage2_scores,
     normalize_roi_batch,
 )
 
@@ -65,3 +66,23 @@ def test_crop_roi_rgb_and_classifier_forward_backward():
     loss.backward()
     assert torch.isfinite(loss)
     assert model.head[-1].weight.grad is not None and torch.count_nonzero(model.head[-1].weight.grad) > 0
+
+
+def test_fuse_stage1_and_stage2_scores_vetoes_spurious_override_and_resolves_ties():
+    # Row 0: Stage-1 confident on class 15 (0.94), near-zero on class 8 (0.002).
+    # Stage-2 confuses class 15 -> class 8 (0.91 vs 0.08).
+    # Row 1: Stage-1 unsure between class 13 (0.42) and 14 (0.45).
+    # Stage-2 confident on class 13 (0.92 vs 0.05).
+    s1 = torch.full((2, 21), 0.001)
+    s1[0, 15], s1[0, 8] = 0.94, 0.002
+    s1[1, 13], s1[1, 14] = 0.42, 0.45
+
+    s2 = torch.full((2, 21), 0.001)
+    s2[0, 8], s2[0, 15] = 0.91, 0.08
+    s2[1, 13], s2[1, 14] = 0.92, 0.05
+    s2 = s2 / s2.sum(dim=1, keepdim=True)
+
+    for mode in ("fused21_poe_40", "fused21_poe_50", "fused21_lin_45"):
+        conf, cls = fuse_stage1_and_stage2_scores(s1, s2, mode)
+        assert cls.tolist() == [15, 13]
+        assert bool((conf > 0.25).all())

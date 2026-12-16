@@ -27,6 +27,7 @@ from coffee_detector.auliya_roi_classifier import (
     compute_geom_features,
     crop_roi_rgb,
     extract_gt_boxes_from_label,
+    fuse_stage1_and_stage2_scores,
     normalize_roi_batch,
 )
 
@@ -43,9 +44,10 @@ METRICS = (
 EVAL_MODES = (
     ("STAGE1_BASELINE", False, None),
     ("STAGE1_TOP1", True, None),
-    ("TWO_STAGE_TOP1_LABEL_ONLY", True, "label_only"),
     ("TWO_STAGE_TOP1_GEOMEAN", True, "geomean"),
-    ("TWO_STAGE_TOP1_PROB_BLEND", True, "blend"),
+    ("TWO_STAGE_FUSED21_POE40", True, "fused21_poe_40"),
+    ("TWO_STAGE_FUSED21_POE50", True, "fused21_poe_50"),
+    ("TWO_STAGE_FUSED21_LIN45", True, "fused21_lin_45"),
 )
 
 
@@ -268,6 +270,7 @@ def evaluate_two_stage(
         folder = eval_dir / mode_name
         folder.mkdir(parents=True, exist_ok=True)
         model = YOLO(str(haar_ckpt), task="segment")
+        head = model.model.model[-1]
         vclass = pipeline.validator_for("ISO", capture=True, allowed=val_paths, expected_gt=gt_signatures)
         holder = []
 
@@ -289,8 +292,29 @@ def evaluate_two_stage(
                 results = super().postprocess(preds)
                 if blend_mode is None:
                     return results
+
+                det_native = preds[0][0]
+                branch = preds[1]["one2one"]
+                s21_all = branch["scores"].sigmoid().transpose(1, 2).float()
+                _, _, topk_anchor_idx = head.get_topk_index(s21_all, head.max_det)
+
                 updated = []
                 for si, pred in enumerate(results):
+                    keep_mask = det_native[si, :, 4] > self.args.conf
+                    kept_rows = keep_mask.nonzero(as_tuple=False).view(-1)[: self.args.max_det]
+                    if len(kept_rows) != len(pred["cls"]):
+                        raise RuntimeError(
+                            f"Row alignment mismatch in {mode_name}: {len(kept_rows)} vs {len(pred['cls'])}"
+                        )
+                    anchor_indices = topk_anchor_idx[si, kept_rows, 0]
+                    s1_scores_21 = s21_all[si, anchor_indices]
+                    if not torch.allclose(
+                        s1_scores_21.max(dim=1).values.to(pred["conf"].device),
+                        pred["conf"].float(),
+                        atol=1e-4,
+                    ):
+                        raise RuntimeError(f"Stage-1 21-class score extraction drifted in {mode_name}")
+
                     scores = pred["conf"]
                     eligible = torch.nonzero(scores >= MIN_STAGE2_CONF, as_tuple=False).view(-1)
                     if not eligible.numel():
@@ -319,21 +343,17 @@ def evaluate_two_stage(
                     crop_t = normalize_roi_batch(np.stack(crops, axis=0), dev)
                     geom_t = torch.from_numpy(np.stack(geoms, axis=0)).to(dev)
                     with torch.no_grad():
-                        probs = F.softmax(roi_model(crop_t, geom_t), dim=1)
-                    roi_conf, roi_cls = probs.max(dim=1)
-                    roi_cls_f = roi_cls.to(dtype=pred["cls"].dtype, device=pred["cls"].device)
-                    roi_conf_f = roi_conf.to(dtype=pred["conf"].dtype, device=pred["conf"].device)
+                        s2_probs = F.softmax(roi_model(crop_t, geom_t), dim=1).float()
+                    s1_sub = s1_scores_21[eligible].to(device=dev, dtype=torch.float32)
+                    fused_conf, fused_cls = fuse_stage1_and_stage2_scores(s1_sub, s2_probs, blend_mode)
 
                     new_pred = {k: v.clone() if isinstance(v, torch.Tensor) else v for k, v in pred.items()}
                     old_cls = new_pred["cls"][eligible]
-                    self.relabeled_count += int((old_cls != roi_cls_f).sum().item())
-                    new_pred["cls"][eligible] = roi_cls_f
-                    if blend_mode == "geomean":
-                        det_c = new_pred["conf"][eligible].clamp_min(1e-6)
-                        new_pred["conf"][eligible] = (det_c.pow(0.3)) * (roi_conf_f.clamp_min(1e-6).pow(0.7))
-                    elif blend_mode == "blend":
-                        det_c = new_pred["conf"][eligible]
-                        new_pred["conf"][eligible] = 0.5 * det_c + 0.5 * roi_conf_f
+                    fused_cls_t = fused_cls.to(dtype=pred["cls"].dtype, device=pred["cls"].device)
+                    fused_conf_t = fused_conf.to(dtype=pred["conf"].dtype, device=pred["conf"].device)
+                    self.relabeled_count += int((old_cls != fused_cls_t).sum().item())
+                    new_pred["cls"][eligible] = fused_cls_t
+                    new_pred["conf"][eligible] = fused_conf_t
                     updated.append(new_pred)
                 return updated
 

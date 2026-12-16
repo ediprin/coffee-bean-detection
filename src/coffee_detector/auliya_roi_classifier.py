@@ -149,3 +149,31 @@ class ROIFineGrainedClassifier(nn.Module):
         vis = self.backbone(images)
         geo = self.geom_mlp(geom)
         return self.head(torch.cat((vis, geo), dim=1))
+
+
+def fuse_stage1_and_stage2_scores(
+    s1_probs: torch.Tensor,
+    s2_probs: torch.Tensor,
+    mode: str,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Combine Stage-1 21-class sigmoid probabilities with Stage-2 21-class softmax probabilities."""
+    if s1_probs.shape != s2_probs.shape:
+        raise ValueError(f"Shape mismatch between Stage-1 {s1_probs.shape} and Stage-2 {s2_probs.shape}")
+    s1_top_conf, _ = s1_probs.max(dim=1)
+    s2_top_conf, s2_cls = s2_probs.max(dim=1)
+    if mode == "label_only":
+        return s1_top_conf, s2_cls
+    if mode == "geomean":
+        return s1_top_conf.clamp_min(1e-6).pow(0.3) * s2_top_conf.clamp_min(1e-6).pow(0.7), s2_cls
+    if mode == "blend":
+        return 0.5 * s1_top_conf + 0.5 * s2_top_conf, s2_cls
+    if mode == "fused21_poe_40":
+        fused = s1_probs.clamp_min(1e-6).pow(0.60) * s2_probs.clamp_min(1e-6).pow(0.40)
+        return fused.max(dim=1)
+    if mode == "fused21_poe_50":
+        fused = s1_probs.clamp_min(1e-6).pow(0.50) * s2_probs.clamp_min(1e-6).pow(0.50)
+        return fused.max(dim=1)
+    if mode == "fused21_lin_45":
+        fused = 0.55 * s1_probs + 0.45 * s2_probs
+        return fused.max(dim=1)
+    raise ValueError(f"Unknown Stage-1/Stage-2 fusion mode: {mode}")
