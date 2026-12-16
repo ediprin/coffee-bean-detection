@@ -14,6 +14,7 @@ from coffee_detector.auliya_roi_classifier import (
     crop_roi_rgb,
     extract_gt_boxes_from_label,
     fuse_stage1_and_stage2_scores,
+    match_stage1_21_probs,
     normalize_roi_batch,
 )
 
@@ -86,3 +87,40 @@ def test_fuse_stage1_and_stage2_scores_vetoes_spurious_override_and_resolves_tie
         conf, cls = fuse_stage1_and_stage2_scores(s1, s2, mode)
         assert cls.tolist() == [15, 13]
         assert bool((conf > 0.25).all())
+
+
+def test_match_stage1_21_probs_handles_direct_and_reordered_rows():
+    s21_all = torch.full((10, 21), 0.001)
+    s21_all[3, 15] = 0.90
+    s21_all[7, 4] = 0.60
+    s21_all[7, 3] = 0.40
+
+    topk_idx = torch.tensor([[7], [3], [0], [1]])
+    det_native = torch.tensor(
+        [
+            [10.0, 20.0, 30.0, 40.0, 0.60, 4.0],
+            [50.0, 60.0, 70.0, 80.0, 0.90, 15.0],
+            [1.0, 1.0, 2.0, 2.0, 0.0005, 0.0],
+            [2.0, 2.0, 3.0, 3.0, 0.0002, 0.0],
+        ]
+    )
+
+    # Direct matching (same order as det_native > 0.001)
+    pred_direct = {
+        "bboxes": det_native[:2, :4],
+        "conf": det_native[:2, 4],
+        "cls": det_native[:2, 5],
+    }
+    out_direct = match_stage1_21_probs(det_native, topk_idx, s21_all, pred_direct, conf_thres=0.001, max_det=10)
+    assert torch.allclose(out_direct[0], s21_all[7])
+    assert torch.allclose(out_direct[1], s21_all[3])
+
+    # Reordered / NMS-filtered fallback (only row 1 kept first, or order swapped)
+    pred_reordered = {
+        "bboxes": det_native[[1, 0], :4],
+        "conf": det_native[[1, 0], 4],
+        "cls": det_native[[1, 0], 5],
+    }
+    out_reordered = match_stage1_21_probs(det_native, topk_idx, s21_all, pred_reordered, conf_thres=0.001, max_det=10)
+    assert torch.allclose(out_reordered[0], s21_all[3])
+    assert torch.allclose(out_reordered[1], s21_all[7])

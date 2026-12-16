@@ -28,6 +28,7 @@ from coffee_detector.auliya_roi_classifier import (
     crop_roi_rgb,
     extract_gt_boxes_from_label,
     fuse_stage1_and_stage2_scores,
+    match_stage1_21_probs,
     normalize_roi_batch,
 )
 
@@ -300,20 +301,14 @@ def evaluate_two_stage(
 
                 updated = []
                 for si, pred in enumerate(results):
-                    keep_mask = det_native[si, :, 4] > self.args.conf
-                    kept_rows = keep_mask.nonzero(as_tuple=False).view(-1)[: self.args.max_det]
-                    if len(kept_rows) != len(pred["cls"]):
-                        raise RuntimeError(
-                            f"Row alignment mismatch in {mode_name}: {len(kept_rows)} vs {len(pred['cls'])}"
-                        )
-                    anchor_indices = topk_anchor_idx[si, kept_rows, 0]
-                    s1_scores_21 = s21_all[si, anchor_indices]
-                    if not torch.allclose(
-                        s1_scores_21.max(dim=1).values.to(pred["conf"].device),
-                        pred["conf"].float(),
-                        atol=1e-4,
-                    ):
-                        raise RuntimeError(f"Stage-1 21-class score extraction drifted in {mode_name}")
+                    s1_scores_21 = match_stage1_21_probs(
+                        det_native_i=det_native[si],
+                        topk_anchor_idx_i=topk_anchor_idx[si],
+                        s21_all_i=s21_all[si],
+                        pred=pred,
+                        conf_thres=float(self.args.conf),
+                        max_det=int(self.args.max_det),
+                    )
 
                     scores = pred["conf"]
                     eligible = torch.nonzero(scores >= MIN_STAGE2_CONF, as_tuple=False).view(-1)
@@ -478,47 +473,55 @@ def main() -> None:
     args = parser.parse_args()
 
     import sys
+    import traceback
 
     tools_dir = Path(__file__).resolve().parent
     if str(tools_dir) not in sys.path:
         sys.path.insert(0, str(tools_dir))
     import auliya_agnostic_nms_audit as nms_audit
 
-    pipeline, _ = nms_audit.load_pipeline()
-    data, train_map, val_map = pipeline.check_dataset(args.development)
-    gt_signatures = json.loads(args.gt.read_text(encoding="utf-8"))
-    if set(gt_signatures) != set(val_map.values()):
-        raise RuntimeError("GT fingerprints do not match official Fold A val list")
+    try:
+        pipeline, _ = nms_audit.load_pipeline()
+        data, train_map, val_map = pipeline.check_dataset(args.development)
+        gt_signatures = json.loads(args.gt.read_text(encoding="utf-8"))
+        if set(gt_signatures) != set(val_map.values()):
+            raise RuntimeError("GT fingerprints do not match official Fold A val list")
 
-    arm_dir = args.output / f"seed_{args.seed}" / ROI_ARM
-    if args.eval_only:
-        roi_ckpt = arm_dir / "best_roi.pt"
-        if not roi_ckpt.is_file():
-            raise FileNotFoundError(f"Missing trained Stage-2 checkpoint: {roi_ckpt}")
-    else:
-        train_paths = [Path(p) for p in sorted(train_map)]
-        val_paths = [Path(p) for p in sorted(val_map)]
-        roi_ckpt = train_roi_classifier(
-            train_paths=train_paths,
-            val_paths=val_paths,
-            out_dir=arm_dir,
-            seed=args.seed,
-            epochs=args.epochs,
-            batch_size=args.batch_size,
+        arm_dir = args.output / f"seed_{args.seed}" / ROI_ARM
+        if args.eval_only:
+            roi_ckpt = arm_dir / "best_roi.pt"
+            if not roi_ckpt.is_file():
+                raise FileNotFoundError(f"Missing trained Stage-2 checkpoint: {roi_ckpt}")
+        else:
+            train_paths = [Path(p) for p in sorted(train_map)]
+            val_paths = [Path(p) for p in sorted(val_map)]
+            roi_ckpt = train_roi_classifier(
+                train_paths=train_paths,
+                val_paths=val_paths,
+                out_dir=arm_dir,
+                seed=args.seed,
+                epochs=args.epochs,
+                batch_size=args.batch_size,
+                device=args.device,
+            )
+
+        evaluate_two_stage(
+            pipeline=pipeline,
+            nms_audit=nms_audit,
+            haar_ckpt=args.haar,
+            roi_ckpt=roi_ckpt,
+            data=data,
+            val_paths=val_map,
+            gt_signatures=gt_signatures,
             device=args.device,
+            eval_dir=arm_dir / "evaluation_grid2",
         )
-
-    evaluate_two_stage(
-        pipeline=pipeline,
-        nms_audit=nms_audit,
-        haar_ckpt=args.haar,
-        roi_ckpt=roi_ckpt,
-        data=data,
-        val_paths=val_map,
-        gt_signatures=gt_signatures,
-        device=args.device,
-        eval_dir=arm_dir / "evaluation_grid2",
-    )
+    except Exception:
+        tb = traceback.format_exc()
+        args.output.mkdir(parents=True, exist_ok=True)
+        (args.output / "last_error_traceback.txt").write_text(tb, encoding="utf-8")
+        print(tb, file=sys.stderr, flush=True)
+        raise
 
 
 if __name__ == "__main__":

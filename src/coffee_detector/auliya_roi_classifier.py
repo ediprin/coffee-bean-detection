@@ -177,3 +177,44 @@ def fuse_stage1_and_stage2_scores(
         fused = 0.55 * s1_probs + 0.45 * s2_probs
         return fused.max(dim=1)
     raise ValueError(f"Unknown Stage-1/Stage-2 fusion mode: {mode}")
+
+
+def match_stage1_21_probs(
+    det_native_i: torch.Tensor,
+    topk_anchor_idx_i: torch.Tensor,
+    s21_all_i: torch.Tensor,
+    pred: dict[str, torch.Tensor],
+    conf_thres: float,
+    max_det: int,
+) -> torch.Tensor:
+    """Recover per-row 21-class Stage-1 probabilities for postprocessed detections."""
+    n_pred = int(pred["cls"].shape[0])
+    if n_pred == 0:
+        return s21_all_i.new_zeros((0, s21_all_i.shape[-1]))
+
+    keep_mask = det_native_i[:, 4] > conf_thres
+    kept_rows = keep_mask.nonzero(as_tuple=False).view(-1)[:max_det]
+    if len(kept_rows) == n_pred:
+        cand_anchors = topk_anchor_idx_i[kept_rows, 0]
+        cand_scores = s21_all_i[cand_anchors]
+        if torch.allclose(
+            cand_scores.max(dim=1).values.to(pred["conf"].device),
+            pred["conf"].float(),
+            atol=1e-4,
+        ):
+            return cand_scores
+
+    # Fallback if Ultralytics postprocess reordered or NMS-filtered det_native_i rows.
+    native_boxes = det_native_i[:, :4].float().to(pred["bboxes"].device)
+    native_conf = det_native_i[:, 4].float().to(pred["conf"].device)
+    native_cls = det_native_i[:, 5].float().to(pred["cls"].device)
+    box_dist = (pred["bboxes"].float()[:, None, :] - native_boxes[None, :, :]).abs().amax(dim=-1)
+    conf_dist = (pred["conf"].float()[:, None] - native_conf[None, :]).abs()
+    cls_mismatch = (pred["cls"].float()[:, None] != native_cls[None, :]).float() * 1e6
+    cost = box_dist + 1e3 * conf_dist + cls_mismatch
+    best_native_idx = cost.argmin(dim=1)
+    best_err = cost[torch.arange(n_pred, device=cost.device), best_native_idx]
+    if float(best_err.max().item()) > 1.0:
+        raise RuntimeError(f"Failed to align Stage-1 21-class rows (max cost={float(best_err.max().item()):.4f})")
+    matched_anchors = topk_anchor_idx_i[best_native_idx.to(topk_anchor_idx_i.device), 0]
+    return s21_all_i[matched_anchors]
