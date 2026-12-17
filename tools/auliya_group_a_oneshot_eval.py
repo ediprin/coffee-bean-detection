@@ -1,4 +1,4 @@
-"""One-shot frozen evaluation on held-out Group A (1,351 images) for TWO_STAGE_ROI_V2_MASK_FOCAL."""
+"""Post-hoc Group A coordinate correction using the original frozen checkpoints and LIN55."""
 
 from __future__ import annotations
 
@@ -19,19 +19,19 @@ import torch.nn.functional as F
 from coffee_detector.analysis.auliya_robusta_preflight import REUSED_OBJECT_CLASSES, _sha256
 from coffee_detector.auliya_roi_classifier import (
     NUM_CLASSES,
+    ROI_MASK_MAPPING,
     ROIFineGrainedClassifier,
-    compute_geom_features,
-    crop_mask_guided_roi_rgb,
     fuse_stage1_and_stage2_scores,
     match_stage1_21_probs,
     normalize_roi_batch,
+    predicted_roi_batch,
 )
 from coffee_detector.experiments.prepare_auliya_group_a_test import (
     GROUP_A_COUNT,
     validate_group_a_test,
 )
 
-GROUP_A_EVAL_PROTOCOL = "auliya-group-a-oneshot-eval-v1"
+GROUP_A_EVAL_PROTOCOL = "auliya-group-a-posthoc-roi-aligned-v1"
 T1_HAAR_SHA = "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2"
 ROI_V2_ARM = "TWO_STAGE_ROI_V2_MASK_FOCAL"
 ROI_V2_SHAS = {
@@ -142,7 +142,6 @@ def run_group_a_eval(
     import sys
     import ultralytics
     from ultralytics import YOLO
-    from ultralytics.utils import ops
     from ultralytics.utils.metrics import box_iou
     from coffee_detector.auliya_mask2 import CommonMaskGridValidator
     from coffee_detector.experiments.compare_auliya_mask2 import _metrics
@@ -173,6 +172,7 @@ def run_group_a_eval(
 
     preflight = {
         "protocol": GROUP_A_EVAL_PROTOCOL,
+        "roi_mask_mapping": ROI_MASK_MAPPING,
         "status": "PREFLIGHT_ONLY" if not authorize_group_a_test else "AUTHORIZED",
         "frozen_rule": FROZEN_RULE,
         "bg_alpha": BG_ALPHA,
@@ -306,35 +306,19 @@ def run_group_a_eval(
                 ori_shape = tuple(int(v) for v in self._batch_meta["ori_shape"][si])
                 ratio_pad = self._batch_meta["ratio_pad"][si]
                 bgr = cv2.imread(str(im_file))
-                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                img_h, img_w = rgb.shape[:2]
-
-                lb_boxes = pred["bboxes"][eligible].detach().cpu().numpy()
-                orig_boxes = ops.scale_boxes(
-                    self.input_hw,
-                    pred["bboxes"][eligible].detach().clone(),
-                    ori_shape,
+                if bgr is None or bgr.shape[:2] != ori_shape:
+                    raise RuntimeError(f"Cannot match source image to validator shape {ori_shape}: {im_file}")
+                crops, geoms = predicted_roi_batch(
+                    cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB),
+                    pred["bboxes"][eligible],
+                    pred["masks"][eligible],
+                    input_hw=self.input_hw,
                     ratio_pad=ratio_pad,
-                ).cpu().numpy()
-                lb_masks = pred["masks"][eligible].detach().cpu().numpy()
-
-                crops, geoms = [], []
-                for idx in range(len(orig_boxes)):
-                    b_orig = tuple(float(v) for v in orig_boxes[idx, :4])
-                    b_lb = tuple(float(v) for v in lb_boxes[idx, :4])
-                    crops.append(
-                        crop_mask_guided_roi_rgb(
-                            rgb,
-                            b_orig,
-                            letterbox_mask=lb_masks[idx],
-                            letterbox_box_xyxy=b_lb,
-                            bg_alpha=BG_ALPHA,
-                        )
-                    )
-                    geoms.append(compute_geom_features(b_orig, img_w, img_h))
-
-                crop_t = normalize_roi_batch(np.stack(crops, axis=0), dev)
-                geom_t = torch.from_numpy(np.stack(geoms, axis=0)).to(dev)
+                    bg_alpha=BG_ALPHA,
+                    intrinsic=False,
+                )
+                crop_t = normalize_roi_batch(crops, dev)
+                geom_t = torch.from_numpy(geoms).to(dev)
                 s2_map: dict[str, torch.Tensor] = {}
                 with torch.no_grad():
                     for seed, mdl in roi_models.items():
@@ -479,6 +463,7 @@ def run_group_a_eval(
 
     report = {
         "protocol": GROUP_A_EVAL_PROTOCOL,
+        "roi_mask_mapping": ROI_MASK_MAPPING,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "evaluation_split": "test",
         "held_out_group": "A",

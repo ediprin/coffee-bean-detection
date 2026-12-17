@@ -20,19 +20,20 @@ from coffee_detector.analysis.auliya_robusta_preflight import REUSED_OBJECT_CLAS
 from coffee_detector.auliya_roi_classifier import (
     INTRINSIC_GEOM_DIM,
     NUM_CLASSES,
+    ROI_MASK_MAPPING,
+    ROI_EVAL_DIR,
     ROIFineGrainedClassifier,
-    compute_intrinsic_mask_geom_features,
-    crop_mask_guided_roi_rgb,
     fuse_stage1_and_stage2_scores,
     match_stage1_21_probs,
     normalize_roi_batch,
+    predicted_roi_batch,
 )
 from coffee_detector.experiments.prepare_auliya_official_fold_c import (
     GROUP_C_COUNT,
     validate_group_c_test,
 )
 
-GROUP_C_EVAL_PROTOCOL = "auliya-group-c-oneshot-eval-v1"
+GROUP_C_EVAL_PROTOCOL = "auliya-group-c-oneshot-eval-aligned-v1"
 ROI_V3_ARM = "TWO_STAGE_ROI_V3_SCALE_INV"
 BG_ALPHA = 0.35
 MIN_STAGE2_CONF = 0.05
@@ -72,10 +73,14 @@ def resolve_verified_fold_c_checkpoints(stage1_dir: Path, roi_v3_root: Path) -> 
     for seed in (0, 1, 2):
         arm_dir = roi_v3_root / f"seed_{seed}" / ROI_V3_ARM
         ckpt = arm_dir / "best_roi_v3.pt"
-        sum_json = arm_dir / "evaluation_grid2" / "summary.json"
+        sum_json = arm_dir / ROI_EVAL_DIR / "summary.json"
         if not ckpt.is_file() or not sum_json.is_file():
             raise FileNotFoundError(f"Missing Stage-2 v3 seed_{seed} checkpoint or summary.json in {arm_dir}")
         rep = json.loads(sum_json.read_text(encoding="utf-8"))
+        if rep.get("roi_mask_mapping") != ROI_MASK_MAPPING:
+            raise ValueError(f"Seed {seed} requires validation with {ROI_MASK_MAPPING}")
+        if rep.get("seed") != seed or rep.get("policy") != policy or rep.get("bg_alpha") != BG_ALPHA:
+            raise ValueError(f"Seed {seed} validation seed, policy or bg_alpha mismatch")
         if rep.get("test_images_accessed") is not False or rep.get("stage1_ckpt_sha256") != s1_sha:
             raise ValueError(f"Seed {seed} v3 summary mismatch vs Stage-1 checkpoint")
         ckpt_sha = _sha256(ckpt)
@@ -140,7 +145,6 @@ def run_group_c_eval(
     import sys
     import ultralytics
     from ultralytics import YOLO
-    from ultralytics.utils import ops
     from ultralytics.utils.metrics import box_iou
     from coffee_detector.auliya_mask2 import CommonMaskGridValidator
     from coffee_detector.experiments.compare_auliya_mask2 import _metrics
@@ -148,9 +152,9 @@ def run_group_c_eval(
     if ultralytics.__version__ != "8.4.210":
         raise RuntimeError(f"Expected Ultralytics 8.4.210, got {ultralytics.__version__}")
 
-    data, contract = validate_group_c_test(group_c_dir)
     s1_ckpt, s1_sha, policy, seed_ckpts, val_best_rule = resolve_verified_fold_c_checkpoints(stage1_dir, roi_v3_root)
     frozen_rule = rule_override or val_best_rule
+    data, contract = validate_group_c_test(group_c_dir)
 
     tools_dir = Path(__file__).resolve().parent
     if str(tools_dir) not in sys.path:
@@ -169,6 +173,7 @@ def run_group_c_eval(
 
     preflight = {
         "protocol": GROUP_C_EVAL_PROTOCOL,
+        "roi_mask_mapping": ROI_MASK_MAPPING,
         "status": "PREFLIGHT_ONLY" if not authorize_group_c_test else "AUTHORIZED",
         "frozen_rule": frozen_rule,
         "policy": policy,
@@ -297,40 +302,19 @@ def run_group_c_eval(
                 ori_shape = tuple(int(v) for v in self._batch_meta["ori_shape"][si])
                 ratio_pad = self._batch_meta["ratio_pad"][si]
                 bgr = cv2.imread(str(im_file))
-                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-
-                lb_boxes = pred["bboxes"][eligible].detach().cpu().numpy()
-                orig_boxes = ops.scale_boxes(
-                    self.input_hw,
-                    pred["bboxes"][eligible].detach().clone(),
-                    ori_shape,
+                if bgr is None or bgr.shape[:2] != ori_shape:
+                    raise RuntimeError(f"Cannot match source image to validator shape {ori_shape}: {im_file}")
+                crops, geoms = predicted_roi_batch(
+                    cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB),
+                    pred["bboxes"][eligible],
+                    pred["masks"][eligible],
+                    input_hw=self.input_hw,
                     ratio_pad=ratio_pad,
-                ).cpu().numpy()
-                lb_masks = pred["masks"][eligible].detach().cpu().numpy()
-
-                crops, geoms = [], []
-                for idx in range(len(orig_boxes)):
-                    b_orig = tuple(float(v) for v in orig_boxes[idx, :4])
-                    b_lb = tuple(float(v) for v in lb_boxes[idx, :4])
-                    crops.append(
-                        crop_mask_guided_roi_rgb(
-                            rgb,
-                            b_orig,
-                            letterbox_mask=lb_masks[idx],
-                            letterbox_box_xyxy=b_lb,
-                            bg_alpha=BG_ALPHA,
-                        )
-                    )
-                    geoms.append(
-                        compute_intrinsic_mask_geom_features(
-                            b_orig,
-                            letterbox_mask=lb_masks[idx],
-                            letterbox_box_xyxy=b_lb,
-                        )
-                    )
-
-                crop_t = normalize_roi_batch(np.stack(crops, axis=0), dev)
-                geom_t = torch.from_numpy(np.stack(geoms, axis=0)).to(dev)
+                    bg_alpha=BG_ALPHA,
+                    intrinsic=True,
+                )
+                crop_t = normalize_roi_batch(crops, dev)
+                geom_t = torch.from_numpy(geoms).to(dev)
                 s2_map: dict[str, torch.Tensor] = {}
                 with torch.no_grad():
                     for seed, mdl in roi_models.items():
@@ -463,6 +447,7 @@ def run_group_c_eval(
 
     report = {
         "protocol": GROUP_C_EVAL_PROTOCOL,
+        "roi_mask_mapping": ROI_MASK_MAPPING,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "evaluation_split": "test",
         "held_out_group": "C",

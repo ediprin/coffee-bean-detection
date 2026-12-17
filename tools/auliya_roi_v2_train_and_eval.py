@@ -23,6 +23,8 @@ from coffee_detector.auliya_roi_classifier import (
     IMAGENET_MEAN,
     IMAGENET_STD,
     NUM_CLASSES,
+    ROI_MASK_MAPPING,
+    ROI_EVAL_DIR,
     ClassBalancedFocalLoss,
     ROIFineGrainedClassifier,
     compute_geom_features,
@@ -31,6 +33,7 @@ from coffee_detector.auliya_roi_classifier import (
     fuse_stage1_and_stage2_scores,
     match_stage1_21_probs,
     normalize_roi_batch,
+    predicted_roi_batch,
 )
 
 ROI_V2_ARM = "TWO_STAGE_ROI_V2_MASK_FOCAL"
@@ -151,7 +154,7 @@ def train_masked_roi_v2(
     batch_size: int,
     device: str,
     bg_alpha: float = 0.35,
-) -> Path:
+) -> tuple[Path, bool]:
     out_dir.mkdir(parents=True, exist_ok=True)
     best_ckpt = out_dir / "best_roi_v2.pt"
     last_ckpt = out_dir / "last_roi_v2.pt"
@@ -247,7 +250,7 @@ def train_masked_roi_v2(
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
-    return best_ckpt
+    return best_ckpt, start_epoch < epochs
 
 
 def evaluate_roi_v2(
@@ -262,10 +265,10 @@ def evaluate_roi_v2(
     eval_dir: Path,
     seed: int,
     bg_alpha: float = 0.35,
+    training_executed: bool = False,
 ) -> dict:
     import ultralytics
     from ultralytics import YOLO
-    from ultralytics.utils import ops
     from ultralytics.utils.metrics import box_iou
     from coffee_detector.analysis.auliya_robusta_preflight import REUSED_OBJECT_CLASSES, _sha256
     from coffee_detector.experiments.compare_auliya_mask2 import _metrics
@@ -277,6 +280,8 @@ def evaluate_roi_v2(
 
     dev = torch.device(f"cuda:{device}" if device.isdecimal() and torch.cuda.is_available() else "cpu")
     roi_state = torch.load(roi_ckpt, map_location=dev, weights_only=False)
+    if roi_state.get("seed", seed) != seed:
+        raise ValueError(f"ROI checkpoint seed does not match seed {seed}: {roi_ckpt}")
     roi_model = ROIFineGrainedClassifier(num_classes=NUM_CLASSES, pretrained=False).to(dev)
     roi_model.load_state_dict(roi_state["model"])
     roi_model.eval()
@@ -365,35 +370,19 @@ def evaluate_roi_v2(
                 ori_shape = tuple(int(v) for v in self._batch_meta["ori_shape"][si])
                 ratio_pad = self._batch_meta["ratio_pad"][si]
                 bgr = cv2.imread(str(im_file))
-                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                img_h, img_w = rgb.shape[:2]
-
-                lb_boxes = pred["bboxes"][eligible].detach().cpu().numpy()
-                orig_boxes = ops.scale_boxes(
-                    self.input_hw,
-                    pred["bboxes"][eligible].detach().clone(),
-                    ori_shape,
+                if bgr is None or bgr.shape[:2] != ori_shape:
+                    raise RuntimeError(f"Cannot match source image to validator shape {ori_shape}: {im_file}")
+                crops, geoms = predicted_roi_batch(
+                    cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB),
+                    pred["bboxes"][eligible],
+                    pred["masks"][eligible],
+                    input_hw=self.input_hw,
                     ratio_pad=ratio_pad,
-                ).cpu().numpy()
-                lb_masks = pred["masks"][eligible].detach().cpu().numpy()
-
-                crops, geoms = [], []
-                for idx in range(len(orig_boxes)):
-                    b_orig = tuple(float(v) for v in orig_boxes[idx, :4])
-                    b_lb = tuple(float(v) for v in lb_boxes[idx, :4])
-                    crops.append(
-                        crop_mask_guided_roi_rgb(
-                            rgb,
-                            b_orig,
-                            letterbox_mask=lb_masks[idx],
-                            letterbox_box_xyxy=b_lb,
-                            bg_alpha=bg_alpha,
-                        )
-                    )
-                    geoms.append(compute_geom_features(b_orig, img_w, img_h))
-
-                crop_t = normalize_roi_batch(np.stack(crops, axis=0), dev)
-                geom_t = torch.from_numpy(np.stack(geoms, axis=0)).to(dev)
+                    bg_alpha=bg_alpha,
+                    intrinsic=False,
+                )
+                crop_t = normalize_roi_batch(crops, dev)
+                geom_t = torch.from_numpy(geoms).to(dev)
                 with torch.no_grad():
                     s2_probs = F.softmax(roi_model(crop_t, geom_t), dim=1).float()
                 self._stage2_s21.append(s2_probs)
@@ -515,11 +504,12 @@ def evaluate_roi_v2(
     pd.DataFrame(per_class_rows).to_csv(eval_dir / "two_stage_v2_per_class_pp.csv", index=False)
     report = {
         "protocol": ROI_V2_PROTOCOL,
+        "roi_mask_mapping": ROI_MASK_MAPPING,
         "arm": ROI_V2_ARM,
         "seed": seed,
         "bg_alpha": bg_alpha,
         "evaluation_split": "val",
-        "training_executed": True,
+        "training_executed": training_executed,
         "test_images_accessed": False,
         "t1_haar_sha256": T1_HAAR_SHA,
         "roi_v2_ckpt_sha256": _sha256(roi_ckpt),
@@ -564,12 +554,13 @@ def main() -> None:
     names = json.loads((data.parent / "official_fold_contract.json").read_text(encoding="utf-8"))["names"]
 
     arm_dir = args.output / f"seed_{args.seed}" / ROI_V2_ARM
+    trained = False
     if args.eval_only:
         roi_ckpt = arm_dir / "best_roi_v2.pt"
         if not roi_ckpt.is_file():
             raise FileNotFoundError(f"Missing trained Stage-2 v2 checkpoint: {roi_ckpt}")
     else:
-        roi_ckpt = train_masked_roi_v2(
+        roi_ckpt, trained = train_masked_roi_v2(
             train_paths=[Path(p) for p in sorted(train_map)],
             val_paths=[Path(p) for p in sorted(val_map)],
             names=names,
@@ -590,7 +581,8 @@ def main() -> None:
         val_paths=val_map,
         gt_signatures=gt_signatures,
         device=args.device,
-        eval_dir=arm_dir / "evaluation_grid2",
+        eval_dir=arm_dir / ROI_EVAL_DIR,
+        training_executed=trained,
         seed=args.seed,
         bg_alpha=args.bg_alpha,
     )

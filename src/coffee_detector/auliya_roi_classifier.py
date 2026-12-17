@@ -13,6 +13,8 @@ from torchvision import models
 
 ROI_ARM = "TWO_STAGE_ROI_CONVNEXT_TINY"
 ROI_PROTOCOL = "auliya-official-fold-a-two-stage-roi-v1"
+ROI_MASK_MAPPING = "letterbox-grid-v1"
+ROI_EVAL_DIR = "evaluation_grid2_aligned_v1"
 ROI_SIZE = 224
 CONTEXT_PAD = 0.14
 GEOM_DIM = 4
@@ -98,7 +100,7 @@ def compute_intrinsic_mask_geom_features(
     letterbox_mask: np.ndarray | None = None,
     letterbox_box_xyxy: tuple[float, float, float, float] | None = None,
 ) -> np.ndarray:
-    """Zoom-, translation-, and rotation-invariant intrinsic shape features for an object."""
+    """Compute shape features. A raster mask and its reference box must use the same pixel grid."""
     x1, y1, x2, y2 = box_xyxy
     w = max(1.0, float(x2) - float(x1))
     h = max(1.0, float(y2) - float(y1))
@@ -213,12 +215,17 @@ def crop_mask_guided_roi_rgb(
     polygon_xy: np.ndarray | None = None,
     letterbox_mask: np.ndarray | None = None,
     letterbox_box_xyxy: tuple[float, float, float, float] | None = None,
+    mask_indices: tuple[np.ndarray, np.ndarray] | None = None,
     context_pad: float = CONTEXT_PAD,
     out_size: int = ROI_SIZE,
     bg_alpha: float = 0.35,
     dilate_frac: float = 0.05,
 ) -> np.ndarray:
-    """Crop full-res RGB ROI and softly attenuate pixels outside the dilated object mask."""
+    """Attenuate background using a polygon or an aligned predicted mask.
+
+    mask_indices maps RGB pixel centers to mask rows and columns. A directly
+    supplied letterbox_box_xyxy must already be in mask pixels (legacy callers).
+    """
     img_h, img_w = image_rgb.shape[:2]
     cx1, cy1, cx2, cy2 = _padded_crop_rect(box_xyxy, img_w, img_h, context_pad)
     crop = image_rgb[cy1:cy2, cx1:cx2]
@@ -231,6 +238,9 @@ def crop_mask_guided_roi_rgb(
         local_poly = np.round(polygon_xy - np.array([[cx1, cy1]], dtype=np.float32)).astype(np.int32)
         fg_mask = np.zeros((ch, cw), dtype=np.uint8)
         cv2.fillPoly(fg_mask, [local_poly], 1)
+    elif letterbox_mask is not None and mask_indices is not None:
+        rows, cols = mask_indices
+        fg_mask = (letterbox_mask[np.ix_(rows[cy1:cy2], cols[cx1:cx2])] > 0.5).astype(np.uint8)
     elif letterbox_mask is not None and letterbox_box_xyxy is not None:
         mh, mw = letterbox_mask.shape[:2]
         mx1, my1, mx2, my2 = _padded_crop_rect(letterbox_box_xyxy, mw, mh, context_pad)
@@ -257,6 +267,59 @@ def crop_mask_guided_roi_rgb(
     left = (out_size - new_w) // 2
     canvas[top : top + new_h, left : left + new_w] = resized
     return canvas
+
+
+def predicted_roi_batch(
+    image_rgb: np.ndarray,
+    boxes: torch.Tensor,
+    masks: torch.Tensor,
+    *,
+    input_hw: tuple[int, int],
+    ratio_pad: tuple[tuple[float, float], tuple[float, float]],
+    bg_alpha: float,
+    intrinsic: bool,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Build v2/v3 ROIs in detection order without changing the detector's boxes or masks."""
+    if boxes.ndim != 2 or boxes.shape[1] != 4 or masks.ndim != 3 or len(masks) != len(boxes):
+        raise ValueError("Expected matching N x 4 boxes and N x H x W masks")
+    ih, iw = input_hw
+    mh, mw = masks.shape[-2:]
+    h, w = image_rgb.shape[:2]
+    (gy, gx), (px, py) = ratio_pad
+    if min(ih, iw, mh, mw, h, w, gy, gx) <= 0 or not np.isfinite([gy, gx, py, px]).all():
+        raise ValueError("Invalid ROI image, grid or gains")
+    if not len(boxes):
+        dim = INTRINSIC_GEOM_DIM if intrinsic else GEOM_DIM
+        return np.empty((0, ROI_SIZE, ROI_SIZE, 3), np.uint8), np.empty((0, dim), np.float32)
+
+    # The padded network input and the prototype raster span the same field of view.
+    # Map RGB centers directly, so clipping a context crop at an image edge never
+    # stretches letterbox padding into that crop. No full-resolution masks needed.
+    sy, sx = mh / ih, mw / iw
+    rows = np.floor(((np.arange(h) + 0.5) * gy + py) * sy).astype(np.intp)
+    cols = np.floor(((np.arange(w) + 0.5) * gx + px) * sx).astype(np.intp)
+    if rows[0] < 0 or cols[0] < 0 or rows[-1] >= mh or cols[-1] >= mw:
+        raise ValueError("RGB image and ratio_pad do not fit the network input")
+    # Use both gains (resize rounding can make them slightly different).
+    lb_boxes = boxes.detach().float().cpu().numpy()
+    orig_boxes = lb_boxes.copy()
+    orig_boxes[:, 0::2] = ((lb_boxes[:, 0::2] - px) / gx).clip(0, w)
+    orig_boxes[:, 1::2] = ((lb_boxes[:, 1::2] - py) / gy).clip(0, h)
+    crops, geoms = [], []
+    for orig, lb, mask in zip(orig_boxes.tolist(), lb_boxes.tolist(), masks.detach().cpu().numpy(), strict=True):
+        box = tuple(orig)
+        crops.append(crop_mask_guided_roi_rgb(
+            image_rgb, box, letterbox_mask=mask, mask_indices=(rows, cols), bg_alpha=bg_alpha,
+        ))
+        if intrinsic:
+            # Contour area is measured in mask pixels, not in 640-input pixels.
+            mask_box = (lb[0] * sx, lb[1] * sy, lb[2] * sx, lb[3] * sy)
+            geoms.append(compute_intrinsic_mask_geom_features(
+                box, letterbox_mask=mask, letterbox_box_xyxy=mask_box,
+            ))
+        else:
+            geoms.append(compute_geom_features(box, w, h))
+    return np.stack(crops), np.stack(geoms)
 
 
 class ClassBalancedFocalLoss(nn.Module):
@@ -427,10 +490,18 @@ def match_stage1_21_probs(
     # End2end top-k format: (k, 6 + nm) with [x1, y1, x2, y2, conf, cls, mask_coeff...].
     if topk_anchor_idx_i is None:
         raise ValueError("topk_anchor_idx_i is required for end2end det_native format")
+    # Some Ultralytics releases return per-image (K,), others (K, 1).
+    if topk_anchor_idx_i.shape not in ((len(det_native_i),), (len(det_native_i), 1)):
+        raise ValueError("Expected one anchor index per end-to-end prediction")
+    anchors = topk_anchor_idx_i.reshape(-1)
     keep_mask = det_native_i[:, 4] > conf_thres
     kept_rows = keep_mask.nonzero(as_tuple=False).view(-1)[:max_det]
-    if len(kept_rows) == n_pred:
-        cand_anchors = topk_anchor_idx_i[kept_rows, 0]
+    if (
+        len(kept_rows) == n_pred
+        and torch.equal(det_native_i[kept_rows, 5], pred["cls"])
+        and torch.equal(det_native_i[kept_rows, :4], pred["bboxes"])
+    ):
+        cand_anchors = anchors[kept_rows]
         cand_scores = s21_all_i[cand_anchors]
         if torch.allclose(
             cand_scores.max(dim=1).values.to(pred["conf"].device),
@@ -450,5 +521,5 @@ def match_stage1_21_probs(
     best_err = cost[torch.arange(n_pred, device=cost.device), best_native_idx]
     if float(best_err.max().item()) > 1.0:
         raise RuntimeError(f"Failed to align end2end Stage-1 21-class rows (max cost={float(best_err.max().item()):.4f})")
-    matched_anchors = topk_anchor_idx_i[best_native_idx.to(topk_anchor_idx_i.device), 0]
+    matched_anchors = anchors[best_native_idx.to(anchors.device)]
     return s21_all_i[matched_anchors]

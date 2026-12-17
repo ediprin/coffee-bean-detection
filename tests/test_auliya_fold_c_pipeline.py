@@ -192,13 +192,17 @@ def test_resolve_verified_fold_c_checkpoints(tmp_path):
     v3_root = tmp_path / "v3"
     for s in (0, 1, 2):
         arm = v3_root / f"seed_{s}" / gc_eval.ROI_V3_ARM
-        (arm / "evaluation_grid2").mkdir(parents=True)
+        (arm / gc_eval.ROI_EVAL_DIR).mkdir(parents=True)
         ckpt = arm / "best_roi_v3.pt"
         ckpt.write_bytes(f"v3-seed-{s}".encode())
-        (arm / "evaluation_grid2/summary.json").write_text(
+        (arm / gc_eval.ROI_EVAL_DIR / "summary.json").write_text(
             json.dumps(
                 {
                     "test_images_accessed": False,
+                    "roi_mask_mapping": gc_eval.ROI_MASK_MAPPING,
+                    "seed": s,
+                    "policy": "ISO",
+                    "bg_alpha": gc_eval.BG_ALPHA,
                     "stage1_ckpt_sha256": s1_sha,
                     "roi_v3_ckpt_sha256": _sha256(ckpt),
                     "best_val_rule": "lin_70",
@@ -210,3 +214,11 @@ def test_resolve_verified_fold_c_checkpoints(tmp_path):
     out_ckpt, out_sha, policy, ckpts, best_rule = gc_eval.resolve_verified_fold_c_checkpoints(s1_dir, v3_root)
     assert out_ckpt == s1_ckpt and out_sha == s1_sha and policy == "ISO" and best_rule == "lin_70"
     assert set(ckpts) == {0, 1, 2}
+
+    # Legacy or mixed-version validation summaries must not be used to freeze Group C.
+    summary = arm / gc_eval.ROI_EVAL_DIR / "summary.json"
+    payload = json.loads(summary.read_text())
+    for key, wrong in (("roi_mask_mapping", None), ("policy", "NONE"), ("bg_alpha", 1.0), ("seed", 0)):
+        summary.write_text(json.dumps({**payload, key: wrong}))
+        with pytest.raises(ValueError, match="Seed 2"):
+            gc_eval.resolve_verified_fold_c_checkpoints(s1_dir, v3_root)
