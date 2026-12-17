@@ -16,6 +16,7 @@ ROI_PROTOCOL = "auliya-official-fold-a-two-stage-roi-v1"
 ROI_SIZE = 224
 CONTEXT_PAD = 0.14
 GEOM_DIM = 4
+INTRINSIC_GEOM_DIM = 4
 NUM_CLASSES = 21
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
@@ -85,6 +86,61 @@ def compute_geom_features(box_xyxy: tuple[float, float, float, float], img_w: in
             math.log(major_frac + 1e-4),
             math.log(minor_frac + 1e-4),
             math.log(major / minor),
+        ],
+        dtype=np.float32,
+    )
+
+
+def compute_intrinsic_mask_geom_features(
+    box_xyxy: tuple[float, float, float, float],
+    *,
+    polygon_xy: np.ndarray | None = None,
+    letterbox_mask: np.ndarray | None = None,
+    letterbox_box_xyxy: tuple[float, float, float, float] | None = None,
+) -> np.ndarray:
+    """Zoom-, translation-, and rotation-invariant intrinsic shape features for an object."""
+    x1, y1, x2, y2 = box_xyxy
+    w = max(1.0, float(x2) - float(x1))
+    h = max(1.0, float(y2) - float(y1))
+    major = max(w, h)
+    minor = min(w, h)
+    aspect_log = math.log(major / minor)
+
+    box_area = w * h
+    fill_ratio = 1.0
+    circularity = (4.0 * math.pi * box_area) / max(1.0, (2.0 * (w + h)) ** 2)
+    solidity = 1.0
+
+    cnt: np.ndarray | None = None
+    ref_area = box_area
+    if polygon_xy is not None and len(polygon_xy) >= 3:
+        cnt = polygon_xy.astype(np.float32).reshape(-1, 1, 2)
+    elif letterbox_mask is not None and letterbox_box_xyxy is not None:
+        lx1, ly1, lx2, ly2 = letterbox_box_xyxy
+        lw = max(1.0, float(lx2) - float(lx1))
+        lh = max(1.0, float(ly2) - float(ly1))
+        ref_area = lw * lh
+        binary = (letterbox_mask > 0.5).astype(np.uint8)
+        contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if contours:
+            cnt = max(contours, key=cv2.contourArea)
+
+    if cnt is not None and len(cnt) >= 3:
+        area = float(cv2.contourArea(cnt))
+        perim = float(cv2.arcLength(cnt, True))
+        hull = cv2.convexHull(cnt)
+        hull_area = float(cv2.contourArea(hull))
+        if area > 0.0 and perim > 0.0 and hull_area > 0.0:
+            fill_ratio = min(max(area / max(1e-3, ref_area), 1e-4), 1.5)
+            circularity = min(max((4.0 * math.pi * area) / max(1e-3, perim * perim), 1e-4), 1.5)
+            solidity = min(max(area / max(1e-3, hull_area), 1e-4), 1.5)
+
+    return np.array(
+        [
+            aspect_log,
+            math.log(fill_ratio + 1e-4),
+            math.log(circularity + 1e-4),
+            math.log(solidity + 1e-4),
         ],
         dtype=np.float32,
     )
@@ -244,7 +300,13 @@ def normalize_roi_batch(crops_uint8: np.ndarray, device: torch.device | str) -> 
 class ROIFineGrainedClassifier(nn.Module):
     """ConvNeXt-Tiny visual encoder fused with explicit normalized object-size MLP."""
 
-    def __init__(self, num_classes: int = NUM_CLASSES, pretrained: bool = True, dropout: float = 0.25) -> None:
+    def __init__(
+        self,
+        num_classes: int = NUM_CLASSES,
+        pretrained: bool = True,
+        dropout: float = 0.25,
+        geom_dim: int = GEOM_DIM,
+    ) -> None:
         super().__init__()
         weights = models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1 if pretrained else None
         backbone = models.convnext_tiny(weights=weights)
@@ -252,8 +314,8 @@ class ROIFineGrainedClassifier(nn.Module):
         backbone.classifier = nn.Sequential(backbone.classifier[0], backbone.classifier[1])
         self.backbone = backbone
         self.geom_mlp = nn.Sequential(
-            nn.LayerNorm(GEOM_DIM),
-            nn.Linear(GEOM_DIM, 64),
+            nn.LayerNorm(geom_dim),
+            nn.Linear(geom_dim, 64),
             nn.GELU(),
             nn.Linear(64, 64),
             nn.GELU(),
