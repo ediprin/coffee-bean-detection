@@ -10,7 +10,7 @@ from hmr_bc_train import pixels
 from coffee_detector.auliya_roi_classifier import crop_mask_guided_roi_rgb
 
 
-def build(b):
+def build(b, *, full_size=False):
     cv2.setNumThreads(1)
     chunks = []
     for k, path in enumerate(sorted((b / "proposals").glob("*.npz"))):
@@ -36,11 +36,13 @@ def build(b):
             if not np.array_equal(crop(rgb), z["raw"]):
                 raise ValueError(f"Unmatched box transformation at {key}")
             low = cv2.resize(cv2.resize(rgb, (nw, nh)), (w, h))
-            chunks.append(pixels(crop(low)))
+            chunks.append(crop(low) if full_size else pixels(crop(low)))
             if k % 100 == 0:
                 print(k, flush=True)
     combined = np.concatenate(chunks)
     print(combined.shape)
+    if full_size:
+        return combined
     np.save(b / "lowraw_proposals.npy", combined)
 
 

@@ -12,9 +12,9 @@ from scipy.optimize import linear_sum_assignment
 from coffee_detector.auliya_roi_classifier import extract_gt_instances_from_label
 
 
-def locate(root, d):
+def locate(root, d, folder="cache/hm_iso"):
     matched = []
-    for file in sorted((root / "cache/hm_iso").glob("*.npz")):
+    for file in sorted((root / folder).glob("*.npz")):
         with np.load(file) as z:
             image = str(z["key"])
             f = root / "dev" / image
