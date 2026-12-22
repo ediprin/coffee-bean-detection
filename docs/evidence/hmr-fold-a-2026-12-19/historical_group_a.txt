@@ -1,0 +1,5 @@
+STAGE1_TOP1 | cocok18 1125, salah kelas 744, luput 35, benar 381 | FP tanpa pasangan semua kelas 10 | Macro-F1(18) 29.87563–30.15264%
+V2_SEED0_LIN55 | cocok18 1143, salah kelas 473, luput 17, benar 670 | FP tanpa pasangan semua kelas 21 | Macro-F1(18) 56.11597–56.92340%
+V2_SEED1_LIN55 | cocok18 1136, salah kelas 473, luput 24, benar 663 | FP tanpa pasangan semua kelas 24 | Macro-F1(18) 55.86940–56.76670%
+V2_SEED2_LIN55 | cocok18 1139, salah kelas 468, luput 21, benar 671 | FP tanpa pasangan semua kelas 36 | Macro-F1(18) 55.20996–56.55613%
+Rerata LIN55 55.73178–56.74874% | selisih 25.57914 hingga 26.87311 poin
