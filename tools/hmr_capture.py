@@ -21,7 +21,19 @@ from coffee_detector.experiments.compare_auliya_mask2 import _metrics
 
 
 def capture(
-    data, weights, out, device, policy, size, with_roi, fingerprints=None, grid=None
+    data,
+    weights,
+    out,
+    device,
+    policy,
+    size,
+    with_roi,
+    fingerprints=None,
+    grid=None,
+    *,
+    agnostic=True,
+    batch_size=4,
+    nms=None,
 ):
     if ultralytics.__version__ != "8.4.210":
         raise ValueError("Use ultralytics==8.4.210")
@@ -139,24 +151,28 @@ def capture(
         split="val",
         imgsz=size,
         mask_ratio=(grid or (4 if size == 1280 else 2)),
-        batch=4,
+        batch=batch_size,
         workers=0,
         device=device,
         half=False,
         conf=0.001,
         iou=0.7,
         max_det=300,
-        agnostic_nms=True,
+        agnostic_nms=agnostic,
         plots=False,
         save_txt=False,
         save_json=False,
         project=str(out),
         name="log",
+        **({"nms": nms} if nms is not None else {}),
     )
     if len(seen) != len(paths) or set(seen) != set(paths.values()):
         raise ValueError("Incomplete evaluation")
     report = {
         "count": len(seen),
+        "agnostic_nms": agnostic,
+        "batch": batch_size,
+        "nms": nms,
         "mask_ratio": grid or (4 if size == 1280 else 2),
         "size": size,
         "policy": policy,
