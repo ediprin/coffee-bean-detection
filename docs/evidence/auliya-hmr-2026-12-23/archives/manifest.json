@@ -1,0 +1,74 @@
+{
+  "fold-a": {
+    "archive": "HMR_Auliya_Fold_A.zip",
+    "sha256": "8afa190deafa7fe7871c390c27a840b5e076d416eb221aa158722a98d9c04be1",
+    "bytes": 3659975,
+    "members": 488,
+    "parts": [
+      {
+        "file": "HMR_Auliya_Fold_A.zip",
+        "bytes": 3659975,
+        "sha256": "8afa190deafa7fe7871c390c27a840b5e076d416eb221aa158722a98d9c04be1"
+      }
+    ]
+  },
+  "bc": {
+    "archive": "HMR_Audit_BC.zip",
+    "sha256": "24f5a4be6a3740137e5b4a28fd9f756751bd7ec39b0e96c37043548dba6758e4",
+    "bytes": 16895400,
+    "members": 607,
+    "parts": [
+      {
+        "file": "HMR_Audit_BC.zip.001",
+        "bytes": 10485760,
+        "sha256": "19bccf3260d8f20122c0a0b7c27ff0c9246842fb2a6b9ff1728f1db00a5ab075"
+      },
+      {
+        "file": "HMR_Audit_BC.zip.002",
+        "bytes": 6409640,
+        "sha256": "428d14b59b38ae09081e9b90113fd3373cafdaa77e237239fbd1694d71777508"
+      }
+    ]
+  },
+  "local": {
+    "archive": "Replikasi_Lubang_BC.zip",
+    "sha256": "a0fb840a4eb63fe1a85df8bdddcd6c9304b5ea63cad380c15d27689a08f2efc3",
+    "bytes": 20349263,
+    "members": 527,
+    "parts": [
+      {
+        "file": "Replikasi_Lubang_BC.zip.001",
+        "bytes": 10485760,
+        "sha256": "b7e25cfcf5a22a0bc987d6f8c96c07a6b2325157f26e5e7ec0004da1db3e2d47"
+      },
+      {
+        "file": "Replikasi_Lubang_BC.zip.002",
+        "bytes": 9863503,
+        "sha256": "50127a8def0fd7230fe347a0ab8f7e9ecdf03639f0ec4fc5fdf4c46f4f53663e"
+      }
+    ]
+  },
+  "convnext": {
+    "archive": "Replikasi_ConvNeXt_BC.zip",
+    "sha256": "3c488d25e814a98101ed4dbf169106e8cfbb58953d2e3970afd8f91565b3896b",
+    "bytes": 30868575,
+    "members": 573,
+    "parts": [
+      {
+        "file": "Replikasi_ConvNeXt_BC.zip.001",
+        "bytes": 10485760,
+        "sha256": "9d4a24d6df4291773cd47ee81ab6d5c529477d158ccaae57a11a786dc09d8df0"
+      },
+      {
+        "file": "Replikasi_ConvNeXt_BC.zip.002",
+        "bytes": 10485760,
+        "sha256": "bbbf9fae63bf02d8fac783f0cb854fc20dfd740e6e60f0b5e0a0bf6d64366201"
+      },
+      {
+        "file": "Replikasi_ConvNeXt_BC.zip.003",
+        "bytes": 9897055,
+        "sha256": "ee3652b7c37fa5e10759dbd492b19220232c32aed8d62e1cde27e63ca21cda14"
+      }
+    ]
+  }
+}

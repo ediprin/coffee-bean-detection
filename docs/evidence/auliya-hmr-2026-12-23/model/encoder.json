@@ -1,0 +1,40 @@
+{
+  "weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+  "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+  "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "torch": "2.10.0+cpu",
+  "torchvision": "0.25.0+cpu",
+  "normalization": [
+    [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  ],
+  "crop": "RGB 224x224 full field, no mask attenuation, no second resize/center crop",
+  "feature": "post-pooling LayerNorm, 768 variables",
+  "device": "cpu",
+  "B": {
+    "n": 1241,
+    "input_sha256": "21479d41bc550e56c3b2aed542280d893120992d6eeef74d6dce77287758fdb4",
+    "embedding_sha256": "73b73672ffd1495b7c7eb7c56a0e6a39679421fe0f3ad1c387e6862796160efa",
+    "seconds": 81.10799448400007
+  },
+  "C": {
+    "n": 1265,
+    "input_sha256": "6957b6179a44f43ee68e2ac0124d9c8c5331b4bcdbb652ca1fec01e07fb741da",
+    "embedding_sha256": "bdab506664afae421d38c793f6f0a1eeeb66c6368fbfafb4c38dec11699ade69",
+    "seconds": 78.42690745099992
+  },
+  "P": {
+    "n": 1337,
+    "input_sha256": "4ba4803f004c602ba98ba72ea87ea01b117bdd9707c411fc5001ffb21181acc8",
+    "embedding_sha256": "dff52a44aba2e29581ff84766bda7f176f73bae904630422a4efb50e019412f4",
+    "seconds": 80.91034358099989
+  }
+}
