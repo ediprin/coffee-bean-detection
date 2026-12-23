@@ -1,0 +1,15 @@
+          correct  macro_f1   mask18  agn_mask  found  missed  wrong
+mode
+YOLO640     270.0   0.88700  0.83622   0.93488  300.0     2.0   30.0
+YOLO1280    100.0   0.36477  0.30995   0.89578  275.0    27.0  175.0
+MIX640      281.0   0.91942  0.87577   0.93270  300.0     2.0   19.0
+ROI640      274.0   0.89633  0.85759   0.92989  300.0     2.0   26.0
+       ref  macro_f1_pp  macro_f1_lo  macro_f1_hi
+0  YOLO640     -52.2222     -56.7955     -46.3451
+1   MIX640     -55.4649     -60.9892     -50.7004
+2   ROI640     -53.1551     -58.8032     -47.9696
+group        case  common   n  larger  equal  smaller  p_larger     lo     hi
+  all all_changes     275 167   149.0    0.0     18.0    0.8922 0.8163 0.9457
+    B all_changes     116  66    58.0    0.0      8.0    0.8788 0.7524 0.9596
+    C all_changes     159 101    91.0    0.0     10.0    0.9010 0.8001 0.9632
+Verified bc_iso 119 photos, 376 annotations, 302 main objects, 13 result files.

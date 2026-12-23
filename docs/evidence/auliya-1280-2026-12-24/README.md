@@ -63,3 +63,13 @@ Pada 52 objek kulit kopi yang mempunyai pasangan di kedua resolusi, hanya 29 tet
 ```bash
 python tools/hmr_res1280_scale.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs/train.csv "$D/results/bc_iso/objects.csv" outputs/check_scale_bc
 ```
+
+## Pemeriksaan replikasi dan seed
+
+[Audit seed detektor](DETECTOR_SEEDS.md) memeriksa satu checkpoint T1_HAAR. Dua seed detektor tambahan masih memerlukan pelatihan. Gunakan perintah berikut setelah memulihkan paket geometry ke folder kosong seperti di atas. Untuk setiap kelompok, pemeriksa mengulang evaluasi dan diagnosis skala dari keluaran model. Ia membandingkan delapan berkas evaluasi dan lima berkas diagnosis dengan hasil terbitan. Toleransi absolut dan relatif tabel CSV adalah 10⁻⁶. Matriks dan tipe datanya harus identik. Pengulangan ini menguji perhitungan metrik dari prediksi yang disimpan, tanpa melatih model atau memproses foto lagi.
+
+```bash
+python tools/hmr_res1280_verify.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs "$D" outputs/replay_bc --splits bc_iso
+```
+
+[Catatan verifikasi B+C](verification/bc_iso.txt) mencakup 119 foto, 376 anotasi dan 302 objek utama.
