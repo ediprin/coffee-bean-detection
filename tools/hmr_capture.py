@@ -36,6 +36,7 @@ def capture(
     nms=None,
     test_paths=None,
     record_gt_boxes=False,
+    resume=None,
 ):
     if ultralytics.__version__ != "8.4.210":
         raise ValueError("Use ultralytics==8.4.210")
@@ -49,6 +50,25 @@ def capture(
     seen = []
 
     class Capture(pipeline.validator_for(policy, allowed=paths)):
+        def get_dataloader(self, dataset_path, batch_size):
+            loader = super().get_dataloader(dataset_path, batch_size)
+            if resume is None:
+                return loader
+            if not (
+                size == 1280
+                and grid == 2
+                and policy == "ISO"
+                and record_gt_boxes
+                and not with_roi
+                and batch_size == 4
+                and agnostic
+                and nms is None
+            ):
+                raise ValueError("Resumption limited to the 1280 control")
+            from hmr_res1280_resume import ContinueLoader
+
+            return ContinueLoader(loader, self, paths, resume[0], out, seen, resume[1])
+
         def preprocess(self, batch):
             self.rgb = (
                 batch["img"]
@@ -189,6 +209,9 @@ def capture(
         "names": model.names,
         "metrics": _metrics(metrics),
     }
+    if resume is not None:
+        report["resumed_images"] = resume[1]
+        report["metrics"].pop("runtime_ms_per_image", None)
     (out / "index.json").write_text(json.dumps(report, indent=2))
     print(out.name, report["metrics"]["mask_map50_95_18"], flush=True)
 

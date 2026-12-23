@@ -18,7 +18,7 @@ from coffee_detector.experiments.prepare_auliya_group_a_test import (
 )
 
 
-def run(data_dir, weights, split_file, name, root):
+def run(data_dir, weights, split_file, name, root, resume=None):
     if not __debug__ or _sha256(weights) != T1_HAAR_SHA:
         raise ValueError("Check runtime or detector hash")
     is_a = name == "group_a"
@@ -56,6 +56,7 @@ def run(data_dir, weights, split_file, name, root):
         agnostic=True,
         batch_size=4,
         record_gt_boxes=True,
+        resume=resume,
     )
     index, files, rows = cached(cache)
     assert len(rows) == len(images)
@@ -99,8 +100,19 @@ if __name__ == "__main__":
     p.add_argument("name", choices=("group_a", "bc_iso"))
     p.add_argument("out", type=Path)
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--resume-from", type=Path)
+    p.add_argument("--count", type=int)
     args = p.parse_args()
+    if (args.count is None) != (args.resume_from is None):
+        p.error("Give both resume arguments together")
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
     cv2.setNumThreads(1)
-    run(args.data.resolve(), args.weights, args.manifest, args.name, args.out.resolve())
+    run(
+        args.data.resolve(),
+        args.weights,
+        args.manifest,
+        args.name,
+        args.out.resolve(),
+        (args.resume_from, args.count) if args.resume_from else None,
+    )
