@@ -1,10 +1,10 @@
 # Eksperimen deteksi cacat biji kopi Auliya
 
-**Arsip 23 Desember 2026** · YOLO26-Seg, klasifikasi per objek dan generalisasi antarkelompok.
+**Arsip 23–24 Desember 2026** · YOLO26-Seg, klasifikasi per objek dan generalisasi antarkelompok.
 
 [Laporan ConvNeXt](ConvNeXt_Cacat_Kopi_BC.pdf) · [Audit biji berlubang](Audit_Lubang_BC.pdf) · [Tabel transfer](convnext/transfer_summary.csv) · [Notebook GPU](HMR_Auliya_GPU.ipynb) · [Kepala klasifikasi Ridge](model/)
 
-Keempat paket disimpan sesuai isi dan urutan byte ketika dibuat. Catatan tentang status Git di dalam ZIP merujuk pada waktu pembuatan arsip lokal. Untuk status publikasi, lihat riwayat cabang ini.
+Kedelapan paket disimpan sesuai isi dan urutan byte ketika dibuat. Catatan tentang status Git di dalam ZIP merujuk pada waktu pembuatan arsip lokal. Untuk status publikasi, lihat riwayat cabang ini.
 
 ## Isi penelitian
 
@@ -14,8 +14,12 @@ Keempat paket disimpan sesuai isi dan urutan byte ketika dibuat. Catatan tentang
 | Generalisasi antara B dan C | [Laporan](../../HMR_Generalisasi_BC.md) · [Tabel](../hmr-bc-2026-12-19/) | `bc` |
 | Kontras lokal dan subkelas biji berlubang | [Metode](../../AULIYA_LOCAL_REPLAY_2026-12-23.md) · [Tabel](local/) | `local` |
 | ConvNeXt-Tiny, MLP, ridge dan kontrol urutan arah | [Protokol](../../AULIYA_CONVNEXT_PROTOCOL_2026-12-23.md) · [Replikasi](../../AULIYA_CONVNEXT_REPLAY_2026-12-23.md) · [Tabel](convnext/) | `convnext` |
+| Ablasi kontras lokal dan resolusi pada B+C | [Laporan](Ablasi_Kontras_Resolusi_BC.pdf) · [Tabel](ablasi/) | `ablasi` |
+| Haar dan MASK2 pada Fold A | [Laporan](Uji_Haar_MASK2_Fold_A.pdf) · [Tabel](fold-a-haar/) | `fold-a-haar` |
+| Uji silang ROI v2 dan evaluasi Grup A | [Laporan](Uji_Silang_ROI_v2.pdf) · [Tabel](cross/) | `cross` |
+| Geometri, resolusi dan fusi skor kelas | [Laporan](Geometri_dan_Fusi_ROI.pdf) · [Tabel](geometry/) | `geometry` |
 
-[Skrip Python](../../../tools/) dan [pengujian](../../../tests/) mengikuti urutan keempat tahap. [Audit historis Grup A](../../../tools/audit_macro_f1_grup_a.py) memakai keluaran lama sebelum koreksi ROI. Hasilnya harus dibedakan dari eksperimen pengembangan B dan C.
+[Skrip Python](../../../tools/) dan [pengujian](../../../tests/) mengikuti urutan delapan tahap. [Audit historis Grup A](../../../tools/audit_macro_f1_grup_a.py) memakai keluaran lama sebelum koreksi ROI. Hasilnya harus dibedakan dari eksperimen pengembangan B dan C.
 
 ## Memulihkan paket
 
@@ -26,9 +30,15 @@ python docs/evidence/auliya-hmr-2026-12-23/restore.py --verify-only
 python docs/evidence/auliya-hmr-2026-12-23/restore.py all --extract
 ```
 
-Perintah kedua membuat empat ZIP dan empat folder di `outputs/auliya-hmr/`. Gunakan `convnext` sebagai pengganti `all` untuk memulihkan studi terbaru saja. Hilangkan `--extract` jika hanya memerlukan ZIP. Untuk pengulangan ekstraksi, pilih direktori baru dengan `--out`.
+Perintah kedua membuat delapan ZIP dan delapan folder di `outputs/auliya-hmr/`. Gunakan `geometry` sebagai pengganti `all` untuk memulihkan studi terbaru saja. Hilangkan `--extract` jika hanya memerlukan ZIP. Untuk pengulangan ekstraksi, pilih direktori baru dengan `--out`.
 
-[Manifest](archives/manifest.json) mencatat ukuran dan SHA-256 setiap bagian serta setiap arsip lengkap. Tiga ZIP disimpan sebagai bagian berurutan hingga 10 MiB. Skrip memeriksa seluruh bagian, ZIP gabungan dan daftar SHA-256 berkas di dalam ZIP. Jangan membuka potongan 001 secara terpisah. Bukti yang ditampilkan di luar arsip juga dapat diperiksa melalui `sha256sum -c SHA256SUMS.txt` dari direktori ini.
+[Manifest](archives/manifest.json) mencatat ukuran dan SHA-256 setiap bagian serta setiap arsip lengkap. Enam ZIP disimpan sebagai bagian berurutan hingga 10 MiB. Skrip memeriksa seluruh bagian, ZIP gabungan dan daftar SHA-256 berkas di dalam ZIP. Jangan membuka potongan 001 secara terpisah. Bukti yang ditampilkan di luar arsip juga dapat diperiksa melalui `sha256sum -c SHA256SUMS.txt` dari direktori ini.
+
+## Deteksi dan klasifikasi ulang pada Fold A
+
+[Tabel per aturan](geometry/fusion_means.csv) · [Per kelas](geometry/by_class.csv) · [Uji geometri](geometry/total_flips.csv) · [Batas klaim](../../AULIYA_GEOMETRI_HASIL_2026-12-23.md)
+
+Pada satu checkpoint YOLO26s-Seg T1_HAAR, Macro-F1 kelompok A untuk 18 kelas mencapai 30,07% pada detektor langsung, 55,76% dengan fusi dan 61,27% ketika skor kelas ditentukan oleh ROI. Pada validasi B+C, angkanya 88,70%, 91,94% dan 89,63%. Tiga seed mengulang pengklasifikasi. Grup A sudah dipakai dalam audit eksploratif. Periksa kedua jenis lubang secara terpisah.
 
 ## Hasil B ke C dengan skor YOLO tetap
 
@@ -51,4 +61,4 @@ Dua baris pertama berasal dari [hasil lokal](local/means.csv) dengan tugas `fixe
 - [Commit dasar](https://github.com/ediprin/coffee-bean-detection/commit/3296fd4b7741790a06b2f078566b6f5270117b87) dari cabang `codex/fix-auliya-roi-grid`.
 - [Protokol pilot](protocol_BC.md) dan [evaluasi detektor historis](result_BC.md) memuat sumber data Auliya dan peran setiap kelompok. Foto contoh dan ilustrasi berasal dari data pengembangan Auliya. Rujuk [rekaman sumber](https://zenodo.org/records/24346584) dan [ekspor terkait](https://universe.roboflow.com/yudha-workspace/primer-robusta_sni_dataset-pwzyy/dataset/2) untuk atribusi serta ketentuan penggunaan.
 - Bobot klasifikator yang dihasilkan dalam studi, fitur, prediksi per objek, perintah uji dan patch berada di paket masing-masing. Berkas [ridge_B.npz](model/ridge_B.npz) dan [ridge_B.json](model/ridge_B.json) dipakai berpasangan dengan [skrip inferensi](../../../tools/hmr_convnext_predict.py).
-- Dataset mentah penuh, checkpoint YOLO historis di Drive dan bobot dasar ImageNet berada di luar empat paket. Ekstraksi ulang dari foto memerlukan sumber yang disebut dalam protokol. Replikasi dari fitur tersimpan dapat berjalan tanpa mengunduh bobot dasar. [Metadata encoder](model/encoder.json) mencantumkan URL bobot dan SHA-256.
+- Dataset mentah penuh, checkpoint YOLO historis di Drive dan bobot dasar ImageNet berada di luar delapan paket. Ekstraksi ulang dari foto memerlukan sumber yang disebut dalam protokol. Replikasi dari fitur tersimpan dapat berjalan tanpa mengunduh bobot dasar. [Metadata encoder](model/encoder.json) mencantumkan URL bobot dan SHA-256.

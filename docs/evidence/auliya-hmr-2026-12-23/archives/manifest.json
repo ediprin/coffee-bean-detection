@@ -70,5 +70,102 @@
         "sha256": "ee3652b7c37fa5e10759dbd492b19220232c32aed8d62e1cde27e63ca21cda14"
       }
     ]
+  },
+  "ablasi": {
+    "archive": "Replikasi_Ablasi_BC.zip",
+    "sha256": "711f60171364ade22911c3b28e2f481e90cabd84fa4eea9b3f316669c7c0f065",
+    "bytes": 38675320,
+    "members": 532,
+    "parts": [
+      {
+        "file": "Replikasi_Ablasi_BC.zip.001",
+        "bytes": 10485760,
+        "sha256": "eaf57784deb1200236867bcf4de7106e2d3610e62837219db4a59c4bd87f8c52"
+      },
+      {
+        "file": "Replikasi_Ablasi_BC.zip.002",
+        "bytes": 10485760,
+        "sha256": "049bd7cc4888751e9f5c66af7f2f0bb2cb6b24d11e7a0893c850115f3b5bbf06"
+      },
+      {
+        "file": "Replikasi_Ablasi_BC.zip.003",
+        "bytes": 10485760,
+        "sha256": "87ac667b0c60a5973328416472990a2166679061d85f8c37c55e69a50668f8a4"
+      },
+      {
+        "file": "Replikasi_Ablasi_BC.zip.004",
+        "bytes": 7218040,
+        "sha256": "87f2862a61b6bf55e4ddc63a5d58fba47f0ea6db01fdd7637193391999860509"
+      }
+    ]
+  },
+  "fold-a-haar": {
+    "archive": "Replikasi_Haar_MASK2_Fold_A.zip",
+    "sha256": "86084d85daf358e4bd175fb16ba887d7dc5b1c42c72eb4628cccf296a4a682aa",
+    "bytes": 29940471,
+    "members": 540,
+    "parts": [
+      {
+        "file": "Replikasi_Haar_MASK2_Fold_A.zip.001",
+        "bytes": 10485760,
+        "sha256": "6bb364c3a2969c483a99ddb1ba90fc2a01d53213a66aace634ebcd3642b717ca"
+      },
+      {
+        "file": "Replikasi_Haar_MASK2_Fold_A.zip.002",
+        "bytes": 10485760,
+        "sha256": "92ab6ede00eb8667c73512c850432d6c97cc4d1de71bfff930014dfb4b2530bc"
+      },
+      {
+        "file": "Replikasi_Haar_MASK2_Fold_A.zip.003",
+        "bytes": 8968951,
+        "sha256": "c963cd70a67190d5acdb06bab62a1ca927141becc08c94218e2c6f5b1b5ae75e"
+      }
+    ]
+  },
+  "cross": {
+    "archive": "Replikasi_Uji_Silang_ROI_v2.zip",
+    "sha256": "a71f85ef458dcf7e981569f48103e1565cd847700b352657259defbc7f4f24fd",
+    "bytes": 4706201,
+    "members": 574,
+    "parts": [
+      {
+        "file": "Replikasi_Uji_Silang_ROI_v2.zip",
+        "bytes": 4706201,
+        "sha256": "a71f85ef458dcf7e981569f48103e1565cd847700b352657259defbc7f4f24fd"
+      }
+    ]
+  },
+  "geometry": {
+    "archive": "Replikasi_Geometri_ROI.zip",
+    "sha256": "0a8770da40fc9ae4764e9be3207d2430a8b84537cdfb4b722ff2681f9178c53c",
+    "bytes": 43372647,
+    "members": 659,
+    "parts": [
+      {
+        "file": "Replikasi_Geometri_ROI.zip.001",
+        "bytes": 10485760,
+        "sha256": "454ea6829e8bebb88b05a432f093599dd3ff09b0929108c31a3c58755a374c6a"
+      },
+      {
+        "file": "Replikasi_Geometri_ROI.zip.002",
+        "bytes": 10485760,
+        "sha256": "fbbcc8fed2f333a37729e8d78cbbcd6685653e11202e57f9c81bf820af0ee9fa"
+      },
+      {
+        "file": "Replikasi_Geometri_ROI.zip.003",
+        "bytes": 10485760,
+        "sha256": "e43701fe571c68235774c79a459e931c3ee56b3340b66953ef55585de94afd5d"
+      },
+      {
+        "file": "Replikasi_Geometri_ROI.zip.004",
+        "bytes": 10485760,
+        "sha256": "abf03876952dbd4599f91fcbb45e701d553316f08011abf64157e5bc1ead7703"
+      },
+      {
+        "file": "Replikasi_Geometri_ROI.zip.005",
+        "bytes": 1429607,
+        "sha256": "b26866123653510355f0012e0cd6b0aa62196b9da3f63b024d76dd3dc2323e14"
+      }
+    ]
   }
 }
