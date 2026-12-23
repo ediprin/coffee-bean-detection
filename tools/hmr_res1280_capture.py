@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import cv2
@@ -11,6 +12,7 @@ import torch
 from auliya_group_a_oneshot_eval import T1_HAAR_SHA
 from hmr_capture import capture
 from hmr_replay import _sha256, audit
+from hmr_res1280_iso import cached_fields
 from hmr_score import cached, scores
 
 from coffee_detector.experiments.prepare_auliya_group_a_test import (
@@ -18,7 +20,7 @@ from coffee_detector.experiments.prepare_auliya_group_a_test import (
 )
 
 
-def run(data_dir, weights, split_file, name, root, resume=None):
+def run(data_dir, weights, split_file, name, root, resume=None, reuse=False):
     if not __debug__ or _sha256(weights) != T1_HAAR_SHA:
         raise ValueError("Check runtime or detector hash")
     is_a = name == "group_a"
@@ -43,21 +45,22 @@ def run(data_dir, weights, split_file, name, root, resume=None):
             raise ValueError("Photograph differs " + key)
     root.mkdir(parents=True, exist_ok=True)
     cache = root / ("cache_" + name)
-    capture(
-        data,
-        weights,
-        cache,
-        "cpu",
-        "ISO",
-        1280,
-        False,
-        grid=2,
-        test_paths=paths,
-        agnostic=True,
-        batch_size=4,
-        record_gt_boxes=True,
-        resume=resume,
-    )
+    with cached_fields(pipe) if reuse else nullcontext():
+        capture(
+            data,
+            weights,
+            cache,
+            "cpu",
+            "ISO",
+            1280,
+            False,
+            grid=2,
+            test_paths=paths,
+            agnostic=True,
+            batch_size=4,
+            record_gt_boxes=True,
+            resume=resume,
+        )
     index, files, rows = cached(cache)
     assert len(rows) == len(images)
     dims = []
@@ -74,6 +77,7 @@ def run(data_dir, weights, split_file, name, root, resume=None):
     assert abs(m["mask18"] - index["metrics"]["mask_map50_95_18"]) < 0.001
     dest = root / "inputs" / name
     dest.mkdir(exist_ok=False, parents=True)
+    index["iso_mask_cache"] = reuse
     index["manifest"] = _sha256(split_file)
     index["shapes"] = np.array(dims).tolist()
     (dest / "meta.json").write_text(json.dumps(index, indent=2) + "\n")
@@ -102,6 +106,7 @@ if __name__ == "__main__":
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--resume-from", type=Path)
     p.add_argument("--count", type=int)
+    p.add_argument("--reuse-masks", action="store_true")
     args = p.parse_args()
     if (args.count is None) != (args.resume_from is None):
         p.error("Give both resume arguments together")
@@ -115,4 +120,5 @@ if __name__ == "__main__":
         args.name,
         args.out.resolve(),
         (args.resume_from, args.count) if args.resume_from else None,
+        args.reuse_masks,
     )
