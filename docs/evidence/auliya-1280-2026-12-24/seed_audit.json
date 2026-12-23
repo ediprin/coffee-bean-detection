@@ -1,0 +1,50 @@
+{
+  "protocol": "t1-detector-seeds-fold-a",
+  "arm": "T1_HAAR",
+  "checkpoint_seed0": "a7bc86b802bdd4e7cdc506c5f8d2fb45735806dc826afa9d406ea103995e4cc2",
+  "verified_seed0_schedule": {
+    "epochs": 80,
+    "patience": 25,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "seed": 0,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "weight_decay": 0.0005,
+    "cos_lr": true,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.25,
+    "translate": 0.1,
+    "scale": 0.2,
+    "perspective": 0.0005,
+    "mosaic": 0.3,
+    "fliplr": 0.5,
+    "mixup": 0.0,
+    "mask_ratio": 2,
+    "deterministic": true,
+    "multi_scale": 0.0
+  },
+  "planned_detector_seeds": [
+    1,
+    2
+  ],
+  "reference_class": "HaarMask2Model",
+  "training_policy": "NONE",
+  "comparison_inference_policy": "ISO",
+  "development_contract": "a1bcb6e1c7d2be1266cb29cf18a1a47b4b9d5fd3e92ea52956f60a70639d5c05",
+  "gt_sha256": "bbc73168a76915be6dc3fab47370653174228ce1e96708a7fb81e72d485134d3",
+  "pretrained_required": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+  "bridge_checkpoint_required": "454670887bb0ee7a941d43af92cda3f31279aa384bbbd682a4c71b6de2be1dcb",
+  "source_sha": "be9ff942543e104d942205f1ec676e53a2a7298b0f6ca4ec5cba07f3adde9610",
+  "development_photos": {
+    "train": 676,
+    "validation": 119
+  },
+  "test_images_read_by_audit": false,
+  "trained_by_audit": false,
+  "ultralytics": "8.4.210",
+  "torch": "2.10.0+cpu",
+  "cuda_visible": false
+}
