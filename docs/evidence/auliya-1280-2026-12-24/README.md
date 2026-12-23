@@ -51,3 +51,15 @@ python tools/hmr_res1280_capture.py "$GROUP_A_DIR" "$T1" outputs/auliya-hmr/Repl
 ```
 
 Setiap segmen lengkap dan hasil analisis baru disimpan melalui commit lalu diverifikasi pada cabang riset GitHub. Perubahan urutan berkas, kelas atau kotak membatalkan proses pemulihan.
+
+## Perubahan label dan ukuran tipikal kelas
+
+Pemeriksaan [eksploratif](../../AULIYA_SKALA_OBJEK_2026-12-24.md) ini memakai median panjang sisi terpanjang kotak pada 2.130 anotasi latih B+C. Angka tersebut adalah ukuran dalam piksel pada skala 640. Dari 275 objek yang dipasangkan di kedua resolusi, 167 berubah label. Sebanyak 149 dari 167 perubahan (89,22%) mengarah ke kelas dengan median ukuran lebih besar pada data latih. Rentang pembobotan blok 95% adalah 81,63–94,57%. Arahnya sama di B (58/66) dan C (91/101). Pada 150 prediksi benar yang berubah menjadi salah, 136 beralih ke kelas yang cenderung lebih besar.
+
+Pada 52 objek kulit kopi yang mempunyai pasangan di kedua resolusi, hanya 29 tetap diprediksi sebagai kulit kopi pada keduanya. Sebanyak 21 dari 29 bergeser ke kategori lebih besar dan delapan tetap. Sebanyak 23 keluar dari keluarga kulit kopi. Untuk kulit tanduk, 40 dari 48 tetap dalam keluarga, tujuh bergeser naik dan 33 tetap. Ini bukti deskriptif tentang pergeseran label. Kausalitas, daya tahan lintas seed detektor dan performa setelah pelatihan resolusi tinggi belum ditentukan.
+
+[Tabel arah](results/scale_bc/directions.csv) · [Median latih](results/scale_bc/train_sizes.csv) · [Kategori kulit](results/scale_bc/husk_sizes.csv) · [Transisi per objek](results/scale_bc/object_shifts.csv)
+
+```bash
+python tools/hmr_res1280_scale.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs/train.csv "$D/results/bc_iso/objects.csv" outputs/check_scale_bc
+```

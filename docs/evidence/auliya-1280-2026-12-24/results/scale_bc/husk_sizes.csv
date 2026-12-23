@@ -1,0 +1,7 @@
+group,family,total,both_in_family,higher,lower,same,outside640,outside1280,left_family,entered_family
+all,coffee_husk,52,29,21,0,8,0,23,23,0
+all,parchment,48,40,7,0,33,1,8,7,0
+B,coffee_husk,20,8,4,0,4,0,12,12,0
+B,parchment,28,23,3,0,20,0,5,5,0
+C,coffee_husk,32,21,17,0,4,0,11,11,0
+C,parchment,20,17,4,0,13,1,3,2,0
