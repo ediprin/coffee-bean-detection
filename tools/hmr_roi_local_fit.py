@@ -42,7 +42,7 @@ def standardize(x, mu, sd):
 def read_local(d, folder, train_only=False):
     out = {}
     cols = None
-    for name in (PARTS[:1] if train_only else PARTS):
+    for name in PARTS[:1] if train_only else PARTS:
         check = TRAIN_HASH
         if name != "train":
             with np.load(d / name / "roi0.npz", allow_pickle=False) as r:
