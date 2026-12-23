@@ -1,0 +1,9 @@
+# Pembanding inferensi 1280 pada checkpoint yang sama
+
+Tujuan pengujian ini adalah menilai apakah pembesaran resolusi inferensi saja dapat menyamai klasifikasi ulang ROI pada data yang sama. Titik acuan 640 telah diketahui sebelum rancangan ini dibuat. Hasil Grup A bersifat eksploratif.
+
+- Gunakan T1_HAAR YOLO26s-Seg dengan MASK2 dan kebijakan ISO yang sama seperti uji geometri. Kunci bobot, 21 kelas, NMS lintas kelas, batch 4, mask_ratio 2, skor minimum 0,001 saat mengumpulkan kandidat, IoU NMS 0,70 dan batas 300. Bandingkan 640 dengan 1280 tanpa memperbarui bobot. Ini mengubah ukuran masukan sekaligus skala piksel filter dan rasterisasi mask.
+- Periksa 119 foto validasi B+C, lalu 1.351 foto Grup A yang sebelumnya telah diuji. Periksa SHA-256 foto sesuai manifest dan pasangan kelas per foto. Data di luar daftar tidak boleh ditambahkan. Nomor urut pengamatan di dalam foto mengikuti anotasi, bukan peringkat prediksi.
+- Ukuran utama adalah Macro-F1 kelas 0–17 dan jumlah objek benar dari semua anotasi utama, termasuk yang terlewat. Pertahankan skor operasi 0,25 dan IoU kotak 0,50. Tampilkan salah kelas, terlewat, tanpa pasangan, mask mAP50–95, AP tanpa membedakan kelas, kelas normal dan kedua kelas lubang.
+- Bandingkan 1280 langsung terhadap 640 langsung, 640 dengan fusi 45/55 dan 640 dengan keputusan ROI. Gunakan prediksi arsip 640 yang sudah diverifikasi ulang. Hitung pertukaran keputusan pada anotasi yang sama. Gunakan rentang deskriptif 5.000 pembobotan eksponensial berpasangan pada 71 blok B+C dan 1.351 foto A. Tiga seed ROI dirata-ratakan setelah penghitungan metrik. Jangan anggap ketiganya sebagai seed detektor.
+- Laporkan kedua kelompok secara terpisah tanpa mencari nilai ambang, bobot fusi atau ukuran yang paling menguntungkan. Pembanding ini hanya menjawab pertanyaan tentang perubahan ukuran saat inferensi. Pelatihan baru pada ukuran 1280, YOLO26l dan pengulangan seed detektor tetap membutuhkan eksperimen tersendiri.

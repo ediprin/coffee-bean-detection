@@ -35,6 +35,7 @@ def capture(
     batch_size=4,
     nms=None,
     test_paths=None,
+    record_gt_boxes=False,
 ):
     if ultralytics.__version__ != "8.4.210":
         raise ValueError("Use ultralytics==8.4.210")
@@ -112,6 +113,8 @@ def capture(
                     "boxes": p["bboxes"].cpu().numpy(),
                     "input_hw": self.input_hw,
                 }
+                if record_gt_boxes:
+                    d["gt_boxes"] = g["bboxes"].cpu().numpy()
                 if with_roi:
                     ids = torch.where(p["conf"] >= 0.05)[0]
                     rgb = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB)
