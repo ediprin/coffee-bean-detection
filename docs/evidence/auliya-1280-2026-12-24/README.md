@@ -34,3 +34,20 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 D=docs/evidence/auliya-1280-2026-12-24
 python tools/hmr_res1280_eval.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs "$D/inputs" bc_iso outputs/check_bc_iso
 ```
+
+## Pemulihan proses Grup A
+
+Setiap arsip di checkpoints menyimpan segmen prediksi 1280 berdasarkan urutan loader, indeks awal inklusif dan indeks akhir eksklusif. Arsip tidak memuat citra. Cakupan berbeda-beda menurut orientasi dan kelas sepanjang proses. Jangan menginterpretasikan potongan ini sebagai sampel acak atau sebagai angka pengujian final.
+
+```bash
+D=docs/evidence/auliya-1280-2026-12-24
+python tools/hmr_res1280_checkpoint.py "$D/inputs/order_group_a.csv" "$D/checkpoints" restore --out outputs/resume_a
+```
+
+Perintah di atas merekonstruksi dan memeriksa semua berkas dari indeks nol secara berurutan. Jika jumlah foto kurang dari 1.351, gunakan jumlah terverifikasi sebagai N. Lanjutkan dengan sumber foto, checkpoint dan manifest asli melalui skrip berikut. Jangan menjalankan perintah lanjutan jika seluruh foto sudah tersedia.
+
+```bash
+python tools/hmr_res1280_capture.py "$GROUP_A_DIR" "$T1" outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs/split.csv group_a outputs/continued --resume-from outputs/resume_a --count "$N" --reuse-masks
+```
+
+Setiap segmen lengkap dan hasil analisis baru disimpan melalui commit lalu diverifikasi pada cabang riset GitHub. Perubahan urutan berkas, kelas atau kotak membatalkan proses pemulihan.
