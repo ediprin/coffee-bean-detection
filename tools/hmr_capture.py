@@ -34,6 +34,7 @@ def capture(
     agnostic=True,
     batch_size=4,
     nms=None,
+    test_paths=None,
 ):
     if ultralytics.__version__ != "8.4.210":
         raise ValueError("Use ultralytics==8.4.210")
@@ -41,7 +42,7 @@ def capture(
     model = YOLO(str(weights), task="segment")
     head = model.model.model[-1]
     pipeline, _ = audit.load_pipeline()
-    paths = pipeline.paths_for(data, "val")
+    paths = pipeline.paths_for(data, "val") if test_paths is None else test_paths
     if fingerprints is not None and set(paths.values()) != set(fingerprints):
         raise ValueError("Unexpected validation membership")
     seen = []
@@ -124,22 +125,23 @@ def capture(
                     d["orig"], d["relative"] = predicted_roi_batch(
                         rgb, **opts, intrinsic=False
                     )
-                    _, d["shape"] = predicted_roi_batch(rgb, **opts, intrinsic=True)
-                    # The low-detail control uses the exact pre-filter RGB tensor, stripped of padding
-                    # and projected back to source coordinates to hold the box, mask, padding and
-                    # interpolation in the final ROI extraction fixed.
-                    (gy, gx), (px, py) = opts["ratio_pad"]
-                    h, w = rgb.shape[:2]
-                    low = self.rgb[i][
-                        int(py) : int(py) + round(h * gy),
-                        int(px) : int(px) + round(w * gx),
-                    ]
-                    d["low"], _ = predicted_roi_batch(
-                        cv2.resize(low, (w, h)), **opts, intrinsic=False
-                    )
-                    d["raw"], _ = predicted_roi_batch(
-                        rgb, **dict(opts, bg_alpha=1.0), intrinsic=False
-                    )
+                    if test_paths is None:
+                        _, d["shape"] = predicted_roi_batch(rgb, **opts, intrinsic=True)
+                        # The low-detail control uses the exact pre-filter RGB tensor, stripped of padding
+                        # and projected back to source coordinates to hold the box, mask, padding and
+                        # interpolation in the final ROI extraction fixed.
+                        (gy, gx), (px, py) = opts["ratio_pad"]
+                        h, w = rgb.shape[:2]
+                        low = self.rgb[i][
+                            int(py) : int(py) + round(h * gy),
+                            int(px) : int(px) + round(w * gx),
+                        ]
+                        d["low"], _ = predicted_roi_batch(
+                            cv2.resize(low, (w, h)), **opts, intrinsic=False
+                        )
+                        d["raw"], _ = predicted_roi_batch(
+                            rgb, **dict(opts, bg_alpha=1.0), intrinsic=False
+                        )
                     d["s1"] = self.probs[i][ids].cpu().numpy()
                 np.savez(out / f"{len(seen):05}.npz", **d)
                 seen.append(key)
@@ -148,7 +150,7 @@ def capture(
     metrics = model.val(
         validator=Capture,
         data=str(data),
-        split="val",
+        split="val" if test_paths is None else "test",
         imgsz=size,
         mask_ratio=(grid or (4 if size == 1280 else 2)),
         batch=batch_size,
@@ -170,6 +172,7 @@ def capture(
         raise ValueError("Incomplete evaluation")
     report = {
         "count": len(seen),
+        **({"split": "test"} if test_paths is not None else {}),
         "agnostic_nms": agnostic,
         "batch": batch_size,
         "nms": nms,

@@ -1,0 +1,10 @@
+# Pemutaran ulang Grup A setelah koreksi koordinat
+
+Pemeriksaan pascahoc terhadap uji 17 Desember. Hasil lama telah diketahui. Pemutaran ini mempertahankan konfigurasi tahap kedua yang diputuskan sebelum perhitungan ulang. Tidak ada penyetelan pada Grup A. Hanya pasangan langsung dan dua tahap yang memakai proposal sama yang dibandingkan. Gunakan arsip resmi dan metadata yang identitas SHA-256 serta pemisahan kelompoknya lolos validasi. Laporkan terpisah dari validasi B+C.
+
+- Tahap pertama menggunakan T1_HAAR (tensor HAAR_MASK2), kebijakan ISO (0,12 / 0 / 0,5), ukuran 640, batch 4, rasio mask 2, agnostic_nms aktif, ambang 0,001 dan IoU NMS 0,70. Audit kesesuaian terhadap arsip STAGE1_TOP1 per objek. Kondisi STAGE1_BASELINE historis memakai NMS berbeda.
+- Ambang proposal 0,05. ROI 224, latar 0,35 dan geometri relatif dengan pemetaan grid mask yang diperbaiki. Gunakan tiga bobot ConvNeXt-Tiny lama tanpa pelatihan. Taraf primer adalah rerata tiga hasil fusi lin_55. Laporkan juga gabungan tiga vektor peluang sebelum fusi sesuai skrip lama sebagai ukuran terpisah.
+- Nilai Macro-F1, mask mAP50–95 dan jumlah objek benar pada 18 kelas. Periksa 21 kelas, tiga cacat lokal, dua kelas lubang, objek terlewat dan prediksi tak berpasangan. Untuk mengisolasi pengaruh klasifikasi, hitung juga perubahan keputusan kelas dari fusi pada pasangan asli yang dipertahankan dengan skor detektor. Hitung AP kotak dan mask saat semua 21 kelas dilebur, lalu bandingkan dengan AP berkelas pada cakupan semua kelas. Jangan menyamakan kedua besaran.
+- Bandingkan keputusan per objek termasuk yang luput pada IoU kotak 0,50 dan skor 0,25. Audit juga kecocokan sidik berkas antarkelompok. Arsip alternatif 484 gambar satu objek diperiksa terpisah. Evaluasi ini tidak menambahkan seed detektor atau kelompok uji baru.
+
+Kontrol tambahan setelah memeriksa metadata, sebelum hasil fusi Grup A. Ulangi inferensi yang identik pada validasi B+C dengan ISO dan T1_HAAR agar perbedaan filter tidak mencampuri perbandingan. Ringkas pula V1 dan V2 yang sudah diberi kode pada manifest, termasuk ukuran anotasi dan cakupan kelas. Analisis ini bersifat deskriptif.
