@@ -1,0 +1,8 @@
+ref,common,ref_correct_common,high_correct_common,gained,lost,became_missed,became_found,correct_to_wrong,correct_to_miss,wrong_to_correct,miss_to_correct
+YOLO640,991,345,385,212,202,134,28,166,36,206,6
+MIX640_s0,1007,590,388,114,389,132,12,313,76,111,3
+ROI640_s0,1009,648,385,110,453,135,10,367,86,104,6
+MIX640_s1,999,584,386,121,386,133,20,314,72,116,5
+ROI640_s1,1011,628,389,118,442,136,8,355,87,116,2
+MIX640_s2,997,585,384,119,386,134,22,313,73,112,7
+ROI640_s2,1011,649,388,106,447,136,8,364,83,103,3

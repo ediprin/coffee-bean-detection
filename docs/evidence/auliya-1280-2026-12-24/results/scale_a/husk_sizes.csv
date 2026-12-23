@@ -1,0 +1,7 @@
+group,family,total,both_in_family,higher,lower,same,outside640,outside1280,left_family,entered_family
+all,coffee_husk,163,90,76,0,14,38,59,35,14
+all,parchment,175,101,42,0,59,47,58,27,16
+V1,coffee_husk,94,44,31,0,13,20,44,30,6
+V1,parchment,112,77,24,0,53,9,34,26,1
+V2,coffee_husk,69,46,45,0,1,18,15,5,8
+V2,parchment,63,24,18,0,6,38,24,1,15
