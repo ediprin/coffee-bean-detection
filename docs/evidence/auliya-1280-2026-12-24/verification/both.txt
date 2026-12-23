@@ -1,0 +1,31 @@
+          correct  macro_f1   mask18  agn_mask  found  missed  wrong
+mode
+YOLO640     270.0   0.88700  0.83622   0.93488  300.0     2.0   30.0
+YOLO1280    100.0   0.36477  0.30995   0.89578  275.0    27.0  175.0
+MIX640      281.0   0.91942  0.87577   0.93270  300.0     2.0   19.0
+ROI640      274.0   0.89633  0.85759   0.92989  300.0     2.0   26.0
+       ref  macro_f1_pp  macro_f1_lo  macro_f1_hi
+0  YOLO640     -52.2222     -56.7955     -46.3451
+1   MIX640     -55.4649     -60.9892     -50.7004
+2   ROI640     -53.1551     -58.8032     -47.9696
+group        case  common   n  larger  equal  smaller  p_larger     lo     hi
+  all all_changes     275 167   149.0    0.0     18.0    0.8922 0.8163 0.9457
+    B all_changes     116  66    58.0    0.0      8.0    0.8788 0.7524 0.9596
+    C all_changes     159 101    91.0    0.0     10.0    0.9010 0.8001 0.9632
+Verified bc_iso 119 photos, 376 annotations, 302 main objects, 13 result files.
+Verified 1351 Group A images
+          correct  macro_f1   mask18  agn_mask   found  missed  wrong
+mode
+YOLO640     381.0   0.30067  0.17953   0.83095  1125.0    35.0  744.0
+YOLO1280    391.0   0.34278  0.21536   0.83813  1019.0   141.0  628.0
+MIX640      660.0   0.55762  0.42698   0.83130  1134.0    26.0  474.0
+ROI640      727.0   0.61272  0.46113   0.82034  1146.0    14.0  419.0
+       ref  macro_f1_pp  macro_f1_lo  macro_f1_hi
+0  YOLO640       4.2117       0.7159       7.5050
+1   MIX640     -21.4840     -24.8802     -18.2200
+2   ROI640     -26.9935     -30.3935     -23.7216
+group        case  common   n  larger  equal  smaller  p_larger     lo     hi
+  all all_changes     991 696     619      0       77    0.8894 0.8660 0.9110
+   V1 all_changes     599 378     331      0       47    0.8757 0.8416 0.9062
+   V2 all_changes     392 318     288      0       30    0.9057 0.8718 0.9357
+Verified group_a 1351 photos, 1352 annotations, 1160 main objects, 13 result files.
