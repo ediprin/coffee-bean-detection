@@ -1,0 +1,8 @@
+{
+  "metadata_sha256": "798bb53b0cfad35dfcfbcc463fbcb79ff4af61f9807803d6bcc65d37f7c8feaa",
+  "source_sha256": {
+    "results/results_21class_beandisjoint.csv": "6f528dda46d2276f309a5049832975b22afa9c66f661e656e32ceabd888c9169",
+    "results/results_class_agnostic.csv": "d723f82d5a3c2caca167ff25282a82a79a53bced55ce38b24576c093d7cf9732"
+  },
+  "type": "Reaggregation of supplied Version 2 tables. No new detector training."
+}
