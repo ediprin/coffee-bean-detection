@@ -166,7 +166,7 @@ def train_masked_roi_v2(
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
-    print(f"Extracting mask-guided ROIs (bg_alpha={bg_alpha}) from 676 train & 119 val images...", flush=True)
+    print(f"Extracting mask-guided ROIs (bg_alpha={bg_alpha}) from {len(train_paths)} train & {len(val_paths)} val images...", flush=True)
     tr_crops, tr_geoms, tr_labels = build_masked_roi_arrays(train_paths, bg_alpha=bg_alpha)
     va_crops, va_geoms, va_labels = build_masked_roi_arrays(val_paths, bg_alpha=bg_alpha)
     print(f"Mask-guided ROIs built: train={len(tr_labels)}, val={len(va_labels)}", flush=True)
