@@ -1,0 +1,6 @@
+BC checked 302 GTs, 382 ROI candidates per seed, 2 direct and 6 fixed-score label columns
+BC all n 302 either 273 ROI_FIX [270, 276, 276]
+BC common n 275 either 250 ROI_FIX [247, 252, 254]
+A checked 1160 GTs, 1386 ROI candidates per seed, 2 direct and 6 fixed-score label columns
+A all n 1160 either 593 ROI_FIX [720, 704, 717]
+A common n 991 either 551 ROI_FIX [635, 618, 635]
