@@ -1,0 +1,80 @@
+[
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "A",
+    "partition": "development",
+    "photos": {
+      "train": 676,
+      "val": 119
+    },
+    "lists": {
+      "train": "0f35195ef060cf072bee2d9853f936b54a509ac6ea73c0b69b1896b24a32f89e",
+      "val": "15d2102496acb72f889f82fb385175c2ac724b05c3483e3918a8b6625d8a954f"
+    }
+  },
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "A",
+    "partition": "holdout",
+    "photos": {
+      "test": 1351
+    },
+    "lists": {
+      "test": "1b068287677cdb78b2cd672309aed1bc2fc6bbfd1805e93c451ccd3e619814a8"
+    }
+  },
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "B",
+    "partition": "development",
+    "photos": {
+      "train": 1506,
+      "val": 265
+    },
+    "lists": {
+      "train": "3465fb2cc2c632121bd446c2138edaf4fa9d09f3963edbbbc03bbafc30bbfade",
+      "val": "1c8d218ddfcc5a9f05b89e6395434692c68bd3d68a09a5fc6a763fd838f8a264"
+    }
+  },
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "B",
+    "partition": "holdout",
+    "photos": {
+      "test": 375
+    },
+    "lists": {
+      "test": "9981dba4b0417e3b337e801fd560b2af8b2b2d3a1d1a0d25d9b2ad4d53308f6b"
+    }
+  },
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "C",
+    "partition": "development",
+    "photos": {
+      "train": 1468,
+      "val": 258
+    },
+    "lists": {
+      "train": "640a57b638985f616e0513fcb758a911f7b7a0f3229a0bd6c04f78407b699a54",
+      "val": "498ca615e8830d5aca60b11d02a6d46825b8b6a384d25dd67c68c5a52457b6ba"
+    }
+  },
+  {
+    "protocol": "auliya-abc-v4-1",
+    "audit": "683e996ae5ea070d8f74aa0e7a331907ad17d8124d343b2c081accaada341341",
+    "fold": "C",
+    "partition": "holdout",
+    "photos": {
+      "test": 420
+    },
+    "lists": {
+      "test": "e075a5bb1b3f6a1dc35cbe26e1be33661d0546a8d1f556e3c48a9efd6ff745cf"
+    }
+  }
+]
