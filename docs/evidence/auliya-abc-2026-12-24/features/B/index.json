@@ -1,0 +1,24 @@
+{
+  "group": "B",
+  "n": 1241,
+  "views": [
+    "NATIVE",
+    "SCALE",
+    "LOW"
+  ],
+  "encoder": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "inventory": "81ccb4e7f39234b8e5b946b013931e5b76149520815acf5c6a10e26fe9f1673e",
+  "torch": "2.10.0+cpu",
+  "torchvision": "0.25.0+cpu",
+  "threads": 4,
+  "storage": "float32",
+  "shards": {
+    "part_00.npz": "ae377ad7b62d6105d252e06324fa9fd0c6f73da33db0a5d30c5d7e086a651189",
+    "part_01.npz": "22be54638b7b8a5dc056f5b8b52e779461c5794ed66b8508a4bf4957ba3b3385",
+    "part_02.npz": "305c0d59cf182bfede03e9f4a768d33f3a5b9afbd2888a8775bdb0e1f8b10f55",
+    "part_03.npz": "20a48b3bf5decaa953d128eca6fdd40d5c5836825e33f450c94da5e94f72c402",
+    "part_04.npz": "7f02152492533a04c462ca868e6b1bbae9aa8db043cd2142765c8547cb51d1a2",
+    "part_05.npz": "fb3d640a39e8a43719ef88881db0470866eb63f9749244ed06fe4ec37161e81c",
+    "part_06.npz": "66fdd8ac39b14d5a3704b45887a5127a637c5c12800ab7399cffaf51a6839df2"
+  }
+}
