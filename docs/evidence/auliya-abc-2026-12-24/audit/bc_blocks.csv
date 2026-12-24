@@ -1,0 +1,10 @@
+fold,first,second,blocks_shared,photos_first,photos_second,photos_first_shared,photos_second_shared
+A,train,val,43,676,119,342,89
+A,train,test,0,676,0,0,0
+A,val,test,0,119,0,0,0
+B,train,val,21,351,69,252,63
+B,train,test,1,351,375,1,1
+B,val,test,1,69,375,1,1
+C,train,val,19,308,67,34,23
+C,train,test,1,308,420,1,1
+C,val,test,1,67,420,1,1

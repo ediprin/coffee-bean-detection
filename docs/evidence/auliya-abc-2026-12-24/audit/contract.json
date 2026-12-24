@@ -1,0 +1,47 @@
+{
+  "protocol": "auliya-v4-abc-1",
+  "metadata": "798bb53b0cfad35dfcfbcc463fbcb79ff4af61f9807803d6bcc65d37f7c8feaa",
+  "source_inventory": "bc1136980b3137cfddfc5d0c15fe6136b7245bd445fd61419a2b55b218e8372c",
+  "block_reference": "f7a143a04bd446071200afc5a18ec530a9f60840537ecf644932e9ebdb0ada26",
+  "images_manifest": 2148,
+  "unannotated_excluded": 2,
+  "n_photos": 2146,
+  "unique_jpeg_sha": 2146,
+  "objects": 3858,
+  "primary": 3306,
+  "names": [
+    "biji_berlubang_lebih_satu",
+    "biji_berlubang_satu",
+    "biji_bertutul_tutul",
+    "biji_coklat",
+    "biji_gelondong",
+    "biji_hitam",
+    "biji_hitam_pecah",
+    "biji_hitam_sebagian",
+    "biji_kulit_tanduk",
+    "biji_muda",
+    "biji_normal",
+    "biji_pecah",
+    "kulit_kopi_ukuran_besar",
+    "kulit_kopi_ukuran_kecil",
+    "kulit_kopi_ukuran_sedang",
+    "kulit_tanduk_ukuran_besar",
+    "kulit_tanduk_ukuran_kecil",
+    "kulit_tanduk_ukuran_sedang",
+    "tanah_batu_ranting_besar",
+    "tanah_batu_ranting_kecil",
+    "tanah_batu_ranting_sedang"
+  ],
+  "roles": [
+    "train",
+    "val",
+    "test"
+  ],
+  "tables": {
+    "bc_blocks.csv": "3cce814ecfa89532c0d9e0e672438f1a5edbe485080cfe6b3b966acd268a4687",
+    "images.csv.gz": "08931030113933e09a888ec37bf4ab70c986c82fb18bb71186e71595899ae587",
+    "objects.csv.gz": "81ccb4e7f39234b8e5b946b013931e5b76149520815acf5c6a10e26fe9f1673e",
+    "splits.csv": "7d6f3c2ed769675f59f883298c6f5830fa4b9a3eeea10c998a36dcc58dd436b6",
+    "support.csv": "9ea9f476c78d8ab2dcdffd5b537f3e7d2880b8bb50ee00ff5f7e83dbec223733"
+  }
+}
