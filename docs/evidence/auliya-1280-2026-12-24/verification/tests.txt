@@ -1,5 +1,5 @@
 python -m pytest -q tests/test_hmr*.py
-101 passed, 1 warning in 8.10s
+107 passed, 1 warning in 9.80s
 PytestRemovedIn10Warning in the installed anyio plugin. No HMR test failures.
 Python 3.12.16
 pytest 9.2.0

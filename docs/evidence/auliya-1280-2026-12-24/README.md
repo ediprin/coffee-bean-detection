@@ -2,6 +2,41 @@
 
 Protokol dikunci pada [82a3701](https://github.com/ediprin/coffee-bean-detection/commit/82a370184ebea56fa5b01ac007cfe87c3f1ccb0e). Keluaran 1280 memakai bobot T1_HAAR hasil pelatihan yang sama dengan acuan 640, filter ISO, NMS lintas kelas dan 21 kelas aktif. Perubahan resolusi pada inferensi tidak mengukur pelatihan pada 1280.
 
+## Kesimpulan untuk rancangan tesis
+
+**Pertahankan klasifikasi ulang per objek sebagai kandidat metode utama.** Gunakan YOLO26s-Seg untuk memperoleh kotak dan mask, lalu klasifikasikan potongan RGB dari foto asli memakai ConvNeXt-Tiny ROI v2. Pada Grup A, penggantian label saja memberi tambahan jawaban benar yang tidak tersedia pada label teratas YOLO di kedua resolusi. Keuntungan bersih terhadap pemilihan ideal dua label hampir seluruhnya berasal dari V1. Pada validasi B+C, fusi memberi angka lebih tinggi daripada keputusan ROI penuh.
+
+Haar dan MASK2 tetap dipakai dalam detektor acuan. Studi ini tidak memisahkan kontribusi masing-masing. [Pengujian 52 ciri kontras lokal](../auliya-roi-local-2026-12-24/README.md) belum memenuhi kriteria manfaat konsisten. Keduanya perlu dibedakan dari filter frekuensi-angular. Untuk pengujian berikutnya, kunci aturan skor sebelum memakai kelompok baru. Ulangi dengan beberapa seed detektor dan pembanding yang dilatih khusus pada resolusi tinggi.
+
+## Seberapa jauh memilih salah satu label YOLO bisa membantu?
+
+Pada [pemeriksaan eksploratif](CHOICE_CHECK.md) ini, pemilih ideal mengetahui label acuan dan mengambil jawaban benar bila salah satu dari dua label YOLO yang sudah dipasangkan benar. Ia hanya memberi batas untuk pemilihan dari dua jawaban itu. Ia tidak dapat dijalankan pada foto baru dan tidak membatasi AP, Macro-F1, gabungan probabilitas multiskala atau model lain.
+
+### Kotak dan skor 640 tetap
+
+Analisis utama di bawah membatasi himpunan pada anotasi yang memiliki pasangan kotak di **kedua resolusi**. Saat menguji ROI, hanya label diganti. Kotak, mask, skor kepercayaan, ambang dan pasangan anotasi milik detektor 640 dipertahankan. Angka kolom fusi dan ROI merupakan rerata tiga seed pengklasifikasi. Nilai dalam tabel adalah jumlah benar, bukan Macro-F1.
+
+| Kelompok | Objek bersama | YOLO 640 | YOLO 1280 | Salah satu benar | Fusi 45/55 | ROI penuh | ROI dikurangi pemilih ideal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B+C | 275 | 247 | 100 | 250 | 258,00 | 251,00 | +1,00 |
+| A | 991 | 345 | 385 | 551 | 575,33 | 629,33 | +78,33 |
+| A, bagian V1 | 599 | 264 | 226 | 353 | 402,67 | 431,00 | +78,00 |
+| A, bagian V2 | 392 | 81 | 159 | 198 | 172,67 | 198,33 | +0,33 |
+
+Pada A, 179 anotasi benar pada kedua resolusi, 166 hanya benar pada 640 dan 206 hanya benar pada 1280. Jadi ada 551 anotasi benar pada setidaknya satu resolusi dan **440 salah pada keduanya**. Dari 440 ini, ROI memperbaiki rata-rata 218, termasuk 168 objek yang konsisten diperbaiki ketiga seed. Namun ROI juga kehilangan rata-rata 139,67 dari 551 jawaban yang bisa diperoleh pemilih ideal. Selisih bersih mencapai +78,33 objek atau +7,90 poin persentase proporsi benar, dengan rentang deskriptif 95% +4,46 hingga +11,31. Jumlah benar ROI per seed adalah 635, 618 dan 635.
+
+Di V2, ROI memperbaiki 71,33 objek di luar pilihan dua label dan kehilangan 71,00 lainnya. Kedekatan angka keseluruhan tidak berarti kedua aturan mengatasi kasus yang sama. Di B+C, selisih ROI terhadap pemilih ideal hanya +0,36 poin dengan rentang −3,73 hingga +4,31. Untuk fusi di B+C, selisihnya +2,91 poin dengan rentang −0,17 hingga +6,31. Rentang menggunakan 5.000 pembobotan berpasangan menurut blok B+C atau foto A.
+
+Pada tiga kelas cacat lokal yang mempunyai pasangan bersama di A, pemilih ideal mencakup 84 dari 165 objek dan ROI rata-rata 112,33. Di B+C, hasilnya 55 dari 61 untuk pemilih ideal dan 53,67 untuk ROI. Keuntungan pada cacat lokal belum seragam lintas kelompok.
+
+### Seluruh objek, termasuk yang terlewat
+
+Pada seluruh 1.160 objek A, pemilih ideal mencakup 593. Dengan skor YOLO tetap, ROI memberi rata-rata 713,67. Ketika skor ROI juga dipakai untuk ambang dan pemeringkatan, rata-ratanya 727. Pada 302 objek B+C, hasilnya masing-masing 273, 274 dan 274. Hasil seluruh objek mencakup perubahan ketersediaan pasangan sehingga interpretasinya berbeda dari kontrol pada objek bersama.
+
+[Ringkasan dan rentang](results/choice/summary.csv) · [Per kelompok dan kelas](results/choice/detail.csv) · [Per objek](results/choice/objects.csv) · [Rekonstruksi dari probabilitas kandidat](verification/choice.txt)
+
+Pada tabel keluaran, all mencakup seluruh objek kelas utama dan common membatasi pada pasangan bersama. Akhiran FIX berarti skor detektor 640 tetap. Kolom mean_added dan mean_lost menghitung perpindahan relatif terhadap pemilih ideal. Kode 21 menandai objek tanpa pasangan. Seluruh pengujian ini memakai satu seed detektor dan kelompok A yang sudah pernah diperiksa. Desain tidak membedakan kontribusi resolusi potongan, kapasitas encoder kedua dan pelatihan khusus kopi.
+
 ## Grup A dan perbandingan dengan validasi B+C
 
 **Menaikkan resolusi inferensi saja belum menyamai klasifikasi ulang per objek.** Pada Grup A, 1280 memperbaiki 212 objek dan kehilangan 202 objek yang semula benar. Pada B+C terdapat tiga perbaikan dan 173 kehilangan. Jumlah bersih menyembunyikan perubahan besar pada objek yang berbeda.
@@ -129,4 +164,7 @@ python tools/hmr_res1280_verify.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inp
 REF=outputs/auliya-hmr/Replikasi_Geometri_ROI
 python tools/hmr_res1280_verify.py "$REF/inputs" "$D" outputs/replay_all
 python tools/hmr_res1280_strata.py "$REF/inputs" outputs/replay_all outputs/check_strata
+python tools/hmr_res1280_choice.py "$REF" outputs/replay_all outputs/check_choice
+python tools/hmr_res1280_choice_verify.py "$REF" "$D"
+python -m pytest -q tests/test_hmr*.py
 ```
