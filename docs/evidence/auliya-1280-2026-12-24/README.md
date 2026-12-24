@@ -2,6 +2,54 @@
 
 Protokol dikunci pada [82a3701](https://github.com/ediprin/coffee-bean-detection/commit/82a370184ebea56fa5b01ac007cfe87c3f1ccb0e). Keluaran 1280 memakai bobot T1_HAAR hasil pelatihan yang sama dengan acuan 640, filter ISO, NMS lintas kelas dan 21 kelas aktif. Perubahan resolusi pada inferensi tidak mengukur pelatihan pada 1280.
 
+## Grup A dan perbandingan dengan validasi B+C
+
+**Menaikkan resolusi inferensi saja belum menyamai klasifikasi ulang per objek.** Pada Grup A, 1280 memperbaiki 212 objek dan kehilangan 202 objek yang semula benar. Pada B+C terdapat tiga perbaikan dan 173 kehilangan. Jumlah bersih menyembunyikan perubahan besar pada objek yang berbeda.
+
+Pengukuran Grup A mencakup 1.351 foto, 1.352 anotasi dan 1.160 objek dari 18 kelas utama. Kotak dipasangkan tanpa memandang kelas pada IoU 0,50 dan skor minimal 0,25. Baris fusi memakai 45% skor YOLO dan 55% peluang ConvNeXt-Tiny ROI v2. Pada baris ROI, kandidat berskor minimal 0,05 memakai peluang ROI sepenuhnya. Keduanya memakai potongan dari RGB asli dan satu detektor 640. Metrik dan jumlah objek adalah rerata tiga seed pengklasifikasi.
+
+| Aturan | Benar / 1.160 | Salah kelas | Terlewat | Macro-F1 | Mask mAP50–95 |
+|---|---:|---:|---:|---:|---:|
+| YOLO 640 | 381 | 744 | 35 | 30,07% | 17,95% |
+| YOLO 1280 | 391 | 628 | 141 | 34,28% | 21,54% |
+| 640 dan fusi | 660 | 474 | 26 | 55,76% | 42,70% |
+| 640 dan ROI | 727 | 419 | 14 | 61,27% | 46,11% |
+
+Selisih Macro-F1 1280 terhadap 640 langsung adalah +4,21 poin dengan rentang deskriptif 95% +0,72 hingga +7,50 melalui 5.000 pembobotan berpasangan menurut foto. Selisih terhadap fusi mencapai −21,48 poin dan terhadap ROI −26,99 poin. Pada 991 objek utama yang sama-sama memiliki pasangan, jumlah benar naik dari 345 ke 385. Ada 206 perubahan salah menjadi benar dan 166 perubahan benar menjadi salah. Enam objek tanpa pasangan menjadi benar dan 36 yang semula benar kehilangan pasangan.
+
+Pada skor minimum kandidat 0,001, kedua resolusi menemukan 1.156 objek utama yang sama. Ketika skor operasi 0,25 diterapkan, 31 dari 1.156 objek kehilangan pasangan pada 640 dan 137 pada 1280. Jumlah prediksi tanpa pasangan untuk seluruh 21 kelas naik dari 10 ke 98. AP mask saat seluruh kelas dilebur berubah dari 83,10% menjadi 83,81%. Kualitas kandidat tanpa kelas, jumlah benar pada skor operasi dan mAP per kelas mengukur bagian sistem yang berbeda.
+
+| Bagian Grup A | Objek | Benar 640 | Benar 1280 | Perubahan | Benar ROI 640 |
+|---|---:|---:|---:|---:|---:|
+| V1 | 727 | 298 | 229 | −69 | 514 |
+| V2 | 433 | 83 | 162 | +79 | 213 |
+| Tiga cacat lokal | 194 | 57 | 56 | −1 | 127,67 |
+| Dua jenis lubang | 129 | 35 | 33 | −2 | 69 |
+| Biji normal | 63 | 0 | 3 | +3 | 13 |
+
+V1 dan V2 membagi seluruh Grup A. Tiga baris selanjutnya adalah irisan kelas dan tidak boleh dijumlahkan. Untuk biji berlubang satu, jumlah benar turun dari 27 ke 12. Untuk biji berlubang lebih dari satu, jumlah benar naik dari 8 ke 21. Selisih Macro-F1 tiga cacat lokal hanya +0,05 poin, dengan rentang −8,84 hingga +8,55.
+
+[Semua metrik](results/group_a/means.csv) · [Perubahan berpasangan](results/group_a/paired.csv) · [Per kelompok](results/group_a/groups.csv) · [Kontras](results/group_a/contrasts.csv) · [Per kelas](results/group_a/classes.csv) · [Per objek](results/group_a/objects.csv)
+
+### Mengapa V1 dan V2 perlu dipisahkan
+
+Dari 696 perubahan label pada 991 objek bersama, 619 atau 88,94% mengarah ke kelas dengan median ukuran latih yang lebih besar. Rentang deskriptifnya 86,60–91,10%. Pola ini juga terlihat pada V1 (331/378) dan V2 (288/318). Perubahan ke kategori lebih besar terjadi baik pada perbaikan maupun kesalahan baru. Di dalam keluarga ukuran yang sama, 76 dari 90 prediksi kulit kopi dan 42 dari 101 prediksi kulit tanduk bergeser ke ukuran lebih besar. Sebanyak 35 dan 27 prediksi masing-masing keluar dari keluarga tersebut. [Arah perubahan](results/scale_a/directions.csv) · [Kategori kulit](results/scale_a/husk_sizes.csv)
+
+[Pemeriksaan setelah melihat hasil](SCALE_CHECK.md) membandingkan panjang sisi terpanjang kotak setiap objek dengan median latih untuk kelas sebenarnya pada skala 640. Gunakan jarak absolut dalam skala logaritmik. Ukuran nominal objek pada 1280 dua kali ukuran pada 640. Jika ukuran 640 kurang dari 1/√2 kali median latih, ukuran pada 1280 lebih dekat.
+
+| Ukuran yang lebih dekat ke median latih | Objek A | Benar 640 | Benar 1280 | Perubahan | Benar ROI 640 |
+|---|---:|---:|---:|---:|---:|
+| 1280 | 314 | 50 | 121 | +71 | 141,67 |
+| 640 | 846 | 331 | 270 | −61 | 585,33 |
+
+Panjang median pada skala 640 adalah 43,68 piksel untuk V1 dan 28,80 untuk V2. Sebanyak 311 dari 314 objek yang lebih dekat pada 1280 berasal dari V2. Dalam 14 dari 18 kelas, perubahan proporsi benar lebih menguntungkan strata yang mendekati ukuran latih pada 1280. Dengan bobot sama per kelas, selisih perubahan antara kedua strata adalah 26,12 poin. Di V2 saja selisih menyusut menjadi 4,23 poin pada 15 kelas bersama. V1 hanya punya tiga objek dalam strata yang mendekati ukuran latih pada 1280, sedangkan B+C hanya empat.
+
+Ukuran tampak berhubungan dengan arah hasil, tetapi hampir berimpit dengan variasi pengambilan foto. Analisis menggunakan anotasi kelas dan kotak asli sehingga tidak bisa langsung diterapkan untuk memilih resolusi saat inferensi. [Ringkasan](results/strata/summary.csv) · [Kelas bersama](results/strata/shared_classes.csv) · [Per kelas](results/strata/per_class.csv) · [Rasio per objek](results/strata/ratios.csv)
+
+### Batas kesimpulan
+
+Grup A sudah diperiksa sebelumnya. Seluruh hasil bersifat eksploratif. Belum ada pelatihan ulang detektor pada 1280, YOLO26l maupun pengulangan seed detektor. Manfaat tambahan kontras lokal diuji terpisah pada [ROI terlatih](../auliya-roi-local-2026-12-24/README.md). Pengaruh distribusi skor, perubahan skala visual, transformasi ISO dan rasterisasi mask tidak terpisah pada pembesaran inferensi ini.
+
 ## Validasi B+C
 
 Pemeriksaan awal 119 foto dan 376 anotasi, 302 di kelas utama. Hasil langsung 1280 adalah 100 benar, Macro-F1 36,48% dan mask mAP50–95 30,99% pada 18 kelas utama. Sebanyak 92 foto dari 23 batch penuh dipulihkan setelah jeda dengan mencocokkan berkas sumber, urutan, ukuran masukan, identitas kelas dan kotak anotasi. Seluruh foto lain diproses menggunakan konfigurasi yang sama. Nilai AP mask dari hitung ulang matriks IoU cocok dengan validator. Waktu pemrosesan parsial tidak digunakan sebagai pengukuran biaya.
@@ -73,3 +121,12 @@ python tools/hmr_res1280_verify.py outputs/auliya-hmr/Replikasi_Geometri_ROI/inp
 ```
 
 [Catatan verifikasi B+C](verification/bc_iso.txt) mencakup 119 foto, 376 anotasi dan 302 objek utama.
+
+[Pemeriksaan dua kelompok](verification/both.txt) berhasil mereproduksi seluruh 26 berkas utama dan memeriksa kembali seluruh 1.351 arsip per foto. Sesudah penghentian sementara pada foto ke-504, proses dilanjutkan dengan mengecek ulang sumber, kelas, urutan dan posisi kotak. Empat belas segmen data [dipulihkan dari GitHub](verification/github.jsonl) dan dibandingkan dengan cache lokal. Semua berkas per foto identik. [Hasil tes](verification/tests.txt) menyertakan versi perangkat lunak. Cek seluruh sidik dan ulangi dari direktori baru.
+
+```bash
+(cd "$D" && sha256sum -c SHA256SUMS)
+REF=outputs/auliya-hmr/Replikasi_Geometri_ROI
+python tools/hmr_res1280_verify.py "$REF/inputs" "$D" outputs/replay_all
+python tools/hmr_res1280_strata.py "$REF/inputs" outputs/replay_all outputs/check_strata
+```
