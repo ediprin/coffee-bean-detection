@@ -1,0 +1,19 @@
+{
+  "encoder": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "source": {
+    "group_a/rows.npz": "ec7b2421219f1a7d6eafbfc58f6afd39eb99e9ebf12964e670adbfdf2d1130e7",
+    "group_a/meta.json": "f6e973fd779b6c8db78de90a339130d236548976d6363b306a3de46ca32c0559",
+    "group_a/roi0.npz": "4a792b6bc9f2a8ff33b1bbb3fe23279294c0637c022e0c71f89e4628d43e958f",
+    "reference/group_a_objects.csv": "cd675fcca10cefc63e2dac9b8570a91dd8294b7d5f7ba97cd43fb91d4edfa2e4",
+    "group_a_geom.npy": "6b4414e19750221a407079021d12a02b40dd9b521250c9fe3cb4603952cce473",
+    "split.csv": "bc1136980b3137cfddfc5d0c15fe6136b7245bd445fd61419a2b55b218e8372c"
+  },
+  "crop_sha256": "e7ed26bf23481796b715298a0a24deb38145a3f5ae3f942b410b092df128068d",
+  "files": {
+    "part_00.npz": "aec66fac9842a89bc64dd856da2b5cb419f216f390d9dceedfa2d94808489acf",
+    "part_01.npz": "b082704af2d3de6610c518bcb88042d847b34c783ed5da959703abcf583a3177",
+    "part_02.npz": "1ccc6cf40a0861f696be51fa37aa09847b611a3d69d7cbdbdc29b1780ece6d7f"
+  },
+  "threads": 3,
+  "features": "386cd4bbd1a22e621a9ef8f61658aaa450e803b17e31c18aa6807d3fc66a873d"
+}
