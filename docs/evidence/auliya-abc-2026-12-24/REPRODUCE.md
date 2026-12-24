@@ -33,6 +33,7 @@ python docs/evidence/auliya-hmr-2026-12-23/restore.py geometry --extract
 REF=outputs/auliya-hmr/Replikasi_Geometri_ROI/inputs
 python tools/hmr_abc_detector_eval.py "$D" "$REF" "$RUN/detector"
 python tools/hmr_abc_weights.py "$D" "$REF" "$RUN/weights.csv"
+python tools/hmr_abc_errors.py "$D" "$RUN/directions.csv"
 python tools/hmr_abc_blocks.py "$REF" "$RUN/flagged.csv"
 ```
 
