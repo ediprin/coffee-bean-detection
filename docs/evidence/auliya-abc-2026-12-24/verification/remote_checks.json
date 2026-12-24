@@ -1,0 +1,73 @@
+{
+  "commit": "88c3802b4fec5c285b6364e2a650212ccddc4f0c",
+  "files": [
+    {
+      "path": "tools/auliya_roi_v2_train_and_eval.py",
+      "blob": "676c19e355478d4f790cde1519a24d2112a14ed9"
+    },
+    {
+      "path": "tools/hmr_abc_fit.py",
+      "blob": "0e8fdb991942f85df25cc397d4268a4ac2a86b28"
+    },
+    {
+      "path": "tools/hmr_abc_eval.py",
+      "blob": "74211bc6968e139ac7476a82681eff98bf4749c5"
+    },
+    {
+      "path": "tools/hmr_abc_gpu.py",
+      "blob": "e4485cba9bd4b8ca048752ed3666a84115ed86bf"
+    },
+    {
+      "path": "tools/hmr_abc_detector_eval.py",
+      "blob": "018e821b9dbf6cbe947daa46286bcd42663183cc"
+    },
+    {
+      "path": "tools/hmr_abc_verify.py",
+      "blob": "4983b4015dd23f7cc2c1f1f8c347ad7dc1326964"
+    },
+    {
+      "path": "tools/hmr_abc_features.py",
+      "blob": "a17ffebf30b76928ab27986cc580f167128ff30c"
+    },
+    {
+      "path": "tools/hmr_abc_weights.py",
+      "blob": "69f86d36238e136d181b4f675f9eef6c708fb88e"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/PROTOCOL.md",
+      "blob": "65aaf020fff40aa1054097702c3ae9fbf40c2f29"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/SENSITIVITY.md",
+      "blob": "06a8e39f3e9faa2a034dfe3199f33bc7b4a4b156"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/WEIGHTING.md",
+      "blob": "147f7cf1ec073c1b11d66ddb5f7d107eafeeb202"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/audit/contract.json",
+      "blob": "e7ca689759d33df038f92ce3ac987e4e5ef8b000"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/features/A/index.json",
+      "blob": "11429e74f62f3bee78c82172e3b7f125f3df5d03"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/features/B/index.json",
+      "blob": "924a4406f41495d1a04debaa72340ebbaf50d573"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/proposals/index.json",
+      "blob": "f14f5ce2f99847e5fbba0b399c40db36c75efd06"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/source/author_means.csv",
+      "blob": "c4fb0d9e5e71dd3ab7c1731c53ff2c31f313fe61"
+    },
+    {
+      "path": "docs/evidence/auliya-abc-2026-12-24/REPRODUCE.md",
+      "blob": "cd31061ab2896c6ec00c4a3f026ddfb0e14dca91"
+    }
+  ]
+}
