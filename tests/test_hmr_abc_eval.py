@@ -66,3 +66,13 @@ def test_requires_three_positive_folds_with_seed_agreement(
     metrics = pairs.drop(columns=["comparison"]).assign(mode="NATIVE")
     rule = summarize(metrics, pairs)[-1]
     assert rule["official"]["SCALE-NATIVE"]["consistent"] is verdict
+
+
+def test_every_saved_metric_against_predictions():
+    from pathlib import Path
+
+    from hmr_abc_verify import recheck_detect, recheck_scores
+
+    abc = Path(__file__).resolve().parents[1] / "docs/evidence/auliya-abc-2026-12-24"
+    assert recheck_scores(abc)["crop_metric_rows"] == 486
+    assert recheck_detect(abc) == {"detector_rows_checked": 37, "a_test_all": 1352}

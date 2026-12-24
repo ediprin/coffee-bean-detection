@@ -103,7 +103,7 @@ def recheck_detect(abc):
         ].sort_values("id")
         np.testing.assert_array_equal(c.id, range(21))
         np.testing.assert_array_equal(c.tp, np.bincount(y[y == labels], minlength=21))
-        f = 2 * c.tp / (c.gt + c.tp + c.fp)
+        f = 2 * c.tp / (c["gt"] + c.tp + c.fp)
         np.testing.assert_allclose(
             [row.mask18, row.macro_f1, row.macro21],
             [c.mask_ap.iloc[:18].mean(), f.iloc[:18].mean(), f.mean()],

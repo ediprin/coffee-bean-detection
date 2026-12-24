@@ -1,0 +1,8 @@
+{
+  "crop_metric_rows": 486,
+  "max_error_sklearn_f1": 4.996003610813204e-13,
+  "detector_rows_checked": 37,
+  "a_test_all": 1352,
+  "heads_exactly_refitted": 54,
+  "epochs_per_head": 24
+}
