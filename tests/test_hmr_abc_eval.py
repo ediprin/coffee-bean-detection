@@ -76,3 +76,17 @@ def test_every_saved_metric_against_predictions():
     abc = Path(__file__).resolve().parents[1] / "docs/evidence/auliya-abc-2026-12-24"
     assert recheck_scores(abc)["crop_metric_rows"] == 486
     assert recheck_detect(abc) == {"detector_rows_checked": 37, "a_test_all": 1352}
+
+
+def test_error_counts_average_over_seeds_and_keep_agreement_separate():
+    from hmr_abc_errors import directions
+
+    frame = pd.DataFrame(
+        {"y": [0, 0, 0, 0], "a": [1, 1, 0, 2], "b": [1, 1, 0, 1], "c": [1, 0, 0, 2]}
+    )
+    table = directions(
+        "fixture", "A", frame, ["a", "b", "c"], ["truth", "rival", "missed", "unused"]
+    )
+    r = next(rec for rec in table if rec["assigned"] == 1)
+    assert r["mean"] == 2
+    assert (r["majority_count"], r["unanimous_count"]) == (2, 1)
