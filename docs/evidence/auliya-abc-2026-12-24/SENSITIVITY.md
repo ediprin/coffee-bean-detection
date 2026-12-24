@@ -1,0 +1,7 @@
+# Pemeriksaan sensitivitas blok visual
+
+Ditetapkan setelah audit pembagian dan sebelum pelatihan kepala lintas fold. Pembagian utama mengikuti kesembilan daftar v4 tanpa perubahan. Pada analisis tambahan, buang seluruh foto dalam blok B+C yang memuat B dan C sekaligus, pada semua peran. Latih ulang NATIVE, SCALE dan LOW dengan seed dan prosedur yang sama, lalu evaluasi kembali. Sajikan dua pembanding pada objek uji tersisa yang identik, yaitu prediksi model utama setelah mengeluarkan foto terkait hanya pada penilaian dan prediksi sesudah melatih ulang tanpa foto terkait. Bandingkan keduanya dengan hasil pada seluruh sampel resmi.
+
+Berkas membership.csv terbitan paket geometry menghubungkan kemiripan pola objek dengan semua objek lain di foto yang sama. Kode hmr_local_groups.py memakai korelasi tekstur minimal 0,90 dan galat absolut rata-rata maksimal 10 untuk membentuk cluster90. Kode hmr_local_cv.py membentuk komponen yang terhubung pada tingkat foto. Dua blok lintas B dan C adalah 16 dan 108. Masing-masing mencakup satu foto B dan satu foto C. Empat foto memuat 18 anotasi dua kelas lubang.
+
+Pemilihan ini hanya memakai keanggotaan blok yang sudah tersedia. Tidak ada pengelompokan visual serupa untuk A dalam paket rujukan. Blok visual adalah indikator kemiripan, tanpa bukti identitas spesimen. Pemeriksaan ini tidak dapat menyingkirkan seluruh risiko pengulangan. Validasi internal digunakan untuk pelaporan saja pada uji kepala linear dengan jumlah epoch tetap.
