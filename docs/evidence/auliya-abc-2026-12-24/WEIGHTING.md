@@ -1,0 +1,5 @@
+# Analisis deskriptif tambahan
+
+Catatan dibuat sebelum membaca hasil uji 54 pelatihan. Aturan dalam [protokol awal](PROTOCOL.md) tetap berlaku. Untuk masukan NATIVE dan pembagian resmi, ukur seberapa peka selisih Macro-F1 terhadap bobot foto. Gunakan 5.000 vektor bobot eksponensial positif, rerata 1, seed 241226. Untuk A, beri setiap foto satu bobot. Untuk B dan C, gunakan satu bobot per blok kemiripan visual dari tabel membership.csv yang dikunci di audit. Terapkan bobot yang sama pada semua objek dari unit tersebut, semua metode dan ketiga seed. Hitung ulang F1 tiap kelas dari hitungan berbobot, kemudian rata-ratakan selisih antar-seed. Laporkan persentil 2,5 dan 97,5 per fold untuk tiga perbandingan yang sudah ditentukan.
+
+Rentang ini bersifat deskriptif, bersyarat pada model yang sudah dilatih dan unit pembobotan yang tersedia. Data A dapat memuat tampilan berulang dari benda yang sama. Blok B dan C belum membuktikan identitas fisik. Rentang tidak mencakup ketidakpastian pelatihan detektor, pengulangan pada sampel baru atau pemilihan hipotesis sebelumnya. Tidak dipakai untuk menetapkan signifikansi atau mengubah aturan keputusan.
