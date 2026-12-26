@@ -1,0 +1,24 @@
+{
+  "date_jakarta": "2026-12-26",
+  "hardware": "CPU",
+  "live_kaggle_gpu_run": false,
+  "new_experimental_results": false,
+  "verified_github_source_files": 57,
+  "sha256": {
+    "Auliya_ABC_Kaggle_Portabel.ipynb": "ed8795146a753b572b898ca228d8a06f748d80610566a54945f82f682c8cf20d",
+    "Auliya_ABC_Kaggle.ipynb": "69863b371389478d04eb4dd212b1953bbbee0f7eb525fd82cda36c54edf77e35",
+    "runner.zip": "deac10a0343c5e1ab086a3e0c83014ebaa976b54f2421c1aa25ee019cb862448"
+  },
+  "checks": {
+    "nbformat": "both notebooks valid, 10 cells each",
+    "portable_notebook": "CHECK, executed cells locally for A, B and C using the two private input ZIPs and the bundled snapshot in a separate directory",
+    "photos": 2146,
+    "annotation_files": 2146,
+    "matching_official_partitions": 6,
+    "yolo_resume": "scratch CPU smoke only, 6 training and 6 validation photos from A development, input 128. Interrupted after epoch 1 and finished epoch 2 by loading last.pt. No performance claim.",
+    "roi_resume": "synthetic CPU fixture with dropout and original focal objective. Four epochs with a break after two. The training log and best and last model tensors matched uninterrupted training.",
+    "transfer": "Temporary packages with 3 binary files and 3 metadata files, all 6 hashes matched on import. Files used only to test transport.",
+    "test_suite": "140 passed, one pytest compatibility warning from anyio",
+    "ruff": "10 source and test files passed"
+  }
+}
